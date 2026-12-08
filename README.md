@@ -58,7 +58,8 @@ git add . && git commit -m "xx" && git push
 
 - [x] Git 仓库初始化
 - [x] .gitignore 忽略规则
-- [ ] 数据库建立
-- [ ] 项目主题确定
-- [ ] 后端骨架
-- [ ] 前端骨架
+- [x] 数据库建立（final_exam，student 表）
+- [x] 后端骨架（SpringBoot + JPA + 完整 CRUD + MySQL 真实连通）
+- [x] 前端骨架（Bootstrap5 + fetch + Canvas 预留）
+- [ ] 项目主题确定（当前按成绩管理系统搭底子）
+- [ ] 业务功能填充（登录/权限、图表、动画等）
