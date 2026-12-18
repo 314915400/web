@@ -1,0 +1,364 @@
+/* ============================================================
+   GameJam 交付系统 · 前端主脚本
+   视图：入口 / 工作台 / 头脑风暴 / 投票 / 待办交付 / 职责展厅 / 主页面 / 统计
+   ============================================================ */
+(function(){
+  'use strict';
+  var TOKEN_KEY='gamejam_token';
+  var token=localStorage.getItem(TOKEN_KEY)||'';
+  var state={team:null,me:null,phase:'brainstorm',view:'entry',bgIndex:0,bgTimer:null,roleFilter:''};
+
+  // 后端基地址：由后端托管时用相对路径；直接双击 html (file://) 打开时指向本地 8080
+  var API_BASE=location.protocol==='file:'?'http://localhost:8080':'';
+  function asset(p){ return p?API_BASE+p:p; }   // /uploads/xxx 交付文件在 file:// 下补全域名
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function api(path,opt){
+    opt=opt||{}; opt.headers=opt.headers||{};
+    if(token) opt.headers['X-Token']=token;
+    return fetch(API_BASE+'/api'+path,opt).then(function(r){return r.json().then(function(j){
+      if(!j.success) throw new Error(j.message||'请求失败'); return j.data;
+    });});
+  }
+  function post(path,body){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});}
+  function put(path,body){return api(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});}
+  function toast(msg,isErr){
+    var t=document.getElementById('toast');
+    t.innerHTML='<div class="alert '+(isErr?'alert-danger':'alert-success')+' shadow py-2 px-3 mb-0">'+esc(msg)+'</div>';
+    setTimeout(function(){t.innerHTML='';},3200);
+  }
+  function fail(e){toast(e.message||String(e),true);}
+
+  // ---------- 视图切换 ----------
+  function go(view){
+    if(!token && view!=='entry'){view='entry';}
+    state.view=view;
+    document.querySelectorAll('.view').forEach(function(v){v.classList.add('d-none');});
+    var el=document.getElementById('view-'+view); if(el) el.classList.remove('d-none');
+    document.querySelectorAll('#mainNav .nav-link').forEach(function(a){
+      a.classList.toggle('active',a.dataset.view===view);
+    });
+    if(location.hash!=='#'+view) location.hash=view;
+    var loaders={workspace:loadWorkspace,brainstorm:loadIdeas,voting:loadVoting,
+                 tasks:loadTasks,gallery:loadGallery,mainpage:loadMainPage,stats:loadStats};
+    if(loaders[view]) loaders[view]().catch(fail);
+    refreshNotifBadge();
+  }
+  window.addEventListener('hashchange',function(){
+    var v=location.hash.replace('#','');
+    if(v&&v!==state.view&&['workspace','brainstorm','voting','tasks','gallery','mainpage','stats'].includes(v)) go(v);
+  });
+
+  // ---------- 身份与登录态 ----------
+  // 兼容两种返回：创建/加入返回 {team, member}；team/info 返回 {team, members, me}
+  function applySession(data){
+    var mem=data.member||data.me;
+    token=mem.token; localStorage.setItem(TOKEN_KEY,token);
+    state.me=mem; state.team=data.team; state.phase=data.team.phase;
+    document.getElementById('mainNav').style.display='flex';
+    document.getElementById('notifBtn').classList.remove('d-none');
+    document.getElementById('logoutBtn').classList.remove('d-none');
+    document.getElementById('teamTitle').textContent='当前小组：'+data.team.name+'（'+mem.nickname+' · '+mem.role+'）';
+    refreshNotifBadge(); go('workspace');
+  }
+  function boot(){
+    if(token){
+      api('/team/info').then(function(d){applySession(d);}).catch(function(){token='';localStorage.removeItem(TOKEN_KEY);go('entry');});
+    }else{
+      var v=location.hash.replace('#','');
+      go(['workspace','brainstorm','voting','tasks','gallery','mainpage','stats'].includes(v)?v:'entry');
+    }
+  }
+
+  // ---------- 入口表单 ----------
+  document.getElementById('createForm').addEventListener('submit',function(e){
+    e.preventDefault(); var f=new FormData(e.target);
+    post('/team/create',{name:f.get('name'),password:f.get('password'),description:f.get('description'),
+      leaderName:f.get('leaderName'),role:f.get('role'),note:f.get('note')})
+      .then(applySession).catch(fail);
+  });
+  document.getElementById('joinForm').addEventListener('submit',function(e){
+    e.preventDefault(); var f=new FormData(e.target);
+    post('/team/join',{name:f.get('name'),password:f.get('password'),nickname:f.get('nickname'),
+      role:f.get('role'),note:f.get('note')}).then(applySession).catch(fail);
+  });
+  document.getElementById('logoutBtn').onclick=function(){
+    token='';localStorage.removeItem(TOKEN_KEY);
+    document.getElementById('mainNav').style.display='none';
+    document.getElementById('notifBtn').classList.add('d-none');
+    document.getElementById('logoutBtn').classList.add('d-none');
+    document.getElementById('teamTitle').textContent='';
+    go('entry');
+  };
+
+  // ---------- 工作台 ----------
+  var PHASES=[['brainstorm','① 头脑风暴'],['voting','② 投票定主创意'],['delivery','③ 要求卡与交付']];
+  function loadWorkspace(){
+    return api('/team/info').then(function(d){
+      state.team=d.team;state.me=d.me;state.phase=d.team.phase;
+      document.getElementById('teamTitle').textContent='当前小组：'+d.team.name+'（'+d.me.nickname+' · '+d.me.role+'）';
+      document.getElementById('wsSub').textContent=d.team.description||'GameJam 小组工作台';
+      var cur=PHASES.findIndex(function(p){return p[0]===d.team.phase;});
+      document.getElementById('phaseBar').innerHTML=PHASES.map(function(p,i){
+        return '<span class="phase-step '+(i===cur?'on':(i<cur?'done':''))+'">'+p[1]+'</span>';
+      }).join('')+'<span class="ms-auto small text-secondary">当前：'+(d.team.phase==='brainstorm'?'头脑风暴':d.team.phase==='voting'?'投票':'交付')+'</span>';
+      var act='';
+      if(d.me.leader){
+        if(d.team.phase==='brainstorm') act='<button class="btn btn-gold btn-sm" data-phase="voting">进入投票环节 →</button>';
+        if(d.team.phase==='voting') act='<button class="btn btn-gold btn-sm" data-phase="delivery">进入交付环节 →</button>';
+      }else{
+        act='<span class="small text-secondary">阶段由组长推进；你已完成加入并选定职责</span>';
+      }
+      document.getElementById('phaseActions').innerHTML=act;
+      document.querySelectorAll('#phaseActions [data-phase]').forEach(function(b){
+        b.onclick=function(){post('/team/phase',{phase:b.dataset.phase}).then(function(){toast('阶段已切换');loadWorkspace();}).catch(fail);};
+      });
+      document.getElementById('memberList').innerHTML=d.members.map(function(m){
+        return '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">'
+          +'<div><b>'+esc(m.nickname)+'</b> '+(m.leader?'<span class="badge bg-warning text-dark ms-1">组长</span>':'')
+          +'<div class="small text-secondary">'+esc(m.note||'—')+'</div></div>'
+          +'<span class="role-tag '+esc(m.role)+'">'+esc(m.role)+'</span></div>';
+      }).join('');
+    });
+  }
+
+  // ---------- 头脑风暴 ----------
+  function loadIdeas(){
+    return api('/ideas').then(function(rows){
+      document.getElementById('ideaGrid').innerHTML=rows.length?rows.map(function(i){
+        return '<div class="col-md-6"><div class="card p-3 idea-card '+(i.mine?'mine':'')+'">'
+          +'<div class="d-flex justify-content-between align-items-start mb-2">'
+          +'<span class="anon-tag">'+(i.mine?'我的匿名创意卡':'匿名创意卡')+'</span>'
+          +'<span class="small text-secondary">'+i.commentCount+' 条意见 · '+i.votes+' 票</span></div>'
+          +'<h3 class="h6 page-title mb-1">'+esc(i.summary)+'</h3>'
+          +'<p class="small text-secondary mb-2">'+esc(i.detail||'—')+'</p>'
+          +(i.refImage?'<img src="'+esc(i.refImage)+'" class="img-fluid rounded mb-2" style="max-height:160px;object-fit:cover">':'')
+          +'<div class="d-flex gap-2 flex-wrap">'
+          +'<button class="btn btn-sm btn-outline-purple" data-comment="'+i.id+'">💬 意见/回复</button>'
+          +(i.mine?'<button class="btn btn-sm btn-gold" data-edit="'+i.id+'">✏️ 修改卡片</button>':'')
+          +'</div></div></div>';
+      }).join(''):'<div class="col-12"><div class="alert alert-light">还没有创意卡，点右上角制作第一张吧</div></div>';
+      document.querySelectorAll('[data-comment]').forEach(function(b){b.onclick=function(){openComments(b.dataset.comment);};});
+      document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){openEditIdea(b.dataset.edit);};});
+    });
+  }
+  var ideaCache=[];
+  function openEditIdea(id){
+    api('/ideas').then(function(rows){
+      ideaCache=rows;
+      var i=rows.find(function(x){return String(x.id)===String(id);});
+      var f=document.getElementById('ideaForm');
+      f.editId.value=i.id;f.summary.value=i.summary;f.detail.value=i.detail||'';f.refImage.value=i.refImage||'';
+      document.querySelector('#ideaModal .modal-title').textContent='修改我的匿名创意卡';
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('ideaModal')).show();
+    }).catch(fail);
+  }
+  document.getElementById('ideaForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=new FormData(e.target),id=f.get('editId');
+    var body={summary:f.get('summary'),detail:f.get('detail'),refImage:f.get('refImage')};
+    (id?put('/ideas/'+id,body):post('/ideas',body))
+      .then(function(){toast(id?'卡片已修改':'创意卡已加入卡组');bootstrap.Modal.getInstance(document.getElementById('ideaModal')).hide();e.target.reset();loadIdeas();})
+      .catch(fail);
+  });
+  // 打开modal新建时复位标题
+  document.getElementById('ideaModal').addEventListener('show.bs.modal',function(){
+    document.querySelector('#ideaModal .modal-title').textContent='制作匿名创意卡';
+    document.getElementById('ideaForm').editId.value='';
+    document.getElementById('ideaForm').reset();
+  });
+
+  function openComments(ideaId){
+    document.getElementById('commentForm').ideaId.value=ideaId;
+    document.getElementById('commentForm').parentId.value='';
+    document.getElementById('commentTitle').textContent='意见与回复';
+    api('/ideas/'+ideaId+'/comments').then(function(list){renderComments(list);});
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('commentModal')).show();
+  }
+  function renderComments(list){
+    document.getElementById('commentList').innerHTML=list.length?list.map(function(c){
+      return '<div class="notif-item '+(c.isMine?'':'')+'" style="margin-left:'+(c.parentId?'24px':'0')+'">'
+        +'<div><b>'+esc(c.authorName)+'</b> '+(c.ownerReply?'<span class="anon-tag">卡片制作者</span>':'')
+        +' <span class="small text-secondary">'+esc((c.createdAt||'').slice(0,16).replace('T',' '))+'</span></div>'
+        +'<div>'+esc(c.content)+'</div>'
+        +'<button class="btn btn-link btn-sm p-0" data-reply="'+c.id+'">回复</button></div>';
+    }).join(''):'<div class="text-secondary small">还没有意见，来说说你的想法</div>';
+    document.querySelectorAll('[data-reply]').forEach(function(b){
+      b.onclick=function(){document.getElementById('commentForm').parentId.value=b.dataset.reply;toast('已选择回复，请输入内容');};
+    });
+  }
+  document.getElementById('commentForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=new FormData(e.target),id=f.get('ideaId');
+    post('/ideas/'+id+'/comments',{content:f.get('content'),parentId:f.get('parentId')||null})
+      .then(function(){e.target.reset();e.target.ideaId.value=id;
+        api('/ideas/'+id+'/comments').then(renderComments);refreshNotifBadge();toast('意见已发送');})
+      .catch(fail);
+  });
+
+  // ---------- 投票 ----------
+  function loadVoting(){
+    return api('/ideas').then(function(rows){
+      document.getElementById('voteGrid').innerHTML=rows.map(function(i){
+        return '<div class="col-md-6"><div class="card p-3">'
+          +'<div class="d-flex justify-content-between"><span class="anon-tag">匿名创意卡</span><span class="badge bg-warning text-dark">'+i.votes+' 票</span></div>'
+          +'<h3 class="h6 page-title mt-2 mb-1">'+esc(i.summary)+'</h3><p class="small text-secondary">'+esc(i.detail||'')+'</p>'
+          +'<button class="btn btn-primary btn-sm" data-vote="'+i.id+'">👍 投它一票</button></div></div>';
+      }).join('')||'<div class="col-12"><div class="alert alert-light">还没有创意卡</div></div>';
+      document.querySelectorAll('[data-vote]').forEach(function(b){
+        b.onclick=function(){post('/ideas/'+b.dataset.vote+'/vote',{}).then(function(){toast('投票成功');loadVoting();}).catch(fail);};
+      });
+    });
+  }
+  document.getElementById('settleBtn').onclick=function(){
+    post('/vote/settle',{}).then(function(d){toast('主创意已确定：'+d.mainIdea.summary);go('workspace');}).catch(fail);
+  };
+
+  // ---------- 待办与要求卡 ----------
+  function loadTasks(){
+    return api('/tasks').then(function(rows){
+      document.getElementById('taskGrid').innerHTML=rows.length?rows.map(function(c){
+        var ds=c.deliveries||[];
+        return '<div class="col-md-6"><div class="card p-3">'
+          +'<div class="d-flex justify-content-between align-items-center"><span class="role-tag '+esc(c.role)+'">'+esc(c.role)+'卡</span>'
+          +'<span class="badge '+(c.status==='DONE'?'bg-success':'bg-secondary')+'">'+(c.status==='DONE'?'已交付':'待交付')+'</span></div>'
+          +'<h3 class="h6 page-title mt-2 mb-1">'+esc(c.title)+'</h3>'
+          +'<p class="small text-secondary mb-2">'+esc(c.params||'—')+'</p>'
+          +'<div class="small text-secondary mb-2">交付通道：'+esc(c.allowedTypes)+' · 已交 '+ds.length+' 个文件</div>'
+          +(c.myTodo?'<button class="btn btn-gold btn-sm" data-deliver="'+c.id+'">📤 我是'+esc(c.role)+'，去交付</button>'
+                    :'<span class="small text-secondary">属于 '+esc(c.role)+' 职责组员待办</span>')
+          +'</div></div>';
+      }).join(''):'<div class="col-12"><div class="alert alert-light">还没有要求卡，点右上角制作</div></div>';
+      document.querySelectorAll('[data-deliver]').forEach(function(b){
+        b.onclick=function(){document.getElementById('deliverForm').taskCardId.value=b.dataset.deliver;
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('deliverModal')).show();};
+      });
+    });
+  }
+  document.getElementById('taskForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=new FormData(e.target);
+    post('/tasks',{role:f.get('role'),title:f.get('title'),params:f.get('params'),allowedTypes:f.get('allowedTypes')})
+      .then(function(){toast('要求卡已发布，对应职责组员会收到通知');bootstrap.Modal.getInstance(document.getElementById('taskModal')).hide();e.target.reset();loadTasks();})
+      .catch(fail);
+  });
+  document.getElementById('deliverForm').addEventListener('submit',function(e){
+    e.preventDefault();var f=new FormData(e.target),id=f.get('taskCardId');
+    var fd=new FormData();fd.append('file',f.get('file'));fd.append('note',f.get('note')||'');
+    api('/tasks/'+id+'/deliver',{method:'POST',body:fd})
+      .then(function(){toast('交付成功');bootstrap.Modal.getInstance(document.getElementById('deliverModal')).hide();e.target.reset();loadTasks();refreshNotifBadge();})
+      .catch(fail);
+  });
+
+  // ---------- 职责展厅 ----------
+  function loadGallery(){
+    var roles=['全部','策划','程序','音乐','美术'];
+    document.getElementById('galleryFilter').innerHTML=roles.map(function(r){
+      var v=r==='全部'?'':r;
+      return '<button class="btn btn-sm '+(state.roleFilter===v?'btn-primary':'btn-outline-purple')+'" data-role="'+v+'">'+r+'</button>';
+    }).join('');
+    document.querySelectorAll('#galleryFilter [data-role]').forEach(function(b){
+      b.onclick=function(){state.roleFilter=b.dataset.role;loadGallery();};
+    });
+    return api('/gallery'+(state.roleFilter?'?role='+encodeURIComponent(state.roleFilter):'')).then(function(rows){
+      document.getElementById('galleryGrid').innerHTML=rows.length?rows.map(function(d){
+        var preview=(d.fileType==='png'||d.fileType==='jpg')
+          ?'<img src="'+esc(asset(d.filePath))+'" class="img-fluid rounded mb-2" style="max-height:170px;object-fit:cover">':'';
+        var feat='';
+        if(d.role==='策划'&&d.fileType==='docx') feat='<button class="btn btn-sm btn-outline-purple" data-doc="'+d.id+'">⭐ 设为首页策划文档</button>';
+        if(d.role==='美术'&&d.fileType==='png') feat='<button class="btn btn-sm btn-outline-purple" data-bg="'+d.id+'">🖼 加入首页背景</button>';
+        return '<div class="col-md-4"><div class="card p-3">'+preview
+          +'<span class="role-tag '+esc(d.role)+'">'+esc(d.role)+'</span> '
+          +'<span class="badge bg-light text-dark">'+esc(d.fileType.toUpperCase())+'</span>'
+          +'<h3 class="h6 page-title mt-2 mb-1">'+esc(d.fileName)+'</h3>'
+          +'<div class="small text-secondary">'+esc(d.cardTitle)+' · 交付人：'+esc(d.memberName)+'</div>'
+          +'<div class="small text-secondary mb-2">'+esc(d.note||'')+'</div>'
+          +'<a class="btn btn-sm btn-primary" href="'+esc(asset(d.filePath))+'" download="'+esc(d.fileName)+'">⬇ 下载</a> '+feat
+          +'</div></div>';
+      }).join(''):'<div class="col-12"><div class="alert alert-light">暂无交付物</div></div>';
+      document.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){
+        post('/featured/design-doc',{deliveryId:b.dataset.doc}).then(function(){toast('已设为首页策划文档');}).catch(fail);};});
+      document.querySelectorAll('[data-bg]').forEach(function(b){b.onclick=function(){
+        post('/featured/art-bg',{deliveryId:b.dataset.bg}).then(function(){toast('已加入首页背景图');}).catch(fail);};});
+    });
+  }
+
+  // ---------- 主页面 ----------
+  function loadMainPage(){
+    return api('/main').then(function(d){
+      var main=d.mainIdea;
+      document.getElementById('mainHero').innerHTML=
+        '<span class="badge bg-warning text-dark mb-2">主创意</span>'
+        +'<h1 class="h2 fw-bold mb-2">'+(main?esc(main.summary):'尚未投票确定主创意')+'</h1>'
+        +'<p class="mb-1" style="opacity:.9">'+(main?esc(main.detail||''):esc(d.team.description||''))+'</p>'
+        +'<div class="small mt-2" style="opacity:.75">'+esc(d.team.name)+' · '+d.stats.members+' 名成员 · '+d.stats.ideas+' 个创意 · '+d.stats.votes+' 票</div>';
+      // 美术 png 全部展示为背景（自动轮播）
+      var bgs=d.artBackgrounds||[];
+      if(bgs.length){
+        var show=function(){document.getElementById('bgLayer').style.backgroundImage='url('+asset(bgs[state.bgIndex%bgs.length].filePath)+')';};
+        show(); clearInterval(state.bgTimer);
+        if(bgs.length>1) state.bgTimer=setInterval(function(){state.bgIndex=(state.bgIndex+1)%bgs.length;show();},3500);
+      }else{
+        clearInterval(state.bgTimer);
+        document.getElementById('bgLayer').style.backgroundImage='';
+      }
+      var extra='';
+      if(d.designDoc) extra+='<div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">📄 精选策划文档</h2>'
+        +'<p class="small">'+esc(d.designDoc.fileName)+'</p>'
+        +'<a class="btn btn-gold btn-sm" href="'+esc(asset(d.designDoc.filePath))+'" download="'+esc(d.designDoc.fileName)+'">下载策划 docx</a></div></div>';
+      extra+='<div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">🖼 美术背景图（'+bgs.length+' 张）</h2>'
+        +(bgs.length?'<div class="d-flex gap-2 flex-wrap">'+bgs.map(function(b){
+            return '<img src="'+esc(asset(b.filePath))+'" style="width:86px;height:60px;object-fit:cover;border-radius:6px">';}).join('')+'</div>'
+          :'<p class="small text-secondary mb-0">前往「职责展厅」，把美术组交付的 png 加入首页背景</p>')+'</div></div>';
+      document.getElementById('mainExtras').innerHTML=extra;
+    });
+  }
+
+  // ---------- 统计：ECharts + Canvas ----------
+  function loadStats(){
+    return api('/stats').then(function(d){
+      var r=d.byRole, roles=Object.keys(r);
+      var rc=echarts.init(document.getElementById('roleChart'));
+      rc.setOption({tooltip:{trigger:'axis'},legend:{data:['要求卡总数','已交付']},
+        xAxis:{type:'category',data:roles},yAxis:{type:'value'},
+        series:[{name:'要求卡总数',type:'bar',data:roles.map(function(x){return r[x].total;}),itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]}},
+                {name:'已交付',type:'bar',data:roles.map(function(x){return r[x].done;}),itemStyle:{color:'#F5B301',borderRadius:[6,6,0,0]}}]});
+      var vc=echarts.init(document.getElementById('voteChart'));
+      vc.setOption({tooltip:{trigger:'axis'},grid:{left:'14%',right:'6%',bottom:'16%',top:'10%'},
+        xAxis:{type:'category',data:d.ideaLabels,axisLabel:{interval:0,fontSize:10,color:'#6D28D9'}},
+        yAxis:{type:'value'},series:[{type:'bar',data:d.ideaVotes,barWidth:'45%',
+          itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#F5B301',fontWeight:'bold'}}]});
+      // Canvas 装饰：紫黄流动粒子（第11/12周 Canvas 工具复用）
+      var cv=document.getElementById('fxCanvas'),ctx=cv.getContext('2d');
+      var w=cv.width=cv.clientWidth*2,h=cv.height=cv.clientHeight*2;ctx.scale(2,2);
+      var pts=[];for(var i=0;i<26;i++)pts.push({x:Math.random()*cv.clientWidth,y:Math.random()*cv.clientHeight,
+        vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,r:2+Math.random()*3,c:i%3===0?'#F5B301':'#7C3AED'});
+      if(state.fxRaf)cancelAnimationFrame(state.fxRaf);
+      function tick(){ctx.clearRect(0,0,cv.clientWidth,cv.clientHeight);
+        pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;
+          if(p.x<0||p.x>cv.clientWidth)p.vx=-p.vx;if(p.y<0||p.y>cv.clientHeight)p.vy=-p.vy;
+          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=.7;ctx.fill();});
+        ctx.globalAlpha=1;state.fxRaf=requestAnimationFrame(tick);}
+      tick();
+    });
+  }
+
+  // ---------- 通知 ----------
+  function refreshNotifBadge(){
+    if(!token)return;
+    api('/notifications').then(function(list){
+      var n=list.filter(function(x){return !x.read;}).length;
+      document.getElementById('notifBtn').innerHTML='🔔 通知 <span class="badge badge-unread">'+n+'</span>';
+    }).catch(function(){});
+  }
+  document.getElementById('notifBtn').onclick=function(){
+    api('/notifications').then(function(list){
+      document.getElementById('notifList').innerHTML=list.length?list.map(function(n){
+        return '<div class="notif-item '+(n.read?'read':'')+'">'+esc(n.content)
+          +'<div class="small text-secondary">'+esc((n.createdAt||'').slice(0,16).replace('T',' '))+'</div></div>';
+      }).join(''):'<div class="text-secondary">暂无通知</div>';
+      post('/notifications/read',{}).then(refreshNotifBadge);
+    }).catch(fail);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('notifModal')).show();
+  };
+
+  boot();
+})();

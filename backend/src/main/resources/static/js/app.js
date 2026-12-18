@@ -8,12 +8,16 @@
   var token=localStorage.getItem(TOKEN_KEY)||'';
   var state={team:null,me:null,phase:'brainstorm',view:'entry',bgIndex:0,bgTimer:null,roleFilter:''};
 
+  // 后端基地址：由后端托管时用相对路径；直接双击 html (file://) 打开时指向本地 8080
+  var API_BASE=location.protocol==='file:'?'http://localhost:8080':'';
+  function asset(p){ return p?API_BASE+p:p; }   // /uploads/xxx 交付文件在 file:// 下补全域名
+
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
   function api(path,opt){
     opt=opt||{}; opt.headers=opt.headers||{};
     if(token) opt.headers['X-Token']=token;
-    return fetch('/api'+path,opt).then(function(r){return r.json().then(function(j){
+    return fetch(API_BASE+'/api'+path,opt).then(function(r){return r.json().then(function(j){
       if(!j.success) throw new Error(j.message||'请求失败'); return j.data;
     });});
   }
@@ -257,7 +261,7 @@
     return api('/gallery'+(state.roleFilter?'?role='+encodeURIComponent(state.roleFilter):'')).then(function(rows){
       document.getElementById('galleryGrid').innerHTML=rows.length?rows.map(function(d){
         var preview=(d.fileType==='png'||d.fileType==='jpg')
-          ?'<img src="'+esc(d.filePath)+'" class="img-fluid rounded mb-2" style="max-height:170px;object-fit:cover">':'';
+          ?'<img src="'+esc(asset(d.filePath))+'" class="img-fluid rounded mb-2" style="max-height:170px;object-fit:cover">':'';
         var feat='';
         if(d.role==='策划'&&d.fileType==='docx') feat='<button class="btn btn-sm btn-outline-purple" data-doc="'+d.id+'">⭐ 设为首页策划文档</button>';
         if(d.role==='美术'&&d.fileType==='png') feat='<button class="btn btn-sm btn-outline-purple" data-bg="'+d.id+'">🖼 加入首页背景</button>';
@@ -267,7 +271,7 @@
           +'<h3 class="h6 page-title mt-2 mb-1">'+esc(d.fileName)+'</h3>'
           +'<div class="small text-secondary">'+esc(d.cardTitle)+' · 交付人：'+esc(d.memberName)+'</div>'
           +'<div class="small text-secondary mb-2">'+esc(d.note||'')+'</div>'
-          +'<a class="btn btn-sm btn-primary" href="'+esc(d.filePath)+'" download="'+esc(d.fileName)+'">⬇ 下载</a> '+feat
+          +'<a class="btn btn-sm btn-primary" href="'+esc(asset(d.filePath))+'" download="'+esc(d.fileName)+'">⬇ 下载</a> '+feat
           +'</div></div>';
       }).join(''):'<div class="col-12"><div class="alert alert-light">暂无交付物</div></div>';
       document.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){
@@ -289,7 +293,7 @@
       // 美术 png 全部展示为背景（自动轮播）
       var bgs=d.artBackgrounds||[];
       if(bgs.length){
-        var show=function(){document.getElementById('bgLayer').style.backgroundImage='url('+bgs[state.bgIndex%bgs.length].filePath+')';};
+        var show=function(){document.getElementById('bgLayer').style.backgroundImage='url('+asset(bgs[state.bgIndex%bgs.length].filePath)+')';};
         show(); clearInterval(state.bgTimer);
         if(bgs.length>1) state.bgTimer=setInterval(function(){state.bgIndex=(state.bgIndex+1)%bgs.length;show();},3500);
       }else{
@@ -299,10 +303,10 @@
       var extra='';
       if(d.designDoc) extra+='<div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">📄 精选策划文档</h2>'
         +'<p class="small">'+esc(d.designDoc.fileName)+'</p>'
-        +'<a class="btn btn-gold btn-sm" href="'+esc(d.designDoc.filePath)+'" download="'+esc(d.designDoc.fileName)+'">下载策划 docx</a></div></div>';
+        +'<a class="btn btn-gold btn-sm" href="'+esc(asset(d.designDoc.filePath))+'" download="'+esc(d.designDoc.fileName)+'">下载策划 docx</a></div></div>';
       extra+='<div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">🖼 美术背景图（'+bgs.length+' 张）</h2>'
         +(bgs.length?'<div class="d-flex gap-2 flex-wrap">'+bgs.map(function(b){
-            return '<img src="'+esc(b.filePath)+'" style="width:86px;height:60px;object-fit:cover;border-radius:6px">';}).join('')+'</div>'
+            return '<img src="'+esc(asset(b.filePath))+'" style="width:86px;height:60px;object-fit:cover;border-radius:6px">';}).join('')+'</div>'
           :'<p class="small text-secondary mb-0">前往「职责展厅」，把美术组交付的 png 加入首页背景</p>')+'</div></div>';
       document.getElementById('mainExtras').innerHTML=extra;
     });

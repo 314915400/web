@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameJam 交付系统</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/theme.css" rel="stylesheet">
+<script src="assets/echarts.min.js"></script>
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="topbar" id="topbar">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div><span class="brand">GameJam 交付系统<span class="dot">●</span></span>
+      <span class="ms-3 small text-white-50 d-none d-md-inline" id="teamTitle"></span></div>
+    <div class="d-flex align-items-center gap-2">
+      <ul class="nav nav-pills" id="mainNav" style="display:none">
+        <li class="nav-item"><a class="nav-link" href="#workspace" data-view="workspace">工作台</a></li>
+        <li class="nav-item"><a class="nav-link" href="#brainstorm" data-view="brainstorm">头脑风暴</a></li>
+        <li class="nav-item"><a class="nav-link" href="#voting" data-view="voting">投票</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tasks" data-view="tasks">待办交付</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery" data-view="gallery">职责展厅</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mainpage" data-view="mainpage">主页面</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stats" data-view="stats">统计</a></li>
+      </ul>
+      <button class="btn btn-sm btn-gold d-none" id="notifBtn">🔔 通知 <span class="badge badge-unread" id="unreadBadge">0</span></button>
+      <button class="btn btn-sm btn-outline-light d-none" id="logoutBtn">退出</button>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4" id="app">
+  <!-- ================= 视图1：入口（建组/加入） ================= -->
+  <section class="view" id="view-entry">
+    <div class="text-center mb-4">
+      <h1 class="h2 page-title">别再让开场浪费一小时</h1>
+      <p class="page-sub">用系统引导临时组队：快速分享创意 → 匿名投票定方向 → 按职责交付文件</p>
+    </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h2 class="h5 page-title mb-3">🆕 组长创建小组</h2>
+          <form id="createForm">
+            <label class="form-label">组名 *</label><input class="form-control" name="name" placeholder="例如：Pixel Jam 第9组" required>
+            <label class="form-label mt-2">加入密码（可选，留空=公开）</label><input class="form-control" name="password" type="password" placeholder="设密码后组员需输入">
+            <label class="form-label mt-2">比赛主题 / 小组简介</label><input class="form-control" name="description" placeholder="例如：48小时 GameJam · 主题「once upon a time」">
+            <label class="form-label mt-2">组长昵称 *</label><input class="form-control" name="leaderName" placeholder="你的昵称" required>
+            <label class="form-label mt-2">担任职责</label>
+            <select class="form-select" name="role"><option>策划</option><option>程序</option><option>音乐</option><option>美术</option></select>
+            <label class="form-label mt-2">备注（擅长方向）</label><input class="form-control" name="note" placeholder="例如：关卡设计 / Unity 程序">
+            <button class="btn btn-primary w-100 mt-3" type="submit">创建并进入小组</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4 h-100">
+          <h2 class="h5 page-title mb-3">👥 组员加入小组</h2>
+          <form id="joinForm">
+            <label class="form-label">组名 *</label><input class="form-control" name="name" placeholder="输入组长创建的组名" required>
+            <label class="form-label mt-2">小组密码（若组长设置了）</label><input class="form-control" name="password" type="password" placeholder="公开小组可留空">
+            <label class="form-label mt-2">昵称 *</label><input class="form-control" name="nickname" placeholder="你的昵称" required>
+            <label class="form-label mt-2">挑选职责 *</label>
+            <select class="form-select" name="role"><option>策划</option><option>程序</option><option>音乐</option><option>美术</option></select>
+            <label class="form-label mt-2">备注（擅长方向 / 想做的部分）</label><input class="form-control" name="note" placeholder="例如：像素美术、BGM、玩法策划">
+            <button class="btn btn-gold w-100 mt-3" type="submit">加入小组</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 视图2：工作台 ================= -->
+  <section class="view d-none" id="view-workspace">
+    <h1 class="h3 page-title mb-1">工作台</h1><p class="page-sub mb-3" id="wsSub"></p>
+    <div class="card p-3"><div class="phase-bar" id="phaseBar"></div>
+      <div class="mt-3 d-flex gap-2 flex-wrap" id="phaseActions"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-5"><div class="card p-3"><h2 class="h6 page-title">小组成员与职责</h2><div id="memberList"></div></div></div>
+      <div class="col-md-7"><div class="card p-3"><h2 class="h6 page-title">流程指引</h2>
+        <ol class="small mb-0" style="line-height:2">
+          <li><b>头脑风暴</b>：每人匿名制作创意卡（简介/详细介绍/参考图），互提意见，制作者收到通知后可回复并修改</li>
+          <li><b>投票</b>：每人一票，组长结算后票数最高者成为主创意</li>
+          <li><b>交付</b>：组长/组员下达按职责分类的要求卡，对应职责组员在待办列表交付文件</li>
+          <li><b>主页面</b>：选一篇策划 docx 置顶，所有美术 png 自动成为背景图</li>
+        </ol></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 视图3：头脑风暴 ================= -->
+  <section class="view d-none" id="view-brainstorm">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <div><h1 class="h3 page-title mb-1">头脑风暴 · 匿名创意卡</h1><p class="page-sub mb-0">卡片不记名；有意见时制作者会收到通知，可回复与修改</p></div>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#ideaModal">＋ 制作创意卡</button>
+    </div>
+    <div class="row g-3" id="ideaGrid"></div>
+  </section>
+
+  <!-- ================= 视图4：投票 ================= -->
+  <section class="view d-none" id="view-voting">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <div><h1 class="h3 page-title mb-1">投票环节</h1><p class="page-sub mb-0">每人一票，票数最多的创意成为主创意</p></div>
+      <button class="btn btn-gold btn-sm" id="settleBtn">🏆 组长结束投票并结算</button>
+    </div>
+    <div class="row g-3" id="voteGrid"></div>
+  </section>
+
+  <!-- ================= 视图5：待办交付 ================= -->
+  <section class="view d-none" id="view-tasks">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <div><h1 class="h3 page-title mb-1">待办列表 · 要求卡片</h1><p class="page-sub mb-0">按职责分为策划/程序/音乐/美术卡，对应职责组员可交付文件</p></div>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#taskModal">＋ 制作要求卡</button>
+    </div>
+    <div class="row g-3" id="taskGrid"></div>
+  </section>
+
+  <!-- ================= 视图6：职责展厅 ================= -->
+  <section class="view d-none" id="view-gallery">
+    <h1 class="h3 page-title mb-1">职责展厅</h1><p class="page-sub mb-3">查看其它组员交付的所有文件：策划 docx 可设为首页文档，美术 png 自动进入主页面背景（可置顶）</p>
+    <div class="mb-3 d-flex gap-2 flex-wrap" id="galleryFilter"></div>
+    <div class="row g-3" id="galleryGrid"></div>
+  </section>
+
+  <!-- ================= 视图7：主页面展示 ================= -->
+  <section class="view d-none" id="view-mainpage">
+    <h1 class="h3 page-title mb-1">项目主页面</h1><p class="page-sub mb-3">主创意 + 精选策划文档 + 美术背景图自动聚合</p>
+    <div class="bg-stage mb-3" id="bgStage">
+      <div class="bg-layer" id="bgLayer"></div>
+      <div class="bg-content" id="mainHero"></div>
+    </div>
+    <div class="row g-3" id="mainExtras"></div>
+  </section>
+
+  <!-- ================= 视图8：统计（ECharts + Canvas装饰） ================= -->
+  <section class="view d-none" id="view-stats">
+    <h1 class="h3 page-title mb-1">项目统计</h1><p class="page-sub mb-3">数据来自后端接口 · ECharts 图表 + Canvas 装饰</p>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">各职责要求卡完成情况</h2><div id="roleChart" style="height:320px"></div></div></div>
+      <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">创意卡票数排行</h2><div id="voteChart" style="height:320px"></div></div></div>
+      <div class="col-12"><div class="card p-3"><h2 class="h6 page-title">Canvas 氛围装饰（GameJam 能量条）</h2><canvas id="fxCanvas" class="mini-canvas"></canvas></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 弹窗：制作创意卡 ===== -->
+<div class="modal fade" id="ideaModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title page-title">制作匿名创意卡</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <form id="ideaForm">
+      <label class="form-label">一句话简介 *</label><input class="form-control" name="summary" placeholder="例如：用画笔把影子变成可操控角色" required>
+      <label class="form-label mt-2">详细介绍</label><textarea class="form-control" name="detail" rows="4" placeholder="玩法、机制、美术风格、技术实现…"></textarea>
+      <label class="form-label mt-2">参考图 URL（可选）</label><input class="form-control" name="refImage" placeholder="https://... 或 /uploads/...">
+      <input type="hidden" name="editId" value="">
+      <button class="btn btn-primary w-100 mt-3" type="submit">加入创意卡组</button>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- ===== 弹窗：意见与回复 ===== -->
+<div class="modal fade" id="commentModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title page-title" id="commentTitle">意见与回复</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div id="commentList" class="mb-3" style="max-height:320px;overflow:auto"></div>
+    <form id="commentForm">
+      <input type="hidden" name="ideaId"><input type="hidden" name="parentId" value="">
+      <div class="d-flex gap-2"><input class="form-control" name="content" placeholder="写下你的意见或回复…" required>
+        <button class="btn btn-primary" type="submit">发送</button></div>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- ===== 弹窗：制作要求卡 ===== -->
+<div class="modal fade" id="taskModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title page-title">制作职责要求卡</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <form id="taskForm">
+      <label class="form-label">职责分类 *</label>
+      <select class="form-select" name="role"><option>策划</option><option>程序</option><option>音乐</option><option>美术</option></select>
+      <label class="form-label mt-2">卡片标题 *</label><input class="form-control" name="title" placeholder="例如：主界面 UI 设计稿" required>
+      <label class="form-label mt-2">参数 / 要求说明</label><textarea class="form-control" name="params" rows="3" placeholder="尺寸、格式、风格、技术栈等"></textarea>
+      <label class="form-label mt-2">交付通道允许的格式</label><input class="form-control" name="allowedTypes" value="zip,png,jpg,docx,xlsx">
+      <button class="btn btn-primary w-100 mt-3" type="submit">发布要求卡</button>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- ===== 弹窗：交付文件 ===== -->
+<div class="modal fade" id="deliverModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title page-title">交付文件</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <form id="deliverForm">
+      <input type="hidden" name="taskCardId">
+      <label class="form-label">选择文件 *</label><input class="form-control" type="file" name="file" required>
+      <label class="form-label mt-2">交付备注</label><input class="form-control" name="note" placeholder="版本说明 / 内容说明">
+      <button class="btn btn-gold w-100 mt-3" type="submit">上传交付</button>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- ===== 弹窗：通知 ===== -->
+<div class="modal fade" id="notifModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title page-title">通知消息</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body" id="notifList"></div>
+</div></div></div>
+
+<div class="toast-msg" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

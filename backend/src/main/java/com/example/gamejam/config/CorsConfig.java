@@ -11,5 +11,8 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry r) {
         r.addMapping("/api/**").allowedOriginPatterns("*")
          .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS").allowedHeaders("*");
+        // /uploads/** 交付文件也允许跨域读取（直接双击 file:// 打开主界面时图片/下载可用）
+        r.addMapping("/uploads/**").allowedOriginPatterns("*")
+         .allowedMethods("GET", "HEAD", "OPTIONS").allowedHeaders("*");
     }
 }
