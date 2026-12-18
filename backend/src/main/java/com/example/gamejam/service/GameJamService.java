@@ -121,11 +121,22 @@ public class GameJamService {
         if (t.getPassword() != null && !t.getPassword().equals(password == null ? "" : password.trim()))
             throw new IllegalArgumentException("小组密码不正确");
         if (nickname == null || nickname.isBlank()) throw new IllegalArgumentException("请填昵称");
-        Member m = addMemberInternal(t, nickname, role, note, false);
+        String nick = nickname.trim();
+
+        // 同小组已存在同名成员 → 这是「登回」：退出后凭 组名+密码+昵称 恢复原身份，
+        // 不新建成员；原来的 token / 匿名编号 / 创意卡 / 交付记录都还在。
+        Member existing = memberRepo.findFirstByTeamIdAndNicknameOrderByIdAsc(t.getId(), nick).orElse(null);
+        if (existing != null) {
+            Map<String, Object> data = new LinkedHashMap<>();
+            data.put("team", t); data.put("member", existing); data.put("rejoined", true);
+            return ok(data);
+        }
+
+        Member m = addMemberInternal(t, nick, role, note, false);
         // 通知组长有新组员加入
         memberRepo.findByTeamId(t.getId()).stream()
                  .filter(Member::getLeader).findFirst()
-                 .ifPresent(l -> notify(l.getId(), "JOIN", nickname + " 加入了小组（职责：" + m.getRole() + "）", m.getId()));
+                 .ifPresent(l -> notify(l.getId(), "JOIN", nick + " 加入了小组（职责：" + m.getRole() + "）", m.getId()));
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("team", t); data.put("member", m);
         return ok(data);

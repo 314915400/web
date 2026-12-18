@@ -5,9 +5,10 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
-/** 组员：所属小组、昵称、职责、备注、匿名编号、登录令牌 */
+/** 组员：所属小组、昵称、职责、备注、匿名编号、登录令牌；组内昵称唯一（同昵称登录即恢复原身份） */
 @Entity
-@Table(name = "gj_member")
+@Table(name = "gj_member",
+       uniqueConstraints = @UniqueConstraint(name = "uk_member_team_nickname", columnNames = {"team_id", "nickname"}))
 @EntityListeners(AuditingEntityListener.class)
 public class Member {
     public Member() {}

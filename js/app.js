@@ -81,7 +81,11 @@
   document.getElementById('joinForm').addEventListener('submit',function(e){
     e.preventDefault(); var f=new FormData(e.target);
     post('/team/join',{name:f.get('name'),password:f.get('password'),nickname:f.get('nickname'),
-      role:f.get('role'),note:f.get('note')}).then(applySession).catch(fail);
+      role:f.get('role'),note:f.get('note')}).then(function(d){
+        applySession(d);
+        toast(d.rejoined ? '欢迎回来，'+d.member.nickname+'！已恢复你原来的身份'
+                         : '已加入小组，欢迎 '+d.member.nickname);
+      }).catch(fail);
   });
   document.getElementById('logoutBtn').onclick=function(){
     token='';localStorage.removeItem(TOKEN_KEY);
@@ -90,6 +94,7 @@
     document.getElementById('logoutBtn').classList.add('d-none');
     document.getElementById('teamTitle').textContent='';
     go('entry');
+    toast('已退出。回到这里填「组名+密码+你之前用过的昵称」即可登回原身份');
   };
 
   // ---------- 工作台 ----------
