@@ -6,7 +6,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.example</groupId>
-  <artifactId>finalexam</artifactId>
+  <artifactId>gamejam</artifactId>
   <version>1.0.0</version>
 
   <!-- 继承 Spring Boot 官方父工程，依赖版本统一管理 -->

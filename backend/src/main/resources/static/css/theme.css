@@ -1,0 +1,49 @@
+/* ============================================================
+   GameJam 交付系统 · 全局主题（紫黄 2:1，延续成绩通配色）
+   ============================================================ */
+:root{
+  --purple-900:#2E1065; --purple-700:#6D28D9; --purple-600:#7C3AED;
+  --purple-500:#8B5CF6; --purple-400:#A78BFA; --purple-200:#DDD6FE; --purple-100:#EDE9FE;
+  --gold:#F5B301; --gold-light:#FCD34D; --gold-pale:#FEF3C7;
+  --ink:#2E1065; --sub:#8B7FB5; --line:#E9E4F5; --bg:#FAF8FF;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;margin:0}
+a{color:var(--purple-600);text-decoration:none}
+.topbar{background:linear-gradient(100deg,var(--purple-900),var(--purple-600));color:#fff;padding:12px 0;box-shadow:0 2px 12px rgba(109,40,217,.18)}
+.topbar .brand{font-size:19px;font-weight:800;letter-spacing:1px;color:#fff}
+.topbar .dot{color:var(--gold)}
+.nav-pills .nav-link{color:#EDE9FE;font-size:13px;padding:7px 12px;border-radius:8px}
+.nav-pills .nav-link.active,.nav-pills .nav-link:hover{background:var(--gold);color:#3B2A00;font-weight:600}
+.badge-unread{background:var(--gold);color:#3B2A00}
+.card{border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(109,40,217,.07);margin-bottom:14px}
+.page-title{font-weight:800;color:var(--purple-900)}
+.page-sub{color:var(--sub);font-size:13px}
+.btn-primary{background:var(--purple-600);border-color:var(--purple-600)}
+.btn-primary:hover{background:var(--purple-700);border-color:var(--purple-700)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#3B2A00;font-weight:600}
+.btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light);color:#3B2A00}
+.btn-outline-purple{border-color:var(--purple-400);color:var(--purple-700)}
+.btn-outline-purple:hover{background:var(--purple-100);color:var(--purple-900)}
+.phase-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.phase-step{padding:6px 14px;border-radius:20px;font-size:12px;background:#eee9f8;color:var(--sub)}
+.phase-step.on{background:var(--purple-600);color:#fff;font-weight:600}
+.phase-step.done{background:var(--gold-pale);color:#8a6100}
+.idea-card{border-left:4px solid var(--purple-500);transition:.15s}
+.idea-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(109,40,217,.12)}
+.idea-card.mine{border-left-color:var(--gold)}
+.anon-tag{background:var(--purple-100);color:var(--purple-700);font-size:11px;padding:2px 8px;border-radius:10px}
+.role-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:12px;background:var(--purple-100);color:var(--purple-700);font-weight:600}
+.role-tag.策划{background:#EDE9FE;color:#6D28D9}
+.role-tag.程序{background:#FEF3C7;color:#92600A}
+.role-tag.音乐{background:#F3E8FF;color:#7E22CE}
+.role-tag.美术{background:#FFF7DB;color:#9A6B00}
+.bg-stage{position:relative;border-radius:14px;overflow:hidden;min-height:260px;background:linear-gradient(120deg,#2E1065,#7C3AED);color:#fff}
+.bg-stage .bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.62;transition:background-image .6s}
+.bg-stage .bg-content{position:relative;z-index:1;padding:28px}
+.notif-item{border-left:3px solid var(--gold);padding:8px 12px;margin-bottom:8px;background:#fff;border-radius:0 8px 8px 0;font-size:13px}
+.notif-item.read{border-left-color:#d8d0ec;color:var(--sub)}
+.dropzone{border:2px dashed var(--purple-400);border-radius:12px;padding:20px;text-align:center;color:var(--sub);cursor:pointer}
+.dropzone:hover{background:var(--purple-100)}
+.toast-msg{position:fixed;right:20px;bottom:20px;z-index:9999}
+.mini-canvas{display:block;width:100%;height:90px;border-radius:10px}

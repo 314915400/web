@@ -1,65 +1,102 @@
-# 期末考核项目 · Web 端
+# GameJam 交付系统
 
-> HTML5 移动应用开发 · 期末考核 · 第9组 周柏至 24068240306
-> 本仓库为期末项目底子，技术栈覆盖本学期全部工具。
+> JavaWeb · 期末项目 · 第9组 周柏至 24068240306
+> 解决临时组队打 GameJam 时「开场浪费一小时」的痛点：用系统引导团队**快速分享创意 → 匿名投票定方向 → 按职责交付文件 → 自动聚合出项目主页面**。
 
-## 一、项目定位（待定，先按成绩管理系统搭底子）
+## 一、用户使用流程
 
-整个学期的需求文档、原型图、Vue 组件化、SpringBoot+MySQL、Canvas、动画小游戏都围绕**成绩管理系统**展开，期末考核"用到之前所有工具"，因此默认按**成绩管理系统 Web 端全栈项目**搭建底子。项目主题确定后可直接在此骨架上改。
+1. **建组 / 加入**：组长创建小组（可设加入密码），填写组名、简介；组员输入组名+密码加入，挑选职责（策划/程序/音乐/美术）并写备注。
+2. **头脑风暴**：每人可制作**匿名创意卡**（简介 / 详细介绍 / 参考图）。所有卡片不记名展示；任何人可对卡片**发表意见**，制作者会收到**通知**，可**回复**意见、**修改**自己的卡片（非制作者不能改）。
+3. **投票**：所有人都可对卡片投票（一人一票），组长结束投票并**结算**，票数最高的卡片成为**主创意**。
+4. **交付文件**：按职责发布**要求卡片**（策划卡/程序卡/音乐卡/美术卡，带参数与交付通道），对应职责组员在**待办列表**看到自己的卡并交付文件（zip / png / jpg / docx / xlsx）；组员可前往**职责展厅**查看其他组员交付的所有文件。
+5. **主页面**：策划职责的 docx 可**选择一篇**放在主页面；美术职责交付的**所有 png 自动**成为主页面背景图（自动轮播），并汇总主创意与小组信息。
+6. **统计**：各职责要求卡完成情况柱状图 + 创意票数排行（ECharts），Canvas 做氛围装饰。
 
-## 二、本学期工具链（期末要用到的）
+## 二、五维评分自评对照
 
-| 层 | 工具 | 本学期出处 |
-|---|---|---|
-| 结构 | HTML5 语义化、Bootstrap5 | 第1、7周 |
-| 样式 | CSS、Flex/Grid、响应式 | 第1、6周 |
-| 脚本 | 原生 JS（fetch / 事件 / 校验） | 第5、7周 |
-| 框架 | Vue3 + ElementPlus | 第4、6周 |
-| 绘图/动画 | Canvas 2D、requestAnimationFrame | 第11、12周 |
-| 后端 | SpringBoot 3 + Spring MVC | 第9-10周 |
-| 持久层 | Spring Data JPA + Hibernate | 第9-10周 |
-| 数据库 | MySQL 8.4 | 第9-10周 |
-| 版本管理 | Git + GitHub | 本仓库 |
-| 测试/验证 | Playwright（本机 Chrome） | 各周实验 |
+| 维度 | 项目对应点 |
+|---|---|
+| 实用性（25%） | 直击 GameJam 临时组队开场低效的痛点：创意匿名分享降低心理门槛、通知/回复闭环、一人一票快速决策、按职责待办 + 统一交付通道避免文件散落群里 |
+| 创新性（15%） | **匿名创意卡** + 匿名编号机制（卡片不记名但制作者能收通知/回复/修改）；按职责分类的交付通道与待办；主页面自动聚合（策划 docx 精选 + 美术 png 自动背景） |
+| 完整度（25%） | 建组→加入→头脑风暴→投票→结算→要求卡→交付→展厅→主页面→统计，**全链路真实可走通**；SpringBoot + MySQL 真实存取，无硬编码假数据 |
+| 难度（15%） | 匿名身份校验（token + anonCode 分离）、JPA 多实体建模（9 张表）、文件上传与格式白名单校验、跨职责权限控制、投票唯一约束与结算、Spring 静态资源映射 |
+| 团队合作与项目管理（20%） | Git 仓库分阶段提交；接口契约文档；端到端验证（57 项断言）+ 前端 UI 冒烟（23 项）；5 角色完整演示数据 |
 
-## 三、目录结构（规划）
+## 三、技术栈（用到本学期全部工具）
+
+| 层 | 技术 |
+|---|---|
+| 结构/样式 | HTML5、CSS3（紫黄 2:1 主题）、Bootstrap 5 响应式 |
+| 脚本 | 原生 JS（fetch、hash 路由、FormData 上传） |
+| 图表/动画 | ECharts 5（统计页双图）、Canvas 2D（能量粒子装饰） |
+| 后端 | SpringBoot 3.3.4（Web + Validation） |
+| 持久层 | Spring Data JPA + Hibernate（ddl-auto 自动建表 + @CreatedDate 审计） |
+| 数据库 | MySQL 8.4（gamejam_db，9 张表） |
+| 文件存储 | 本地 uploads/ + `/uploads/**` 静态映射 |
+| 版本管理 | Git |
+
+## 四、目录结构
 
 ```
 web/
-├── .gitignore            # 忽略构建产物/依赖/密码/IDE
-├── README.md             # 本文件
-├── backend/              # SpringBoot 后端
-├── frontend/             # 前端页面（HTML/CSS/JS/Vue/Canvas）
-├── database/             # 建库脚本、初始化 SQL
-│   └── schema.sql
-└── docs/                 # 设计文档、报告
+├── backend/                     # SpringBoot 后端
+│   ├── pom.xml
+│   ├── src/main/java/com/example/gamejam/
+│   │   ├── GameJamApplication.java
+│   │   ├── config/  (CorsConfig, UploadConfig)
+│   │   ├── entity/  (Team, Member, Idea, IdeaComment, Notification, Vote, TaskCard, Delivery, Featured)
+│   │   ├── repository/ (9 个 JpaRepository)
+│   │   ├── service/ GameJamService.java   # 核心业务（匿名校验/通知/投票/交付/聚合）
+│   │   └── controller/ GameJamController.java  # REST 接口
+│   ├── src/main/resources/
+│   │   ├── application*.properties
+│   │   └── static/  (index.html, css/theme.css, js/app.js, assets/echarts.min.js)
+│   └── uploads/                 # 运行期上传的交付文件（演示数据已就位）
+├── database/schema.sql          # 建库建表脚本（JPA 也会自动建）
+├── docs/
+│   ├── 接口契约.md               # 接口清单与出入参
+│   └── shots/                   # 9 张运行截图
+└── .gitignore
 ```
 
-## 四、数据库
-
-- 数据库名：`final_exam`（待定，可改）
-- 连接：MySQL 8.4，root / 本地
-- **密码不写入仓库**：放 `application-local.properties`（已被 .gitignore 忽略），提交时用 `application-local.properties.example` 模板
-
-## 五、快速开始（底子搭好后填）
+## 五、运行
 
 ```bash
-# 后端
-cd backend && mvn package && java -jar target/*.jar
+# 1. 启动 MySQL（库 gamejam_db 会自动创建 / 用 schema.sql）
+mysql -uroot -p < database/schema.sql   # 可选
 
-# 前端
-双击 frontend/index.html 或起静态服务器
+# 2. 确认数据库密码（backend/src/main/resources/application-local.properties）
+#    spring.datasource.password=你的密码
 
-# 提交
-git add . && git commit -m "xx" && git push
+# 3. 打包启动（路径含中文，用 java -jar）
+cd backend && mvn clean package -DskipTests
+java -jar target/gamejam-1.0.0.jar
+
+# 4. 浏览器打开
+http://localhost:8080/index.html
 ```
 
-## 六、状态
+**演示数据**（已写入 gamejam_db，可直接登录体验）：
+- 组长：周柏至（策划），小组「第9组-影子农场」，加入密码 `jam2026`
+- 组员：李明（程序）/ 王芳（音乐）/ 赵敏（美术）/ 陈晨（策划）
+- 流程已推进到交付阶段：4 张创意卡、影子农场 3 票为主创意、6 张要求卡、8 个交付文件、主页面已选策划案 + 3 张美术背景
 
-- [x] Git 仓库初始化
-- [x] .gitignore 忽略规则
-- [x] 数据库建立（final_exam，student 表）
-- [x] 后端骨架（SpringBoot + JPA + 完整 CRUD + MySQL 真实连通）
-- [x] 前端骨架（Bootstrap5 + fetch + Canvas 预留）
-- [ ] 项目主题确定（当前按成绩管理系统搭底子）
-- [ ] 业务功能填充（登录/权限、图表、动画等）
+## 六、身份与验证说明
+
+- 加入小组后服务端下发 token（前端 localStorage 保存，请求头 `X-Token` 传递）
+- 匿名性：创意卡只存 `authorAnonCode`（A01、A02…），接口不返回作者身份；`mine` 标记只对本人为 true；修改卡片时服务端校验「当前 token 对应组员的 anonCode == 卡片 anonCode」
+- 权限：只有组长能切阶段/结算；只有对应职责组员能交付该职责的要求卡；交付格式按要求卡 allowedTypes 白名单校验；一人一卡一票（数据库唯一约束）
+- 端到端验证：后端全流程 57 项断言通过；前端 8 视图 UI 冒烟 23 项通过，无 JS 报错
+
+## 七、运行截图
+
+见 `docs/shots/`：
+- `00_入口页.png` 建组/加入
+- `01_工作台.png` 成员与阶段
+- `02_头脑风暴.png` 匿名创意卡
+- `03_投票.png` 投票与结算
+- `04_待办交付.png` 要求卡与待办
+- `05_职责展厅.png` 跨职责查看交付物
+- `06_主页面.png` 主创意 + 策划 docx + 美术背景
+- `07_统计.png` ECharts + Canvas
+- `08_通知.png` 通知中心
