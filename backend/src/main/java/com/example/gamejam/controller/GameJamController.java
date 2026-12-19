@@ -72,6 +72,12 @@ public class GameJamController {
         Long parentId = b.get("parentId") == null ? null : Long.valueOf(b.get("parentId").toString());
         return svc.commentIdea(t, id, String.valueOf(b.get("content")), parentId);
     }
+    /** 卡片滑动表态：右滑 LIKE（喜欢）/ 左滑 PASS（不喜欢）。body {action:"LIKE"|"PASS"} */
+    @PostMapping("/ideas/{id}/react")
+    public Object react(@RequestHeader(value = "X-Token", required = false) String t,
+                        @PathVariable Long id, @RequestBody Map<String, String> b) {
+        return svc.react(t, id, b.get("action"));
+    }
 
     // ---- 3. 投票 ----
     @PostMapping("/ideas/{id}/vote")

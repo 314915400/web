@@ -33,6 +33,7 @@ public class GameJamService {
     private final TaskCardRepository taskRepo;
     private final DeliveryRepository deliveryRepo;
     private final FeaturedRepository featuredRepo;
+    private final IdeaReactionRepository reactionRepo;   // 滑动表态（左滑PASS / 右滑LIKE）
 
     @Value("${gamejam.upload-dir:./uploads}")
     private String uploadDir;
@@ -41,10 +42,11 @@ public class GameJamService {
                           IdeaRepository ideaRepo, IdeaCommentRepository commentRepo,
                           NotificationRepository notifRepo, VoteRepository voteRepo,
                           TaskCardRepository taskRepo, DeliveryRepository deliveryRepo,
-                          FeaturedRepository featuredRepo) {
+                          FeaturedRepository featuredRepo, IdeaReactionRepository reactionRepo) {
         this.teamRepo = teamRepo; this.memberRepo = memberRepo; this.ideaRepo = ideaRepo;
         this.commentRepo = commentRepo; this.notifRepo = notifRepo; this.voteRepo = voteRepo;
         this.taskRepo = taskRepo; this.deliveryRepo = deliveryRepo; this.featuredRepo = featuredRepo;
+        this.reactionRepo = reactionRepo;
     }
 
     // ============ 通用工具 ============
@@ -197,6 +199,14 @@ public class GameJamService {
     public Map<String, Object> listIdeas(String token) {
         Member me = requireMember(token);
         List<Idea> ideas = ideaRepo.findByTeamIdOrderByIdDesc(me.getTeamId());
+        // 滑动表态（左滑 PASS / 右滑 LIKE）：聚合每张卡的喜欢数 + 我自己的表态
+        List<IdeaReaction> reacts = reactionRepo.findByTeamId(me.getTeamId());
+        Map<Long, Long> likeCount = new HashMap<>();
+        Map<Long, String> myReact = new HashMap<>();
+        for (IdeaReaction r : reacts) {
+            if ("LIKE".equals(r.getAction())) likeCount.merge(r.getIdeaId(), 1L, Long::sum);
+            if (Objects.equals(r.getMemberId(), me.getId())) myReact.put(r.getIdeaId(), r.getAction());
+        }
         List<Map<String, Object>> out = new ArrayList<>();
         for (Idea i : ideas) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -209,9 +219,38 @@ public class GameJamService {
             m.put("updatedAt", i.getUpdatedAt());
             m.put("mine", Objects.equals(i.getAuthorAnonCode(), me.getAnonCode())); // 仅本人知道
             m.put("commentCount", commentRepo.countByIdeaId(i.getId()));
+            m.put("likes", likeCount.getOrDefault(i.getId(), 0L));   // 右滑喜欢数
+            m.put("myReaction", myReact.get(i.getId()));              // LIKE / PASS / null
             out.add(m);
         }
         return ok(out);
+    }
+
+    /** 卡片滑动表态：右滑 LIKE（喜欢）/ 左滑 PASS（不喜欢）。同一人对同一卡可重滑覆盖。 */
+    @Transactional
+    public Map<String, Object> react(String token, Long ideaId, String action) {
+        Member me = requireMember(token);
+        Idea i = requireIdea(ideaId);
+        if (!Objects.equals(i.getTeamId(), me.getTeamId())) throw new IllegalArgumentException("无权操作其他小组的卡片");
+        String act = action == null ? "" : action.trim().toUpperCase();
+        if (!"LIKE".equals(act) && !"PASS".equals(act))
+            throw new IllegalArgumentException("表态只能是 LIKE（喜欢）或 PASS（不喜欢）");
+        IdeaReaction r = reactionRepo.findByMemberIdAndIdeaId(me.getId(), ideaId).orElse(null);
+        if (r == null) {
+            r = new IdeaReaction();
+            r.setTeamId(me.getTeamId());
+            r.setMemberId(me.getId());
+            r.setIdeaId(ideaId);
+        }
+        r.setAction(act);
+        reactionRepo.save(r);
+        long likes = reactionRepo.findByTeamId(me.getTeamId()).stream()
+                .filter(x -> Objects.equals(x.getIdeaId(), ideaId) && "LIKE".equals(x.getAction())).count();
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("ideaId", ideaId);
+        data.put("action", act);
+        data.put("likes", likes);
+        return ok(data);
     }
 
     /** 判断当前成员是否为某创意卡制作者（只有制作者能修改卡片） */

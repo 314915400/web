@@ -92,10 +92,38 @@
   <!-- ================= 视图3：头脑风暴 ================= -->
   <section class="view d-none" id="view-brainstorm">
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
-      <div><h1 class="h3 page-title mb-1">头脑风暴 · 匿名创意卡</h1><p class="page-sub mb-0">卡片不记名；有意见时制作者会收到通知，可回复与修改</p></div>
-      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#ideaModal">＋ 制作创意卡</button>
+      <div><h1 class="h3 page-title mb-1">头脑风暴 · 匿名创意卡</h1><p class="page-sub mb-0">滑动浏览：左滑不喜欢 · 右滑喜欢 · 点卡片看评论</p></div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <div class="mode-switch" id="ideaModeSwitch">
+          <button type="button" data-mode="deck" class="on">🃏 滑动卡</button>
+          <button type="button" data-mode="list">☰ 列表</button>
+        </div>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#ideaModal">＋ 制作创意卡</button>
+      </div>
     </div>
-    <div class="row g-3" id="ideaGrid"></div>
+
+    <!-- 模式1：Tinder 式滑动卡片（左滑不喜欢 / 右滑喜欢 / 点卡片评论） -->
+    <div id="deckMode">
+      <div class="deck-wrap">
+        <div class="deck-stage" id="deckStage"></div>
+        <div class="deck-actions">
+          <button type="button" class="deck-btn pass" id="deckPass" title="左滑：不喜欢">✕</button>
+          <button type="button" class="deck-btn comment" id="deckComment" title="查看评论">💬</button>
+          <button type="button" class="deck-btn like" id="deckLike" title="右滑：喜欢">♥</button>
+        </div>
+        <div class="deck-meta">
+          <span id="deckProgress">0 / 0</span>
+          <span>◀ 左滑不喜欢 · 右滑喜欢 ▶ · 点卡片看评论</span>
+        </div>
+        <div id="deckEmpty" class="deck-empty d-none" style="margin-top:8px">
+          🎉 全部看完了！<small>右滑喜欢的卡片会记在 ❤ 里；可切到列表查看全部</small>
+          <button type="button" class="btn btn-gold btn-sm mt-3" id="deckRestart">↻ 重新滑一遍</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模式2：列表 -->
+    <div id="listMode" class="d-none"><div class="row g-3" id="ideaGrid"></div></div>
   </section>
 
   <!-- ================= 视图4：投票 ================= -->

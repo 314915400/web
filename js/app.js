@@ -6,7 +6,8 @@
   'use strict';
   var TOKEN_KEY='gamejam_token';
   var token=localStorage.getItem(TOKEN_KEY)||'';
-  var state={team:null,me:null,phase:'brainstorm',view:'entry',bgIndex:0,bgTimer:null,roleFilter:''};
+  var state={team:null,me:null,phase:'brainstorm',view:'entry',bgIndex:0,bgTimer:null,roleFilter:'',
+             ideaMode:'deck',ideas:[],deck:null};
 
   // 后端基地址：由后端托管时用相对路径；直接双击 html (file://) 打开时指向本地 8080
   var API_BASE=location.protocol==='file:'?'http://localhost:8080':'';
@@ -131,23 +132,147 @@
   // ---------- 头脑风暴 ----------
   function loadIdeas(){
     return api('/ideas').then(function(rows){
-      document.getElementById('ideaGrid').innerHTML=rows.length?rows.map(function(i){
-        return '<div class="col-md-6"><div class="card p-3 idea-card '+(i.mine?'mine':'')+'">'
-          +'<div class="d-flex justify-content-between align-items-start mb-2">'
-          +'<span class="anon-tag">'+(i.mine?'我的匿名创意卡':'匿名创意卡')+'</span>'
-          +'<span class="small text-secondary">'+i.commentCount+' 条意见 · '+i.votes+' 票</span></div>'
-          +'<h3 class="h6 page-title mb-1">'+esc(i.summary)+'</h3>'
-          +'<p class="small text-secondary mb-2">'+esc(i.detail||'—')+'</p>'
-          +(i.refImage?'<img src="'+esc(i.refImage)+'" class="img-fluid rounded mb-2" style="max-height:160px;object-fit:cover">':'')
-          +'<div class="d-flex gap-2 flex-wrap">'
-          +'<button class="btn btn-sm btn-outline-purple" data-comment="'+i.id+'">💬 意见/回复</button>'
-          +(i.mine?'<button class="btn btn-sm btn-gold" data-edit="'+i.id+'">✏️ 修改卡片</button>':'')
-          +'</div></div></div>';
-      }).join(''):'<div class="col-12"><div class="alert alert-light">还没有创意卡，点右上角制作第一张吧</div></div>';
-      document.querySelectorAll('[data-comment]').forEach(function(b){b.onclick=function(){openComments(b.dataset.comment);};});
-      document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){openEditIdea(b.dataset.edit);};});
+      state.ideas=rows; state.deck=null;   // 重新进入回到「未表态」队列
+      renderIdeaList(rows);
+      renderDeck();
     });
   }
+
+  /* ---- 列表模式渲染 ---- */
+  function renderIdeaList(rows){
+    document.getElementById('ideaGrid').innerHTML=rows.length?rows.map(function(i){
+      return '<div class="col-md-6"><div class="card p-3 idea-card '+(i.mine?'mine':'')+'">'
+        +'<div class="d-flex justify-content-between align-items-start mb-2">'
+        +'<span class="anon-tag">'+(i.mine?'我的匿名创意卡':'匿名创意卡')+'</span>'
+        +'<span class="small text-secondary">❤ '+i.likes+' · '+i.commentCount+' 条意见 · '+i.votes+' 票</span></div>'
+        +'<h3 class="h6 page-title mb-1">'+esc(i.summary)+'</h3>'
+        +'<p class="small text-secondary mb-2">'+esc(i.detail||'—')+'</p>'
+        +(i.refImage?'<img src="'+esc(i.refImage)+'" class="img-fluid rounded mb-2" style="max-height:160px;object-fit:cover">':'')
+        +'<div class="d-flex gap-2 flex-wrap align-items-center">'
+        +'<button class="btn btn-sm btn-outline-purple" data-comment="'+i.id+'">💬 意见/回复</button>'
+        +(i.myReaction?'<span class="small text-secondary">你已'+(i.myReaction==='LIKE'?'❤ 喜欢':'✕ 跳过')+'</span>':'')
+        +(i.mine?'<button class="btn btn-sm btn-gold" data-edit="'+i.id+'">✏️ 修改卡片</button>':'')
+        +'</div></div></div>';
+    }).join(''):'<div class="col-12"><div class="alert alert-light">还没有创意卡，点右上角「制作创意卡」开始</div></div>';
+    document.querySelectorAll('[data-comment]').forEach(function(b){b.onclick=function(){openComments(b.dataset.comment);};});
+    document.querySelectorAll('[data-edit]').forEach(function(b){b.onclick=function(){openEditIdea(b.dataset.edit);};});
+  }
+
+  /* ============================================================
+     Tinder 式滑动创意卡
+     左滑 = 不喜欢(PASS) · 右滑 = 喜欢(LIKE) · 轻点卡片/💬 = 看评论
+     ============================================================ */
+  var deck={drag:null};   // 当前拖拽状态 {card,id,sx,sy,dx,dy,moved}
+
+  function deckQueue(){
+    // state.deck.list 存在 = 「重新滑一遍」的自定义队列；否则是「我还没表态的卡」
+    if(state.deck&&state.deck.list) return state.deck.list.slice(state.deck.idx||0);
+    return state.ideas.filter(function(i){return !i.myReaction;});
+  }
+  function deckCardHtml(i){
+    var img=i.refImage?'<img class="deck-img" src="'+esc(i.refImage)+'" alt="参考图" onerror="this.style.display=\'none\'">':'';
+    return '<div class="deck-badges">'
+      +'<span class="anon-tag">匿名创意卡</span>'
+      +(i.mine?'<span class="badge bg-warning text-dark">我的</span>':'')
+      +'<span class="deck-votes">🏆 '+i.votes+' 票</span></div>'
+      +'<h3 class="deck-title">'+esc(i.summary)+'</h3>'
+      +'<p class="deck-detail">'+esc(i.detail||'（暂无详细介绍）')+'</p>'
+      +img
+      +'<div class="deck-foot"><span class="dk-like">❤ '+i.likes+' 喜欢</span><span>💬 '+i.commentCount+' 条意见</span>'
+      +'<span class="dk-cta">轻点卡片看评论 →</span></div>'
+      +'<div class="stamp like">喜欢</div><div class="stamp pass">跳过</div>';
+  }
+  function renderDeck(){
+    var stage=document.getElementById('deckStage'), empty=document.getElementById('deckEmpty');
+    var rest=deckQueue(), total, seen;
+    if(state.deck&&state.deck.list){ total=state.deck.list.length; seen=state.deck.idx||0; }
+    else { total=state.ideas.length; seen=total-rest.length; }
+    document.getElementById('deckProgress').textContent=total?('已看 '+seen+' / '+total):'还没有创意卡';
+    var disabled=!rest.length;
+    ['deckLike','deckPass','deckComment'].forEach(function(id){document.getElementById(id).disabled=disabled;});
+    if(disabled){ stage.innerHTML=''; empty.classList.remove('d-none'); return; }
+    empty.classList.add('d-none');
+    // 只渲染最上面 3 张：深度大的先插入（底层），顶部卡最后插入（最上层）
+    var n=Math.min(rest.length,3), html='';
+    for(var k=n-1;k>=0;k--){
+      var i=rest[k], depth=k===0?'top':'depth-'+k;
+      html+='<div class="deck-card '+depth+'" data-idea="'+i.id+'">'+deckCardHtml(i)+'</div>';
+    }
+    stage.innerHTML=html;
+    var top=stage.querySelector('.deck-card.top');
+    if(top){
+      top.addEventListener('pointerdown',function(e){
+        if(e.button!==undefined&&e.button!==0) return;
+        deck.drag={card:top,id:Number(top.dataset.idea),sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false};
+        top.classList.add('dragging');
+        if(top.setPointerCapture) try{top.setPointerCapture(e.pointerId);}catch(_){}
+      });
+    }
+  }
+  document.addEventListener('pointermove',function(e){
+    var d=deck.drag; if(!d) return;
+    d.dx=e.clientX-d.sx; d.dy=e.clientY-d.sy;
+    if(Math.abs(d.dx)>4||Math.abs(d.dy)>4) d.moved=true;
+    d.card.style.transform='translate('+d.dx+'px,'+d.dy+'px) rotate('+(d.dx*0.06)+'deg)';
+    var lk=d.card.querySelector('.stamp.like'), ps=d.card.querySelector('.stamp.pass');
+    if(lk) lk.style.opacity=Math.max(0,Math.min(1,d.dx/110));
+    if(ps) ps.style.opacity=Math.max(0,Math.min(1,-d.dx/110));
+  });
+  document.addEventListener('pointerup',function(e){
+    var d=deck.drag; if(!d) return; deck.drag=null;
+    d.card.classList.remove('dragging');
+    var lk=d.card.querySelector('.stamp.like'), ps=d.card.querySelector('.stamp.pass');
+    if(Math.abs(d.dx)>110){ swipeIdea(d.id, d.dx>0?'LIKE':'PASS', d.card); return; }
+    // 没到阈值：弹回原位；若几乎没动 = 轻点 → 打开评论
+    d.card.style.transform=''; if(lk) lk.style.opacity=0; if(ps) ps.style.opacity=0;
+    if(!d.moved) openComments(d.id);
+  });
+  document.addEventListener('pointercancel',function(){
+    var d=deck.drag; if(!d) return; deck.drag=null;
+    d.card.classList.remove('dragging'); d.card.style.transform='';
+    var lk=d.card.querySelector('.stamp.like'), ps=d.card.querySelector('.stamp.pass');
+    if(lk) lk.style.opacity=0; if(ps) ps.style.opacity=0;
+  });
+  function swipeIdea(id, action, cardEl){
+    var idea=state.ideas.filter(function(x){return x.id===id;})[0];
+    if(idea){
+      var was=idea.myReaction;
+      if(was!=='LIKE'&&action==='LIKE') idea.likes=(idea.likes||0)+1;
+      if(was==='LIKE'&&action!=='LIKE') idea.likes=Math.max(0,(idea.likes||0)-1);
+      idea.myReaction=action;
+    }
+    if(cardEl){
+      cardEl.classList.add(action==='LIKE'?'fly-right':'fly-left');
+      var lk=cardEl.querySelector('.stamp.like'), ps=cardEl.querySelector('.stamp.pass');
+      if(action==='LIKE'&&lk) lk.style.opacity=1;
+      if(action==='PASS'&&ps) ps.style.opacity=1;
+    }
+    post('/ideas/'+id+'/react',{action:action}).then(function(d){
+      if(idea) idea.likes=d.likes;
+    }).catch(fail);
+    if(state.deck&&state.deck.list) state.deck.idx=(state.deck.idx||0)+1;
+    setTimeout(function(){ renderDeck(); renderIdeaList(state.ideas); }, 280);
+  }
+  document.getElementById('deckLike').onclick=function(){
+    var top=document.querySelector('#deckStage .deck-card.top'); if(top) swipeIdea(Number(top.dataset.idea),'LIKE',top);
+  };
+  document.getElementById('deckPass').onclick=function(){
+    var top=document.querySelector('#deckStage .deck-card.top'); if(top) swipeIdea(Number(top.dataset.idea),'PASS',top);
+  };
+  document.getElementById('deckComment').onclick=function(){
+    var top=document.querySelector('#deckStage .deck-card.top'); if(top) openComments(Number(top.dataset.idea));
+  };
+  document.getElementById('deckRestart').onclick=function(){
+    state.deck={list:state.ideas.slice(),idx:0}; renderDeck();
+  };
+  document.querySelectorAll('#ideaModeSwitch button').forEach(function(b){
+    b.onclick=function(){
+      state.ideaMode=b.dataset.mode;
+      document.querySelectorAll('#ideaModeSwitch button').forEach(function(x){x.classList.toggle('on',x.dataset.mode===state.ideaMode);});
+      document.getElementById('deckMode').classList.toggle('d-none',state.ideaMode!=='deck');
+      document.getElementById('listMode').classList.toggle('d-none',state.ideaMode!=='list');
+    };
+  });
   var ideaCache=[];
   function openEditIdea(id){
     api('/ideas').then(function(rows){
