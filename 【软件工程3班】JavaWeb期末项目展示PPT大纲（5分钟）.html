@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaWeb 期末项目展示 PPT 大纲（5 分钟）</title><style> /* 独立离线讲义。 */
+*{box-sizing:border-box} /* 固定印刷宽度。 */
+:root{--ink:#102f40;--teal:#006f67;--muted:#426172;--edge:#c6d9dd} /* 课堂打印采用高对比色。 */
+body{background:#e6efef;margin:0;font:10.8pt/1.62 "Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink)} /* 中文正文和备用字形。 */
+main{width:210mm;margin:auto} /* 每张讲义对应一页 A4。 */
+section{margin:18px auto;background:white;padding:12mm 14mm 11mm;min-height:297mm;position:relative;box-shadow:0 5px 18px #102f401e} /* 预览纸张留白。 */
+header,footer{display:flex;justify-content:space-between;color:var(--teal);font-size:9.3pt;font-weight:700} /* 统一章节定位。 */
+header{border-top:4px solid var(--teal);padding-top:8px;letter-spacing:.6px} /* 区分四页主题。 */
+footer{margin-top:13px;border-top:1px solid var(--edge);padding-top:7px;font-weight:400;color:var(--muted)} /* 页脚提示与页码。 */
+h1{font-size:22pt;line-height:1.3;letter-spacing:.2px;margin:14px 0 9px} /* 每页一个主题。 */
+h2{margin:14px 0 5px;font-size:13pt;line-height:1.44;color:var(--teal)} /* 突出讲述节点。 */
+p{margin:6px 0 8px} /* 分离示范话术和操作提示。 */
+h1+p{color:var(--muted);font-size:11.4pt;margin:0 0 10px} /* 首段说明本页用途。 */
+strong{color:#005e59} /* 重点文字与其余正文区分。 */
+table{border-spacing:0;border-collapse:collapse;width:100%;text-align:left;font-size:10.2pt;line-height:1.52;margin:10px 0 12px;table-layout:fixed} /* 固定列和换行。 */
+th,td{padding:5.5px 8px;vertical-align:top;overflow-wrap:anywhere} /* 长标识符在单元格内折行。 */
+th{color:white;background:var(--ink);font-weight:600} /* 印刷表头。 */
+td{border-bottom:1px solid var(--edge)} /* 每项内容独立分行。 */
+tbody tr:nth-child(even){background:#f2f7f7} /* 隔行引导横向阅读。 */
+td:first-child{color:#065d59;font-weight:600} /* 识别对象与任务。 */
+#p1 th:first-child{width:8%} /* 页码。 */
+#p1 td{padding:4.5px 7px} #p1 table{line-height:1.46} /* 紧凑节奏表保留页尾。 */
+#p3 li{margin:3px 0} #p3 p{margin:5px 0} /* 让验收方法和讨论题同页。 */
+#p1 th:nth-child(2){width:13%} /* 计时。 */
+#p1 th:nth-child(3){width:29%} /* 讲述问题。 */
+#p1 td:nth-child(-n+2){font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)} /* 方便彩排计时。 */
+#p2 th:first-child,#p3 div:first-of-type th:first-child{width:23%} /* 保持问题列宽。 */
+#p2 div:first-of-type th:nth-child(2){width:20%} /* 标识同类做法。 */
+#p4 th:first-child{width:22%} /* 讨论方向。 */
+#p4 th:nth-child(2){width:43%} /* 思考问题。 */
+#p2,#p3{font-size:10.5pt;line-height:1.48} /* 备课页调整行距。 */
+#p2 table,#p3 table{font-size:10pt;margin:8px 0} /* 例证表紧随说明。 */
+#p2 td,#p3 td{padding:5px 7px} /* 保障代码名可读。 */
+ol,ul{padding-left:20px;margin:6px 0} /* 演讲复盘清单。 */
+li{padding-left:2px;margin:5px 0} /* 让每个问题易于扫读。 */
+li::marker{color:var(--teal);font-weight:700} /* 排练步骤编号。 */
+#p2 p:last-of-type,#p3 p:last-of-type,#p4 p:last-of-type{border-left:3px solid var(--teal);background:#ecf7f4;padding:8px 10px} /* 突出排练提示。 */
+#p4{font-size:10.5pt;line-height:1.47} #p4 table{font-size:10pt;line-height:1.48} /* 讨论题与试讲问题同页呈现。 */
+#p4 li{margin:3px 0} #p4 td{padding:4px 7px} /* 为学生填写与排练留出页尾。 */
+#p3 td{padding:4px 7px} #p3 h2{margin-top:11px} /* 保持验收表和页脚在同一页。 */
+#p1 h2{margin-top:10px} #p1 p{margin-bottom:5px} /* 节奏表与排练建议同页。 */
+@page{size:A4;margin:0} /* 浏览器打印成 A4。 */
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%}section{margin:0;box-shadow:none;min-height:0;break-after:page}section:last-child{break-after:auto}} /* 避免多余的尾页。 */
+@media screen and (max-width:800px){main{width:100%}section{margin:8px auto;min-height:0;padding:5vw;overflow:auto}h1{font-size:18pt}header,footer{gap:10px;font-size:8pt}table{min-width:620px}p,li{overflow-wrap:anywhere}div{overflow-x:auto}} /* 手机仅横移表格，正文按视口换行。 */
+</style><body><main><!-- 按四个排练环节组织 -->
+<section id="p1"><header><span>JavaWeb 期末项目展示　·　学生讲义</span><span>01　逐页安排</span></header><!-- 第 1 页讲义 -->
+<h1>JavaWeb 期末项目展示 PPT 大纲</h1><!-- 讲义页标题 -->
+<p>5 分钟后，听众应该能回答三个问题。谁遇到了什么困难？你们做了哪些有价值的改进？有什么证据说明这些改进有效？</p><!-- 展示与排练建议 -->
+<h2>5 分钟怎么分配</h2><!-- 对应讲述环节 -->
+<p>建议用 12 页讲 4 分 45 秒，预留 15 秒换页或交接。下表给出一套排练方案。各组可以根据项目特点调整顺序、页数和表达方式，覆盖以下八部分即可。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>页码</th><th>讲到这里</th><th>本页回答的问题</th><th>幻灯片上放什么</th></tr></thead><tbody><tr><td>01</td><td>0:05</td><td>项目帮谁做什么？</td><td>项目名、组号、成员与一句话定位。</td></tr><tr><td>02</td><td>0:30</td><td>用户原来在哪一步受阻？</td><td>交代选题由来。画出原工作流程，标出困难及其后果，引出核心需求与项目目标。</td></tr><tr><td>03</td><td>1:00</td><td>调研后改了什么设计？</td><td>对照同类产品或竞赛作品。列出已有能力、未满足的需求和本组最终实现的高价值功能。</td></tr><tr><td>04</td><td>1:15</td><td>系统怎样支撑业务？</td><td>用架构图标出前后端框架、数据库及关键依赖，说明关键选型解决了什么问题。</td></tr><tr><td>05</td><td>1:30</td><td>用户能完成哪些业务？</td><td>每条业务用一行简图标出角色、目标和结果。注明验收情况，标出准备详讲的业务。</td></tr><tr><td>06</td><td>2:05</td><td>正常和异常时如何结束？</td><td>放大一张流程图，讲清关键判断、异常处置、恢复方式和最终结果。可配少量截图。</td></tr><tr><td>07</td><td>2:35</td><td>哪些功能最有价值？</td><td>选 2～3 个已实现的亮点，展示用户原来的困难、设计上的改进和实际效果。</td></tr><tr><td>08</td><td>3:00</td><td>第一个难点怎样解决？</td><td>说明哪项功能遇到什么限制，标出关键代码，展示方案生效的证据。</td></tr><tr><td>09</td><td>3:25</td><td>第二个难点怎样解决？</td><td>结合代码说明另一项设计取舍，展示在相应条件下的运行结果。</td></tr><tr><td>10</td><td>3:45</td><td>如何安排测试？</td><td>用一张表对应业务风险、测试方法、通过条件和实测结果。注明版本和环境。</td></tr><tr><td>11</td><td>4:20</td><td>怎样验收一项功能？</td><td>用同一用例的局部截图串起操作、预期、实际结果与核验过程。有修复时补充复测。</td></tr><tr><td>12</td><td>4:45</td><td>AI 怎样影响团队开发？</td><td>复盘一次真实迭代，说明团队的决策、AI 的工作、人工检查和验证结果。回扣项目价值。</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<h2>主讲、录屏和附录如何分工</h2><!-- 对应讲述环节 -->
+<p><strong>现场主讲</strong>解释设计选择和结果。<strong>单独提交的录屏</strong>展示完整操作、角色切换和异常处置。<strong>附录或仓库</strong>保留各业务流程图、调研表、源码和测试报告。PPT 可标出对应视频时间。</p><!-- 展示与排练建议 -->
+<p>先确定本组希望听众记住的结论，再选择最能说明问题的图、代码或实测记录。</p><!-- 展示与排练建议 -->
+<footer><span>建议主讲 4 分 45 秒，预留 15 秒</span><span>01 / 04</span></footer></section><!-- 本页结束 -->
+<section id="p2"><header><span>JavaWeb 期末项目展示　·　学生讲义</span><span>02　需求与业务</span></header><!-- 第 2 页讲义 -->
+<h1>从用户需求讲到业务闭环</h1><!-- 讲义页标题 -->
+<p>准备前半场时，先画出用户原来的工作流程，再画出使用系统后的流程。对照两张图，找出项目最值得讲的变化。</p><!-- 展示与排练建议 -->
+<h2>一、项目背景　｜　第 2 页 · 25 秒</h2><!-- 对应讲述环节 -->
+<ul><li><strong>由来与用户</strong>　从什么观察、访谈、实际经历或任务要求中发现了问题？谁在什么条件下需要完成什么任务？</li><li><strong>原有做法</strong>　按先后顺序画出关键步骤。标出哪一步费时、容易出错或难以继续，以及这对用户有什么影响。</li><li><strong>需求与定位</strong>　哪一步适合用软件改进？用一句话说出用户想得到的结果，再交代你们开发了什么、解决到什么程度。</li></ul><!-- 小组选材提示 -->
+<h2>二、同类软件调研与需求迭代　｜　第 3 页 · 30 秒</h2><!-- 对应讲述环节 -->
+<p>选取目标用户可能接触的产品或相关竞赛优秀作品。围绕同一项用户需求横向比较。下表每行对应一项需求，可按本组调研结果增减。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>用户要完成什么</th><th>同类方案已做到什么</th><th>仍有哪些不足</th><th>本组最终实现了什么</th></tr></thead><tbody><tr><td>在什么条件下，用户期望得到什么结果？</td><td>哪些功能已经满足了全部或部分需求？</td><td>还在哪一步受限？为何值得继续改进？</td><td>调研改变了哪项设计？最终交付了哪项高价值功能？</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p>注明来源和调研时间。把“尚未核实”和“实测不支持”分开记录。创新性可以体现在已有做法的改进上，说明它在什么条件下对谁有用。完整功能对照表放附录。</p><!-- 展示与排练建议 -->
+<h2>三、项目概况与技术设计　｜　第 4 页 · 15 秒</h2><!-- 对应讲述环节 -->
+<p>用一张简图画出前端、后端、数据库和关键外部服务之间的数据流。标明实际使用的框架、数据库类型和核心数据。挑一个影响业务结果的技术选择，讲清选择理由。常规依赖清单留在工程文档中。</p><!-- 展示与排练建议 -->
+<h2>四、已实现的业务与闭环　｜　第 5～6 页 · 50 秒</h2><!-- 对应讲述环节 -->
+<p><strong>功能</strong>是系统提供的一项能力。<strong>业务</strong>是用户组合使用这些能力完成一个具体目标。判断业务是否闭环，要看正常时能否完成目标，异常时是否有对应处置，用户能否确认最终结果。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>图上应标出什么</th><th>画图时要回答的问题</th><th>讲解时的观察点</th></tr></thead><tbody><tr><td>起点与分工</td><td>谁发起？满足什么条件？有哪些参与方？</td><td>谁在何时接手下一步？</td></tr><tr><td>正常路径</td><td>哪些功能依次协作？什么条件决定下一步？</td><td>哪里能看出目标已完成？</td></tr><tr><td>异常分支</td><td>哪些情况会中断流程？如何恢复、转交或安全结束？</td><td>用户知道发生了什么、还能做什么吗？</td></tr><tr><td>最终结果</td><td>最终状态是什么？如何核实？</td><td>相关方看到的结果是否符合预期？</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p>每条已完成业务保留一张流程图、活动图或泳道图。现场先给总览，再选一条详讲。截图只标关键观察点。缺少异常处置或尚未验证的环节，请在图中明确标注。</p><!-- 展示与排练建议 -->
+<footer><span>用流程图呈现用户目标和异常处置</span><span>02 / 04</span></footer></section><!-- 本页结束 -->
+<section id="p3"><header><span>JavaWeb 期末项目展示　·　学生讲义</span><span>03　亮点与验收</span></header><!-- 第 3 页讲义 -->
+<h1>怎样讲清亮点、技术难点和验收结果</h1><!-- 讲义页标题 -->
+<p>讲亮点时解释用户获得了什么，讲难点时解释如何实现，讲验收时解释如何判断做对了。</p><!-- 展示与排练建议 -->
+<h2>五、项目亮点与创新点　｜　第 7 页 · 30 秒</h2><!-- 对应讲述环节 -->
+<p>从调研和已交付功能中选出 2～3 项。每项都用相同的比较条件，让听众看清改进前后的差别。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>原来的困难</th><th>本组的设计</th><th>可观察的效果</th></tr></thead><tbody><tr><td>哪类用户在哪一步遇到什么问题？原有方案有什么限制？</td><td>哪个已实现功能改进了这一步？与调研对象的做法有什么差异？</td><td>用户现在能完成什么？有哪些步骤、结果或反馈可以对照？</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p>有测量记录时说明样本、条件和结果。没有可靠数字时，可并排展示前后流程或实际输出，说明能观察到的变化。</p><!-- 展示与排练建议 -->
+<h2>六、技术难点与实现　｜　第 8～9 页 · 共 50 秒</h2><!-- 对应讲述环节 -->
+<p>选择 2～3 个影响业务结果的工程难点。建议每页详讲一个，若选三个，可把关联紧密的两项放在同一页。</p><!-- 展示与排练建议 -->
+<ol><li><strong>问题</strong>　实现哪项功能时，什么条件会触发困难？最直接的方案为什么不够用？</li><li><strong>取舍</strong>　采用了什么方法、工具、算法或流程调整？考虑了哪些约束，付出了什么代价？</li><li><strong>实现</strong>　截取可读的关键代码，标明文件和方法。指出决定结果的几行，解释输入如何变成输出。</li><li><strong>验证</strong>　回到原来的触发条件，展示实际运行结果。说明方案的适用范围和仍有的限制。</li></ol><!-- 按进度复查 -->
+<h2>七、测试与验收　｜　第 10～11 页 · 共 55 秒</h2><!-- 对应讲述环节 -->
+<p><strong>第 10 页讲策略。</strong> 先写清用户能接受的结果，再决定如何测试。按实际开展的测试整理下表，每行补上本组的通过条件和实测结论。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>要验证的内容</th><th>可采用的检查方式</th><th>怎样判断通过</th></tr></thead><tbody><tr><td>核心业务</td><td>从真实操作入口走到结果，核对各环节输出</td><td>用户达到目标，结果满足预先约定的条件</td></tr><tr><td>边界与异常</td><td>改变关键输入或前置条件，观察分支和后续操作</td><td>系统按规则处理，用户能恢复或明确结束</td></tr><tr><td>迭代影响</td><td>改动后重跑相关旧用例和新增用例</td><td>原有行为符合约定，新需求也得到验证</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p><strong>第 11 页讲一次完整验收。</strong> 选择一个真实用例，按下列顺序并排放置局部截图。让听众能顺着同一条记录检查结论。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>左图　条件与预期</th><th>中图　操作与响应</th><th>右图　核验与结论</th></tr></thead><tbody><tr><td>标明版本、环境、初始状态、输入和预期结果。</td><td>标出触发动作和关键响应，说明实际发生了什么。</td><td>对照预期核实最终结果，说明通过与否。如有修复，附复测结果。</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p>区分模拟环境、真实服务测试和用户试用。隐去截图中的个人信息与凭据。若安排 3 页，可按策略 15 秒、用例 25 秒、回归与局限 15 秒分配。</p><!-- 展示与排练建议 -->
+<footer><span>用实际结果支持展示结论</span><span>03 / 04</span></footer></section><!-- 本页结束 -->
+<section id="p4"><header><span>JavaWeb 期末项目展示　·　学生讲义</span><span>04　开发复盘与排练</span></header><!-- 第 4 页讲义 -->
+<h1>大模型开发心得与展示排练</h1><!-- 讲义页标题 -->
+<p>用一次真实的团队经历，说明 AI 在哪一步帮上了忙，哪些判断仍由团队负责，以及你们会保留或改变什么开发习惯。</p><!-- 展示与排练建议 -->
+<h2>八、大模型开发心得　｜　第 12 页 · 25 秒</h2><!-- 对应讲述环节 -->
+<p>以下问题供选材。挑一个最有体会、也有材料支撑的问题展开，或提出本组在开发中遇到的其他问题。</p><!-- 展示与排练建议 -->
+<div><table><thead><tr><th>讨论方向</th><th>可以追问什么</th><th>可以展示的材料</th></tr></thead><tbody><tr><td>控制改动范围</td><td>怎样让模型只改目标功能？如何发现它对已有功能的影响？</td><td>任务说明、文件改动范围、相关回归结果</td></tr><tr><td>减少废接口</td><td>新增接口前如何判断能否复用？清理前怎样确认还有哪些调用方？</td><td>接口文档、前端调用、后端路由和测试记录的对照</td></tr><tr><td>提高测试效率</td><td>谁定义正确结果？模型帮助准备了哪些数据或脚本？如何检查断言？</td><td>原有用例、补充用例、人工修正和执行记录</td></tr><tr><td>优化业务流程</td><td>如何让模型理解用户目标和异常情况？怎样判断它的建议值得采用？</td><td>流程修改前后对照、采纳或放弃建议的依据</td></tr><tr><td>模块化与工程规范</td><td>模块边界和统一约定如何影响模型理解代码、定位问题和修改文件？</td><td>两次修改涉及的模块、返工记录或代码差异</td></tr><tr><td>技术文档</td><td>哪份文档改变了模型的输出？过期文档造成了什么误解？</td><td>文档片段、输出差异和人工核对结果</td></tr></tbody></table></div><!-- 按列对照准备材料 -->
+<p><strong>组织这 25 秒</strong>　用 5 秒交代任务，10 秒说明团队和 AI 各做了什么，10 秒展示验证结果和经验。没有计时记录时，可以说明哪些步骤更省事，哪些仍需返工。</p><!-- 展示与排练建议 -->
+<h2>制作前的选材单</h2><!-- 对应讲述环节 -->
+<p>先独立写下候选内容，再由小组讨论取舍。</p><!-- 展示与排练建议 -->
+<ul><li><strong>用户价值</strong>　目标用户〔　　　〕　原有困难〔　　　〕　希望达成的结果〔　　　〕</li><li><strong>设计依据</strong>　调研发现〔　　　〕　因此调整的需求〔　　　〕　已实现的变化〔　　　〕</li><li><strong>业务闭环</strong>　主讲业务〔　　　〕　关键判断〔　　　〕　异常处置〔　　　〕</li><li><strong>工程证据</strong>　核心代码〔　　　〕　验收用例〔　　　〕　尚未验证的部分〔　　　〕</li></ul><!-- 小组选材提示 -->
+<h2>试讲后，请听众复述</h2><!-- 对应讲述环节 -->
+<ol><li><strong>到 1:00</strong>　目标用户是谁？他们为什么需要这个项目？哪项调研发现改变了设计？</li><li><strong>到 2:05</strong>　用户怎样完成目标？如果中途遇到问题，可以怎样继续或结束？</li><li><strong>到 3:25</strong>　最有价值的改进是什么？哪些关键代码使它成为可能？</li><li><strong>到 4:45</strong>　哪项测试支持了结论？团队从 AI 辅助开发中学到了什么？</li></ol><!-- 按进度复查 -->
+<p><strong>如果超时</strong>　先删重复截图和常规工具介绍，把完整操作移到录屏。</p><!-- 展示与排练建议 -->
+<footer><span>按本组项目特点选择内容和讲法</span><span>04 / 04</span></footer></section><!-- 本页结束 -->
+</main></body></html><!-- 讲义结束 -->
