@@ -29,10 +29,14 @@
         "memberId": 4,
         "fileName": "主视觉-影子农场-旧版.jpg",
         "fileType": "jpg",
-        "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+        "filePath": "/uploads/a6d311ea56764a5ca65c3d77d4771bdd.jpg",
         "fileSize": 62688,
         "note": "旧版草图",
-        "createdAt": "2026-12-26T19:20:10.1346097"
+        "reviewStatus": "PENDING",
+        "reviewNote": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "createdAt": "2026-12-26T20:14:35.1438858"
       }
     }
   },

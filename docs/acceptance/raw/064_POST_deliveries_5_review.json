@@ -1,0 +1,30 @@
+{
+  "id": 64,
+  "name": "非法验收状态被拒",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/5/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "SOMETHING",
+      "note": "x"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「status 只能是 ACCEPTED 或 REJECTED」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "status 只能是 ACCEPTED（通过）或 REJECTED（打回）"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

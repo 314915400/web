@@ -1,0 +1,39 @@
+{
+  "id": 82,
+  "name": "模拟延期：唯一会做素材的赵敏暂不可用 40 分钟",
+  "endpoint": "POST /api/schedule/block",
+  "request": {
+    "method": "POST",
+    "path": "/api/schedule/block",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "memberId": 4,
+      "minutes": 40,
+      "reason": "美术延期 40 分钟"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，blockedMin=40（到点自动恢复）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "memberId": 4,
+        "nickname": "赵敏",
+        "skills": "美术,素材",
+        "blockedUntil": "2026-12-26T20:54:35.7845364",
+        "blockedMin": 40,
+        "reason": "美术延期 40 分钟",
+        "version": 9
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

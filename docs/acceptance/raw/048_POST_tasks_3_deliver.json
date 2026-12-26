@@ -29,10 +29,14 @@
         "memberId": 3,
         "fileName": "bgm-pack.zip",
         "fileType": "zip",
-        "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+        "filePath": "/uploads/e3c814bc94714bda83ef60cf75534453.zip",
         "fileSize": 576,
         "note": "白天/夜晚主题曲 + 音效",
-        "createdAt": "2026-12-26T19:20:10.0439495"
+        "reviewStatus": "PENDING",
+        "reviewNote": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "createdAt": "2026-12-26T20:14:35.0719258"
       }
     }
   },

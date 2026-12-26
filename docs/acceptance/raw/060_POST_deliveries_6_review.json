@@ -1,0 +1,44 @@
+{
+  "id": 60,
+  "name": "验收：组长通过美术场景背景图（夜森林）",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/6/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "场景背景符合规格"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，reviewStatus=ACCEPTED"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 6,
+        "taskCardId": 5,
+        "memberId": 4,
+        "fileName": "场景背景-夜森林.png",
+        "fileType": "png",
+        "filePath": "/uploads/3055430a61f342a5954f471268e807a0.png",
+        "fileSize": 99131,
+        "note": "第2章场景",
+        "reviewStatus": "ACCEPTED",
+        "reviewNote": "场景背景符合规格",
+        "reviewedBy": 1,
+        "reviewedAt": "2026-12-26T20:14:35.3437381",
+        "createdAt": "2026-12-26T20:14:35.180056"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,52 @@
+{
+  "id": 71,
+  "name": "创建排期任务：素材绘制（主视觉）（美术 · 预计 60 分钟）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "美术",
+      "title": "素材绘制（主视觉）",
+      "params": "主视觉 1200×675 png",
+      "allowedTypes": "png",
+      "skill": "素材",
+      "assigneeId": 4,
+      "estimateMin": 60,
+      "minEstimateMin": 45,
+      "optional": false
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 6,
+        "teamId": 1,
+        "role": "美术",
+        "title": "素材绘制（主视觉）",
+        "params": "主视觉 1200×675 png",
+        "creatorId": 1,
+        "allowedTypes": "png",
+        "status": "TODO",
+        "assigneeId": 4,
+        "estimateMin": 60,
+        "minEstimateMin": 45,
+        "optional": false,
+        "skill": "素材",
+        "createdAt": "2026-12-26T20:14:35.5654606"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

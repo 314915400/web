@@ -1,0 +1,30 @@
+{
+  "id": 61,
+  "name": "越权验收被拒：普通组员不能验收",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/2/review",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "越权"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有组长或该要求卡的创建者能验收交付物」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "只有组长或该要求卡的创建者能验收交付物"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

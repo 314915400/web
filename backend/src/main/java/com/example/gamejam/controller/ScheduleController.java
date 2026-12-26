@@ -1,6 +1,8 @@
 package com.example.gamejam.controller;
 
+import com.example.gamejam.exception.ScheduleConflictException;
 import com.example.gamejam.service.ScheduleService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Collections;
@@ -31,6 +33,15 @@ public class ScheduleController {
         return ResponseEntity.badRequest().body(m);
     }
 
+    /** 排期版本冲突（乐观锁）：HTTP 409 + 当前版本号，提示刷新重试 */
+    @ExceptionHandler(ScheduleConflictException.class)
+    public ResponseEntity<Map<String, Object>> handleConflict(ScheduleConflictException e) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("success", false); m.put("code", "SCHEDULE_VERSION_CONFLICT");
+        m.put("message", e.getMessage()); m.put("currentVersion", e.getCurrentVersion());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(m);
+    }
+
     @PostMapping("/deadline")
     public Object deadline(@RequestHeader(value = "X-Token", required = false) String t,
                            @RequestBody(required = false) Map<String, Object> b) {
@@ -54,8 +65,9 @@ public class ScheduleController {
 
     @PostMapping("/apply")
     public Object apply(@RequestHeader(value = "X-Token", required = false) String t, @RequestBody Map<String, Object> b) {
+        Integer expectedVersion = b.get("expectedVersion") == null ? null : Integer.valueOf(String.valueOf(b.get("expectedVersion")));
         return svc.apply(t, b.get("option") == null ? null : String.valueOf(b.get("option")),
-                         b.get("note") == null ? null : String.valueOf(b.get("note")));
+                         b.get("note") == null ? null : String.valueOf(b.get("note")), expectedVersion);
     }
 
     @GetMapping("/decisions")

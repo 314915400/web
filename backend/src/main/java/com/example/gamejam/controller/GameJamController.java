@@ -117,6 +117,15 @@ public class GameJamController {
                           @RequestParam(required = false) String note) {
         return svc.deliver(t, id, file, note);
     }
+    @PostMapping("/deliveries/{id}/review")
+    public Object reviewDelivery(@RequestHeader(value = "X-Token", required = false) String t,
+                                 @PathVariable Long id, @RequestBody Map<String, Object> b) {
+        return svc.reviewDelivery(t, id,
+                b.get("status") == null ? null : String.valueOf(b.get("status")),
+                b.get("note") == null ? null : String.valueOf(b.get("note")));
+    }
+    @GetMapping("/export")
+    public Object exportArchive(@RequestHeader(value = "X-Token", required = false) String t) { return svc.exportArchive(t); }
     @GetMapping("/gallery")
     public Object gallery(@RequestHeader(value = "X-Token", required = false) String t,
                           @RequestParam(required = false) String role) { return svc.listGallery(t, role); }

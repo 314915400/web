@@ -50,6 +50,8 @@ const META = {
   'GET /api/notifications': ['controller/GameJamController.java', 'GameJamController#notifications'],
   'POST /api/notifications/read': ['controller/GameJamController.java', 'GameJamController#readNotifications'],
   'GET /api/stats': ['controller/GameJamController.java', 'GameJamController#stats'],
+  'POST /api/deliveries/{id}/review': ['controller/GameJamController.java', 'GameJamController#reviewDelivery'],
+  'GET /api/export': ['controller/GameJamController.java', 'GameJamController#exportArchive'],
   'POST /api/schedule/deadline': ['controller/ScheduleController.java', 'ScheduleController#deadline → ScheduleService#setDeadline'],
   'POST /api/schedule/block': ['controller/ScheduleController.java', 'ScheduleController#block → ScheduleService#setBlocked'],
   'GET /api/schedule': ['controller/ScheduleController.java', 'ScheduleController#schedule → ScheduleService#getSchedule'],
@@ -477,6 +479,101 @@ const run = async () => {
   });
 
   // ------------------------------------------------------------
+  // 4.1 交付验收（通过 / 打回 / 返工重交 / 越权 / 自验收 / 缺原因）
+  // ------------------------------------------------------------
+  await step({
+    name: '验收：组长通过程序交付的 Demo zip', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.prog}/review`, body: { status: 'ACCEPTED', note: 'Demo 可运行，通过验收' }, expectedStatus: 200,
+    expect: 'success=true，reviewStatus=ACCEPTED，任务卡 DONE',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'ACCEPTED' && r.json.data.reviewedBy > 0, 'reviewStatus=' + r.json.data.reviewStatus),
+  });
+  await step({
+    name: '验收：组长通过音乐交付的 BGM 包', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.music}/review`, body: { status: 'ACCEPTED', note: 'BGM 与音效符合要求' }, expectedStatus: 200,
+    expect: 'success=true，reviewStatus=ACCEPTED',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'ACCEPTED', ''),
+  });
+  await step({
+    name: '验收：组长打回美术主视觉（填写原因）', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.artMain}/review`, body: { status: 'REJECTED', note: '主视觉里主角占比太小，请按 16:9 放大主角后重新出一版' }, expectedStatus: 200,
+    expect: 'success=true，reviewStatus=REJECTED，任务卡回到 TODO（待返工）',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'REJECTED' && /占比太小/.test(r.json.data.reviewNote || ''), ''),
+  });
+  await step({
+    name: '被打回人（赵敏）收到 REVIEW 通知', endpoint: 'GET /api/notifications', role: '赵敏（美术）', token: T.zhao,
+    method: 'GET', path: '/api/notifications', expectedStatus: 200,
+    expect: '包含 type=REVIEW 的通知，内容含「被打回」与原因',
+    check: (r) => ck(r.json.data.some((n) => n.type === 'REVIEW' && /被打回/.test(n.content)), ''),
+  });
+  const r2 = await step({
+    name: '返工重交：赵敏按意见交付 v2 主视觉 png', endpoint: 'POST /api/tasks/{id}/deliver', role: '赵敏（美术）', token: T.zhao,
+    method: 'POST', path: `/api/tasks/${K.art1}/deliver`, form: makeFile('.png', '主视觉-影子农场-v2.png', '按验收意见放大主角后重新交付'),
+    expectedStatus: 200, expect: 'success=true，新交付 reviewStatus=PENDING，任务卡恢复 DONE',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'PENDING', 'deliveryId=' + r.json.data.id),
+  });
+  D.artMain2 = r2.json && r2.json.data ? r2.json.data.id : null;
+  await step({
+    name: '验收：组长通过返工后的主视觉 v2', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.artMain2}/review`, body: { status: 'ACCEPTED', note: '主角占比已按 16:9 放大，通过' }, expectedStatus: 200,
+    expect: 'success=true，reviewStatus=ACCEPTED',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'ACCEPTED', ''),
+  });
+  await step({
+    name: '验收：组长通过美术场景背景图（夜森林）', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.artBg}/review`, body: { status: 'ACCEPTED', note: '场景背景符合规格' }, expectedStatus: 200,
+    expect: 'success=true，reviewStatus=ACCEPTED',
+    check: (r) => ck(r.json.success && r.json.data.reviewStatus === 'ACCEPTED', ''),
+  });
+  await step({
+    name: '越权验收被拒：普通组员不能验收', endpoint: 'POST /api/deliveries/{id}/review', role: '李明（程序）', token: T.li,
+    method: 'POST', path: `/api/deliveries/${D.design}/review`, body: { status: 'ACCEPTED', note: '越权' }, expectedStatus: 400,
+    expect: 'success=false，message 含「只有组长或该要求卡的创建者能验收交付物」',
+    check: (r) => ck(r.json.success === false && /只有组长或该要求卡的创建者/.test(r.json.message), r.json.message),
+  });
+  await step({
+    name: '不能验收自己交付的文件（组长验收自己的策划 docx）', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.design}/review`, body: { status: 'ACCEPTED', note: '自评' }, expectedStatus: 400,
+    expect: 'success=false，message 含「不能验收自己交付的文件」',
+    check: (r) => ck(r.json.success === false && /不能验收自己交付的文件/.test(r.json.message), r.json.message),
+  });
+  await step({
+    name: '打回未填写原因被拒', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.artJpg}/review`, body: { status: 'REJECTED', note: '  ' }, expectedStatus: 400,
+    expect: 'success=false，message 含「打回需要填写原因」',
+    check: (r) => ck(r.json.success === false && /打回需要填写原因/.test(r.json.message), r.json.message),
+  });
+  await step({
+    name: '非法验收状态被拒', endpoint: 'POST /api/deliveries/{id}/review', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: `/api/deliveries/${D.artJpg}/review`, body: { status: 'SOMETHING', note: 'x' }, expectedStatus: 400,
+    expect: 'success=false，message 含「status 只能是 ACCEPTED 或 REJECTED」',
+    check: (r) => ck(r.json.success === false && /status 只能是 ACCEPTED/.test(r.json.message), r.json.message),
+  });
+  await step({
+    name: '验收后展厅回看：7 个交付（4 通过 / 1 打回 / 2 待验收）', endpoint: 'GET /api/gallery', role: '周柏至（组长）', token: T.leader,
+    method: 'GET', path: '/api/gallery', expectedStatus: 200,
+    expect: '7 个交付：ACCEPTED=4（prog/music/artMain2/artBg）、REJECTED=1（artMain 旧版）、PENDING=2（design/artJpg）；每项带 reviewStatus',
+    check: (r) => {
+      const g = r.json.data;
+      const cnt = (st) => g.filter((x) => (x.reviewStatus || 'PENDING') === st).length;
+      return ck(g.length === 7 && cnt('ACCEPTED') === 4 && cnt('REJECTED') === 1 && cnt('PENDING') === 2,
+        `total=${g.length} accepted=${cnt('ACCEPTED')} rejected=${cnt('REJECTED')} pending=${cnt('PENDING')}`);
+    },
+  });
+  await step({
+    name: '统计接口：职责完成情况（含验收通过）+ 创意票数排行', endpoint: 'GET /api/stats', role: '周柏至（组长）', token: T.leader,
+    method: 'GET', path: '/api/stats', expectedStatus: 200,
+    expect: 'byRole 策划1/程序1/音乐1/美术2；done 全等；accepted 策划0/程序1/音乐1/美术2；ideaVotes 最高 4',
+    check: (r) => {
+      const b = r.json.data.byRole;
+      return ck(r.json.success
+        && b['策划'].total === 1 && b['程序'].total === 1 && b['音乐'].total === 1 && b['美术'].total === 2
+        && b['策划'].done === 1 && b['程序'].done === 1 && b['音乐'].done === 1 && b['美术'].done === 2
+        && b['策划'].accepted === 0 && b['程序'].accepted === 1 && b['音乐'].accepted === 1 && b['美术'].accepted === 2
+        && Math.max(...r.json.data.ideaVotes) === 4, JSON.stringify(b));
+    },
+  });
+
+  // ------------------------------------------------------------
   // 五、主页面精选：策划 docx 选一篇 + 美术 png 自动背景
   // ------------------------------------------------------------
   await step({
@@ -504,15 +601,6 @@ const run = async () => {
     check: (r) => ck(r.json.success && String(r.json.data.mainIdea.summary).includes('影子农场')
       && r.json.data.designDoc && r.json.data.designDoc.fileName === '策划案-影子农场.docx'
       && r.json.data.artBackgrounds.length >= 2, `bg=${r.json.data.artBackgrounds.length}`),
-  });
-
-  await step({
-    name: '统计接口：职责完成情况 + 创意票数排行', endpoint: 'GET /api/stats', role: '周柏至（组长）', token: T.leader,
-    method: 'GET', path: '/api/stats', expectedStatus: 200,
-    expect: 'byRole 策划1 程序1 音乐1 美术2；ideaVotes 最高 4（影子农场）',
-    check: (r) => ck(r.json.success && r.json.data.byRole['策划'].total === 1 && r.json.data.byRole['程序'].total === 1
-      && r.json.data.byRole['音乐'].total === 1 && r.json.data.byRole['美术'].total === 2
-      && Math.max(...r.json.data.ideaVotes) === 4, JSON.stringify(r.json.data.byRole)),
   });
 
   // ------------------------------------------------------------
@@ -635,23 +723,30 @@ const run = async () => {
     },
   });
   captured.replan = replan.json ? replan.json.data : null;
+  const V = replan.json && replan.json.data && replan.json.data.schedule ? replan.json.data.schedule.version : null;
 
   await step({
     name: '应用不可行方案被拒（parallel 仍超 10 分钟）', endpoint: 'POST /api/schedule/apply', role: '周柏至（组长）', token: T.leader,
-    method: 'POST', path: '/api/schedule/apply', body: { option: 'parallel', note: '试试并行' }, expectedStatus: 400,
+    method: 'POST', path: '/api/schedule/apply', body: { option: 'parallel', note: '试试并行', expectedVersion: V }, expectedStatus: 400,
     expect: 'success=false，message 含「仍无法按时完成」',
     check: (r) => ck(r.json.success === false && /仍无法按时完成|仍超/.test(r.json.message), r.json.message),
   });
   await step({
     name: '非组长确认应用被拒', endpoint: 'POST /api/schedule/apply', role: '李明（程序）', token: T.li,
-    method: 'POST', path: '/api/schedule/apply', body: { option: 'reduce', note: '越权' }, expectedStatus: 400,
+    method: 'POST', path: '/api/schedule/apply', body: { option: 'reduce', note: '越权', expectedVersion: V }, expectedStatus: 400,
     expect: 'success=false，message 含「只有组长能确认并应用重排方案」',
     check: (r) => ck(r.json.success === false && /组长/.test(r.json.message), r.json.message),
+  });
+  await step({
+    name: '确认应用缺少排期版本被拒', endpoint: 'POST /api/schedule/apply', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: '/api/schedule/apply', body: { option: 'reduce', note: '没带 expectedVersion' }, expectedStatus: 400,
+    expect: 'success=false，message 含「缺少 expectedVersion」',
+    check: (r) => ck(r.json.success === false && /缺少 expectedVersion/.test(r.json.message), r.json.message),
   });
   const apply = await step({
     name: '组长确认应用方案C（缩减范围）：放弃可选演示视频 + 压缩素材绘制 60→45', endpoint: 'POST /api/schedule/apply', role: '周柏至（组长）', token: T.leader,
     method: 'POST', path: '/api/schedule/apply',
-    body: { option: 'reduce', note: '采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）' },
+    body: { option: 'reduce', note: '采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）', expectedVersion: V },
     expectedStatus: 200,
     expect: 'success=true；decisionId；appliedChanges=2（drop/compress）；after.feasible=true（≤120）',
     check: (r) => {
@@ -662,6 +757,17 @@ const run = async () => {
     },
   });
   captured.apply = apply.json ? apply.json.data : null;
+
+  await step({
+    name: '并发冲突保护：旧页面用过期的 expectedVersion 再确认 → HTTP 409', endpoint: 'POST /api/schedule/apply', role: '周柏至（组长）', token: T.leader,
+    method: 'POST', path: '/api/schedule/apply',
+    body: { option: 'reduce', note: '旧页面上的确认（应被冲突拦下）', expectedVersion: V },
+    expectedStatus: 409,
+    expect: 'HTTP 409，code=SCHEDULE_VERSION_CONFLICT，currentVersion=V+1，message 含「排期已被更新」',
+    check: (r) => ck(r.json.success === false && r.json.code === 'SCHEDULE_VERSION_CONFLICT'
+      && r.json.currentVersion === V + 1 && /排期已被更新/.test(r.json.message),
+      JSON.stringify({ code: r.json.code, cur: r.json.currentVersion, expect: V + 1 })),
+  });
 
   await step({
     name: '应用后查看排期：可行恢复，约束全部通过', endpoint: 'GET /api/schedule', role: '周柏至（组长）', token: T.leader,
@@ -689,12 +795,26 @@ const run = async () => {
     },
   });
 
+  await step({
+    name: '导出项目档案：团队/成员/创意/交付/排期/决策 全量快照', endpoint: 'GET /api/export', role: '周柏至（组长）', token: T.leader,
+    method: 'GET', path: '/api/export', expectedStatus: 200,
+    expect: '包含 team,members(5),ideas(4),tasks(≥11),gallery(7),mainPage,schedule,stats,scheduleDecisions(≥1)',
+    check: (r) => {
+      const d = r.json.data;
+      return ck(r.json.success && d.team && d.team.name === TEAM && d.members.length === 5 && d.ideas.length === 4
+        && Array.isArray(d.tasks) && d.tasks.length >= 11 && d.gallery.length === 7
+        && d.schedule && typeof d.schedule.makespanMin === 'number'
+        && Array.isArray(d.scheduleDecisions) && d.scheduleDecisions.length >= 1
+        && d.mainPage && d.stats, `members=${d.members.length} ideas=${d.ideas.length} tasks=${d.tasks.length} gallery=${d.gallery.length}`);
+    },
+  });
+
   // 先能回读交付文件：重排后交付物仍可查询
   await step({
-    name: '重排后回读交付文件：展厅仍可查 6 个文件', endpoint: 'GET /api/gallery', role: '王芳（音乐）', token: T.wang,
+    name: '重排后回读交付文件：展厅仍可查全部 7 个文件', endpoint: 'GET /api/gallery', role: '王芳（音乐）', token: T.wang,
     method: 'GET', path: '/api/gallery', expectedStatus: 200,
-    expect: '6 个交付文件仍可回读（排期变化不影响已交付文件）',
-    check: (r) => ck(r.json.success && r.json.data.length === 6, 'count=' + r.json.data.length),
+    expect: '7 个交付文件（含返工后 v2）仍可回读（排期变化不影响已交付文件）',
+    check: (r) => ck(r.json.success && r.json.data.length === 7, 'count=' + r.json.data.length),
   });
   // 静态交付文件可下载（辅助证据，不计入 Java 业务接口数）
   const g = await http('GET', '/api/gallery', { token: T.leader });

@@ -1,0 +1,45 @@
+{
+  "id": 58,
+  "name": "返工重交：赵敏按意见交付 v2 主视觉 png",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/4/deliver",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "主视觉-影子农场-v2.png（99131 bytes）",
+      "note": "按验收意见放大主角后重新交付"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，新交付 reviewStatus=PENDING，任务卡恢复 DONE"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 7,
+        "taskCardId": 4,
+        "memberId": 4,
+        "fileName": "主视觉-影子农场-v2.png",
+        "fileType": "png",
+        "filePath": "/uploads/4d9a65f9a06541e1a1cfa0f389b8299b.png",
+        "fileSize": 99131,
+        "note": "按验收意见放大主角后重新交付",
+        "reviewStatus": "PENDING",
+        "reviewNote": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "createdAt": "2026-12-26T20:14:35.3106732"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

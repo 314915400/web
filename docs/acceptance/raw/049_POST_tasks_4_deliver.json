@@ -29,10 +29,14 @@
         "memberId": 4,
         "fileName": "主视觉-影子农场.png",
         "fileType": "png",
-        "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+        "filePath": "/uploads/3a0921b7b9114d758036043b77c43b38.png",
         "fileSize": 99131,
         "note": "主视觉海报",
-        "createdAt": "2026-12-26T19:20:10.0920847"
+        "reviewStatus": "PENDING",
+        "reviewNote": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "createdAt": "2026-12-26T20:14:35.1061282"
       }
     }
   },

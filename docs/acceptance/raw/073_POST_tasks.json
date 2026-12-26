@@ -1,0 +1,52 @@
+{
+  "id": 73,
+  "name": "创建排期任务：BGM 与音效（音乐 · 预计 40 分钟）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "音乐",
+      "title": "BGM 与音效",
+      "params": "白天/夜晚主题曲 + 音效",
+      "allowedTypes": "zip",
+      "skill": "音乐",
+      "assigneeId": 3,
+      "estimateMin": 40,
+      "minEstimateMin": 30,
+      "optional": false
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 8,
+        "teamId": 1,
+        "role": "音乐",
+        "title": "BGM 与音效",
+        "params": "白天/夜晚主题曲 + 音效",
+        "creatorId": 1,
+        "allowedTypes": "zip",
+        "status": "TODO",
+        "assigneeId": 3,
+        "estimateMin": 40,
+        "minEstimateMin": 30,
+        "optional": false,
+        "skill": "音乐",
+        "createdAt": "2026-12-26T20:14:35.6097036"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

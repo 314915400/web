@@ -31,6 +31,11 @@ public class Delivery {
 
     private String note;  // 交付备注
 
+    private String reviewStatus;   // 验收状态：PENDING（待验收）/ ACCEPTED（通过）/ REJECTED（打回）
+    private String reviewNote;     // 验收意见（打回必填原因）
+    private Long reviewedBy;       // 验收人 memberId
+    private LocalDateTime reviewedAt;  // 验收时间
+
     @CreatedDate
     private LocalDateTime createdAt;  // 上传时间
 
@@ -58,6 +63,18 @@ public class Delivery {
 
     public String getNote() { return note; }
     public void setNote(String note) { this.note = note; }
+
+    public String getReviewStatus() { return reviewStatus; }
+    public void setReviewStatus(String reviewStatus) { this.reviewStatus = reviewStatus; }
+
+    public String getReviewNote() { return reviewNote; }
+    public void setReviewNote(String reviewNote) { this.reviewNote = reviewNote; }
+
+    public Long getReviewedBy() { return reviewedBy; }
+    public void setReviewedBy(Long reviewedBy) { this.reviewedBy = reviewedBy; }
+
+    public LocalDateTime getReviewedAt() { return reviewedAt; }
+    public void setReviewedAt(LocalDateTime reviewedAt) { this.reviewedAt = reviewedAt; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

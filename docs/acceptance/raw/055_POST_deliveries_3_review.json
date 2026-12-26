@@ -1,0 +1,44 @@
+{
+  "id": 55,
+  "name": "验收：组长通过音乐交付的 BGM 包",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/3/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "BGM 与音效符合要求"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，reviewStatus=ACCEPTED"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "taskCardId": 3,
+        "memberId": 3,
+        "fileName": "bgm-pack.zip",
+        "fileType": "zip",
+        "filePath": "/uploads/e3c814bc94714bda83ef60cf75534453.zip",
+        "fileSize": 576,
+        "note": "白天/夜晚主题曲 + 音效",
+        "reviewStatus": "ACCEPTED",
+        "reviewNote": "BGM 与音效符合要求",
+        "reviewedBy": 1,
+        "reviewedAt": "2026-12-26T20:14:35.2548104",
+        "createdAt": "2026-12-26T20:14:35.071926"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

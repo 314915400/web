@@ -1,0 +1,36 @@
+{
+  "id": 67,
+  "name": "设为首页策划文档（策划 docx 单选）",
+  "endpoint": "POST /api/featured/design-doc",
+  "request": {
+    "method": "POST",
+    "path": "/api/featured/design-doc",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "deliveryId": 2
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，记录 DESIGN_DOC 精选"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "teamId": 1,
+        "kind": "DESIGN_DOC",
+        "deliveryId": 2,
+        "sortOrder": 0,
+        "createdAt": "2026-12-26T20:14:35.4516704"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

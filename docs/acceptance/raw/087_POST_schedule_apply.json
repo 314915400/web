@@ -1,0 +1,30 @@
+{
+  "id": 87,
+  "name": "确认应用缺少排期版本被拒",
+  "endpoint": "POST /api/schedule/apply",
+  "request": {
+    "method": "POST",
+    "path": "/api/schedule/apply",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "option": "reduce",
+      "note": "没带 expectedVersion"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「缺少 expectedVersion」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "缺少 expectedVersion（排期版本）：请先 GET /api/schedule 或 /api/schedule/replan 获取最新排期再确认"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

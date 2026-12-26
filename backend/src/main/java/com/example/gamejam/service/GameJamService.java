@@ -398,6 +398,7 @@ public class GameJamService {
 
         // 前置依赖（如「整合打包」依赖「素材绘制」「程序 Demo」）；带环检测，失败整体回滚
         scheduleService.addDependencies(me.getTeamId(), c.getId(), dependsOn);
+        if (aid != null || (dependsOn != null && !dependsOn.isEmpty())) bumpScheduleVersion(me.getTeamId());
 
         // 通知对应职责组员
         for (Member m : memberRepo.findByTeamId(me.getTeamId())) {
@@ -449,6 +450,7 @@ public class GameJamService {
             d.setFileName(original); d.setFileType(ext);
             d.setFilePath("/uploads/" + safeName); d.setFileSize(file.getSize());
             d.setNote(note == null ? "" : note.trim());
+            d.setReviewStatus("PENDING");   // 待验收：组长/要求卡创建者 通过或打回
             deliveryRepo.save(d);
             card.setStatus("DONE"); taskRepo.save(card);
             memberRepo.findById(card.getCreatorId()).ifPresent(creator ->
@@ -479,9 +481,47 @@ public class GameJamService {
             x.put("role", c == null ? "" : c.getRole());
             x.put("cardTitle", c == null ? "" : c.getTitle());
             x.put("memberName", m == null ? "组员" : m.getNickname());
+            String reviewer = null;
+            if (d.getReviewedBy() != null) { Member rv = memberRepo.findById(d.getReviewedBy()).orElse(null); reviewer = rv == null ? null : rv.getNickname(); }
+            x.put("reviewStatus", d.getReviewStatus() == null ? "PENDING" : d.getReviewStatus());
+            x.put("reviewNote", d.getReviewNote());
+            x.put("reviewedBy", reviewer);
+            x.put("reviewedAt", d.getReviewedAt());
             out.add(x);
         }
         return ok(out);
+    }
+
+    // ============ 4.1 交付验收（组长 / 要求卡创建者：通过 或 打回） ============
+    @Transactional
+    public Map<String, Object> reviewDelivery(String token, Long deliveryId, String status, String note) {
+        Member me = requireMember(token);
+        Delivery d = deliveryRepo.findById(deliveryId).orElseThrow(() -> new IllegalArgumentException("交付记录不存在"));
+        TaskCard card = requireTask(d.getTaskCardId());
+        if (!Objects.equals(card.getTeamId(), me.getTeamId())) throw new IllegalArgumentException("无权验收其他小组的交付物");
+        if (!Boolean.TRUE.equals(me.getLeader()) && !Objects.equals(card.getCreatorId(), me.getId()))
+            throw new IllegalArgumentException("只有组长或该要求卡的创建者能验收交付物");
+        if (Objects.equals(d.getMemberId(), me.getId()))
+            throw new IllegalArgumentException("不能验收自己交付的文件（请由组长或其他评审人验收）");
+        String st = status == null ? "" : status.trim().toUpperCase();
+        if (!Set.of("ACCEPTED", "REJECTED").contains(st))
+            throw new IllegalArgumentException("status 只能是 ACCEPTED（通过）或 REJECTED（打回）");
+        String n = note == null ? "" : note.trim();
+        if ("REJECTED".equals(st) && n.isBlank())
+            throw new IllegalArgumentException("打回需要填写原因（note）");
+        d.setReviewStatus(st);
+        d.setReviewNote(n);
+        d.setReviewedBy(me.getId());
+        d.setReviewedAt(LocalDateTime.now());
+        deliveryRepo.save(d);
+        if ("REJECTED".equals(st)) card.setStatus("TODO");   // 打回 → 回到待交付（可重新交付）
+        else card.setStatus("DONE");
+        taskRepo.save(card);
+        if (!Objects.equals(d.getMemberId(), me.getId())) {
+            String msg = "ACCEPTED".equals(st) ? "通过验收" : "被打回：" + n;
+            notify(d.getMemberId(), "REVIEW", "你交付的「" + d.getFileName() + "」" + msg, d.getId());
+        }
+        return ok(d);
     }
 
     // ============ 5. 主页面精选（策划docx选1篇、美术png全部作背景） ============
@@ -593,16 +633,52 @@ public class GameJamService {
         }
         return ok(true);
     }
+    /** 排期相关变更（新增排期任务/依赖）→ 排期版本 +1（供组长确认应用时做乐观锁） */
+    private void bumpScheduleVersion(Long teamId) {
+        teamRepo.findById(teamId).ifPresent(t -> {
+            int v = t.getScheduleVersion() == null ? 1 : t.getScheduleVersion();
+            t.setScheduleVersion(v + 1);
+            teamRepo.save(t);
+        });
+    }
+
+    /** 导出项目档案：整组数据快照（团队/成员/创意/交付/排期/决策），便于归档备份与答辩 */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> exportArchive(String token) {
+        Member me = requireMember(token);
+        Team t = requireTeam(me.getTeamId());
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("format", "gamejam-archive-v1");
+        out.put("exportedAt", LocalDateTime.now().toString());
+        Map<String, Object> team = new LinkedHashMap<>();
+        team.put("id", t.getId()); team.put("name", t.getName()); team.put("phase", t.getPhase());
+        team.put("description", t.getDescription()); team.put("mainIdeaId", t.getMainIdeaId());
+        team.put("deadlineAt", t.getDeadlineAt()); team.put("scheduleVersion", t.getScheduleVersion());
+        team.put("createdAt", t.getCreatedAt());
+        out.put("team", team);
+        Map<String, Object> info = (Map<String, Object>) teamInfo(token).get("data");
+        out.put("members", info == null ? List.of() : info.get("members"));
+        out.put("ideas", listIdeas(token).get("data"));
+        out.put("tasks", listTaskCards(token, null).get("data"));
+        out.put("gallery", listGallery(token, null).get("data"));
+        out.put("mainPage", mainPage(token).get("data"));
+        out.put("schedule", scheduleService.getSchedule(token).get("data"));
+        out.put("scheduleDecisions", scheduleService.decisions(token).get("data"));
+        out.put("stats", stats(token).get("data"));
+        return ok(out);
+    }
+
     public Map<String, Object> stats(String token) {
         Member me = requireMember(token);
         Long teamId = me.getTeamId();
         Map<String, Object> byRole = new LinkedHashMap<>();
         for (String r : List.of("策划", "程序", "音乐", "美术")) {
-            long c = taskRepo.findByTeamIdAndRoleOrderByIdDesc(teamId, r).size();
-            long done = deliveryRepo.findByTaskCardIdInOrderByIdDesc(
-                    taskRepo.findByTeamIdAndRoleOrderByIdDesc(teamId, r).stream().map(TaskCard::getId).collect(Collectors.toList()))
-                    .stream().map(Delivery::getTaskCardId).distinct().count();
-            byRole.put(r, Map.of("total", c, "done", done));
+            List<Long> cardIds = taskRepo.findByTeamIdAndRoleOrderByIdDesc(teamId, r).stream().map(TaskCard::getId).collect(Collectors.toList());
+            long c = cardIds.size();
+            List<Delivery> ds = cardIds.isEmpty() ? List.of() : deliveryRepo.findByTaskCardIdInOrderByIdDesc(cardIds);
+            long done = ds.stream().map(Delivery::getTaskCardId).distinct().count();
+            long accepted = ds.stream().filter(x -> "ACCEPTED".equals(x.getReviewStatus())).map(Delivery::getTaskCardId).distinct().count();
+            byRole.put(r, Map.of("total", c, "done", done, "accepted", accepted));
         }
         List<Idea> ideas = ideaRepo.findByTeamIdOrderByVotesDescIdAsc(teamId);
         Map<String, Object> data = new LinkedHashMap<>();

@@ -1,0 +1,140 @@
+{
+  "id": 93,
+  "name": "重排后回读交付文件：展厅仍可查全部 7 个文件",
+  "endpoint": "GET /api/gallery",
+  "request": {
+    "method": "GET",
+    "path": "/api/gallery",
+    "auth": "王芳（音乐）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "7 个交付文件（含返工后 v2）仍可回读（排期变化不影响已交付文件）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 7,
+          "fileName": "主视觉-影子农场-v2.png",
+          "fileType": "png",
+          "filePath": "/uploads/4d9a65f9a06541e1a1cfa0f389b8299b.png",
+          "fileSize": 99131,
+          "note": "按验收意见放大主角后重新交付",
+          "createdAt": "2026-12-26T20:14:35.310673",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏",
+          "reviewStatus": "ACCEPTED",
+          "reviewNote": "主角占比已按 16:9 放大，通过",
+          "reviewedBy": "周柏至",
+          "reviewedAt": "2026-12-26T20:14:35.32942"
+        },
+        {
+          "id": 6,
+          "fileName": "场景背景-夜森林.png",
+          "fileType": "png",
+          "filePath": "/uploads/3055430a61f342a5954f471268e807a0.png",
+          "fileSize": 99131,
+          "note": "第2章场景",
+          "createdAt": "2026-12-26T20:14:35.180056",
+          "role": "美术",
+          "cardTitle": "场景背景图",
+          "memberName": "赵敏",
+          "reviewStatus": "ACCEPTED",
+          "reviewNote": "场景背景符合规格",
+          "reviewedBy": "周柏至",
+          "reviewedAt": "2026-12-26T20:14:35.343738"
+        },
+        {
+          "id": 5,
+          "fileName": "主视觉-影子农场-旧版.jpg",
+          "fileType": "jpg",
+          "filePath": "/uploads/a6d311ea56764a5ca65c3d77d4771bdd.jpg",
+          "fileSize": 62688,
+          "note": "旧版草图",
+          "createdAt": "2026-12-26T20:14:35.143886",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏",
+          "reviewStatus": "PENDING",
+          "reviewNote": null,
+          "reviewedBy": null,
+          "reviewedAt": null
+        },
+        {
+          "id": 4,
+          "fileName": "主视觉-影子农场.png",
+          "fileType": "png",
+          "filePath": "/uploads/3a0921b7b9114d758036043b77c43b38.png",
+          "fileSize": 99131,
+          "note": "主视觉海报",
+          "createdAt": "2026-12-26T20:14:35.106128",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏",
+          "reviewStatus": "REJECTED",
+          "reviewNote": "主视觉里主角占比太小，请按 16:9 放大主角后重新出一版",
+          "reviewedBy": "周柏至",
+          "reviewedAt": "2026-12-26T20:14:35.270691"
+        },
+        {
+          "id": 3,
+          "fileName": "bgm-pack.zip",
+          "fileType": "zip",
+          "filePath": "/uploads/e3c814bc94714bda83ef60cf75534453.zip",
+          "fileSize": 576,
+          "note": "白天/夜晚主题曲 + 音效",
+          "createdAt": "2026-12-26T20:14:35.071926",
+          "role": "音乐",
+          "cardTitle": "BGM 与音效包",
+          "memberName": "王芳",
+          "reviewStatus": "ACCEPTED",
+          "reviewNote": "BGM 与音效符合要求",
+          "reviewedBy": "周柏至",
+          "reviewedAt": "2026-12-26T20:14:35.25481"
+        },
+        {
+          "id": 2,
+          "fileName": "策划案-影子农场.docx",
+          "fileType": "docx",
+          "filePath": "/uploads/899f266377e045a59e027984ca604139.docx",
+          "fileSize": 37123,
+          "note": "v1.0 完整策划案",
+          "createdAt": "2026-12-26T20:14:35.037054",
+          "role": "策划",
+          "cardTitle": "游戏策划案文档",
+          "memberName": "周柏至",
+          "reviewStatus": "PENDING",
+          "reviewNote": null,
+          "reviewedBy": null,
+          "reviewedAt": null
+        },
+        {
+          "id": 1,
+          "fileName": "gamejam-demo.zip",
+          "fileType": "zip",
+          "filePath": "/uploads/202a4088497346cc9b1de43effb9dad5.zip",
+          "fileSize": 576,
+          "note": "v0.1 可运行 Demo",
+          "createdAt": "2026-12-26T20:14:34.952703",
+          "role": "程序",
+          "cardTitle": "可运行 Demo 压缩包",
+          "memberName": "李明",
+          "reviewStatus": "ACCEPTED",
+          "reviewNote": "Demo 可运行，通过验收",
+          "reviewedBy": "周柏至",
+          "reviewedAt": "2026-12-26T20:14:35.23813"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

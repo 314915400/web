@@ -29,10 +29,14 @@
         "memberId": 4,
         "fileName": "场景背景-夜森林.png",
         "fileType": "png",
-        "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+        "filePath": "/uploads/3055430a61f342a5954f471268e807a0.png",
         "fileSize": 99131,
         "note": "第2章场景",
-        "createdAt": "2026-12-26T19:20:10.1786724"
+        "reviewStatus": "PENDING",
+        "reviewNote": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "createdAt": "2026-12-26T20:14:35.1800563"
       }
     }
   },

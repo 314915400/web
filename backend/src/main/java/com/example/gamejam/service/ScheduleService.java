@@ -1,6 +1,7 @@
 package com.example.gamejam.service;
 
 import com.example.gamejam.entity.*;
+import com.example.gamejam.exception.ScheduleConflictException;
 import com.example.gamejam.repository.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
@@ -115,11 +116,14 @@ public class ScheduleService {
             dl = now.plusSeconds(Math.round(mins * 60));
         }
         t.setDeadlineAt(dl);
+        int newV = (t.getScheduleVersion() == null ? 1 : t.getScheduleVersion()) + 1;
+        t.setScheduleVersion(newV);          // 截止变了 → 排期版本 +1（旧的 apply 请求将冲突）
         teamRepo.save(t);
         Map<String, Object> o = new LinkedHashMap<>();
         o.put("teamId", t.getId());
         o.put("deadlineAt", dl);
         o.put("deadlineInMin", round1(minutesBetween(now, dl)));
+        o.put("version", newV);
         return ok(o);
     }
 
@@ -135,6 +139,10 @@ public class ScheduleService {
         LocalDateTime until = mins > 0 ? now.plusSeconds(Math.round(mins * 60)) : null;
         target.setBlockedUntil(until);
         memberRepo.save(target);
+        Team team = requireTeam(me.getTeamId());
+        int newV = (team.getScheduleVersion() == null ? 1 : team.getScheduleVersion()) + 1;
+        team.setScheduleVersion(newV);       // 可用性变了 → 排期版本 +1
+        teamRepo.save(team);
         Map<String, Object> o = new LinkedHashMap<>();
         o.put("memberId", target.getId());
         o.put("nickname", target.getNickname());
@@ -142,6 +150,7 @@ public class ScheduleService {
         o.put("blockedUntil", until);
         o.put("blockedMin", mins > 0 ? round1(mins) : 0);
         o.put("reason", reason == null ? "" : reason.trim());
+        o.put("version", newV);
         return ok(o);
     }
 
@@ -472,6 +481,7 @@ public class ScheduleService {
     private Map<String, Object> scheduleMap(Plan p, Team team, LocalDateTime now) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("now", now.toString());
+        m.put("version", team.getScheduleVersion() == null ? 1 : team.getScheduleVersion());
         m.put("deadlineAt", team.getDeadlineAt());
         m.put("deadlineInMin", p.deadlineInMin == null ? null : round1(p.deadlineInMin));
         m.put("feasible", p.feasible);
@@ -684,13 +694,19 @@ public class ScheduleService {
     // 6. 组长确认并应用方案（人工选择），写回任务 + 决策留痕
     // ============================================================
     @Transactional
-    public Map<String, Object> apply(String token, String option, String note) {
+    public Map<String, Object> apply(String token, String option, String note, Integer expectedVersion) {
         Member me = requireMember(token);
         if (!Boolean.TRUE.equals(me.getLeader())) throw new IllegalArgumentException("只有组长能确认并应用重排方案");
         if (option == null || !Set.of("reassign", "parallel", "reduce").contains(option.trim()))
             throw new IllegalArgumentException("option 只能是 reassign / parallel / reduce");
         option = option.trim();
         Team t = requireTeam(me.getTeamId());
+        // 乐观锁：组长确认应用前，排期不能已被其他操作改动（如别人改了截止/成员不可用/另一位组长先应用了方案）
+        int curVer = t.getScheduleVersion() == null ? 1 : t.getScheduleVersion();
+        if (expectedVersion == null)
+            throw new IllegalArgumentException("缺少 expectedVersion（排期版本）：请先 GET /api/schedule 或 /api/schedule/replan 获取最新排期再确认");
+        if (!expectedVersion.equals(curVer))
+            throw new ScheduleConflictException(curVer, expectedVersion);
         LocalDateTime now = LocalDateTime.now();
         List<Member> members = memberRepo.findByTeamId(t.getId());
         List<TaskCard> tasks = taskRepo.findByTeamIdOrderByIdDesc(t.getId());
@@ -739,9 +755,13 @@ public class ScheduleService {
         dec.setBeforeJson(writeJson(scheduleMap(before, t, now)));
         dec.setAfterJson(writeJson(scheduleMap(after, t, now)));
         decisionRepo.save(dec);
+        int newVer = curVer + 1;
+        t.setScheduleVersion(newVer);          // 应用成功 → 版本 +1（旧版本请求随之失效）
+        teamRepo.save(t);
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("decisionId", dec.getId());
+        out.put("version", newVer);
         out.put("option", option);
         out.put("optionTitle", chosen.get("title"));
         out.put("note", dec.getNote());

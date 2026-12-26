@@ -1,0 +1,44 @@
+{
+  "id": 54,
+  "name": "验收：组长通过程序交付的 Demo zip",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/1/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "Demo 可运行，通过验收"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，reviewStatus=ACCEPTED，任务卡 DONE"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "taskCardId": 2,
+        "memberId": 2,
+        "fileName": "gamejam-demo.zip",
+        "fileType": "zip",
+        "filePath": "/uploads/202a4088497346cc9b1de43effb9dad5.zip",
+        "fileSize": 576,
+        "note": "v0.1 可运行 Demo",
+        "reviewStatus": "ACCEPTED",
+        "reviewNote": "Demo 可运行，通过验收",
+        "reviewedBy": 1,
+        "reviewedAt": "2026-12-26T20:14:35.2381304",
+        "createdAt": "2026-12-26T20:14:34.952703"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

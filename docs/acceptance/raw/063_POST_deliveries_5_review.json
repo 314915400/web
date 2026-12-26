@@ -1,0 +1,30 @@
+{
+  "id": 63,
+  "name": "打回未填写原因被拒",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/5/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "REJECTED",
+      "note": "  "
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「打回需要填写原因」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "打回需要填写原因（note）"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

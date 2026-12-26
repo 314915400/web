@@ -1,0 +1,52 @@
+{
+  "id": 72,
+  "name": "创建排期任务：程序 Demo（程序 · 预计 50 分钟）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "程序",
+      "title": "程序 Demo",
+      "params": "可运行 Demo 打包",
+      "allowedTypes": "zip",
+      "skill": "程序",
+      "assigneeId": 2,
+      "estimateMin": 50,
+      "minEstimateMin": 40,
+      "optional": false
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 7,
+        "teamId": 1,
+        "role": "程序",
+        "title": "程序 Demo",
+        "params": "可运行 Demo 打包",
+        "creatorId": 1,
+        "allowedTypes": "zip",
+        "status": "TODO",
+        "assigneeId": 2,
+        "estimateMin": 50,
+        "minEstimateMin": 40,
+        "optional": false,
+        "skill": "程序",
+        "createdAt": "2026-12-26T20:14:35.5865469"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -395,19 +395,30 @@
         var feat='';
         if(d.role==='策划'&&d.fileType==='docx') feat='<button class="btn btn-sm btn-outline-purple" data-doc="'+d.id+'">⭐ 设为首页策划文档</button>';
         if(d.role==='美术'&&d.fileType==='png') feat='<button class="btn btn-sm btn-outline-purple" data-bg="'+d.id+'">🖼 加入首页背景</button>';
+        var rs=d.reviewStatus||'PENDING';
+        var rsBadge=rs==='ACCEPTED'?'<span class="badge bg-success">已通过</span>':(rs==='REJECTED'?'<span class="badge bg-danger">已打回</span>':'<span class="badge bg-secondary">待验收</span>');
+        var reviewBtns='';
+        if(state.me&&state.me.leader&&rs==='PENDING')
+          reviewBtns='<button class="btn btn-sm btn-outline-success" data-review-ok="'+d.id+'">✓ 通过</button> <button class="btn btn-sm btn-outline-danger" data-review-no="'+d.id+'">✕ 打回</button> ';
         return '<div class="col-md-4"><div class="card p-3">'+preview
           +'<span class="role-tag '+esc(d.role)+'">'+esc(d.role)+'</span> '
-          +'<span class="badge bg-light text-dark">'+esc(d.fileType.toUpperCase())+'</span>'
+          +'<span class="badge bg-light text-dark">'+esc(d.fileType.toUpperCase())+'</span> '+rsBadge
           +'<h3 class="h6 page-title mt-2 mb-1">'+esc(d.fileName)+'</h3>'
           +'<div class="small text-secondary">'+esc(d.cardTitle)+' · 交付人：'+esc(d.memberName)+'</div>'
-          +'<div class="small text-secondary mb-2">'+esc(d.note||'')+'</div>'
-          +'<a class="btn btn-sm btn-primary" href="'+esc(asset(d.filePath))+'" download="'+esc(d.fileName)+'">⬇ 下载</a> '+feat
+          +'<div class="small text-secondary mb-1">'+esc(d.note||'')+'</div>'
+          +(d.reviewNote?'<div class="small text-danger mb-2">验收意见：'+esc(d.reviewNote)+'</div>':'')
+          +'<a class="btn btn-sm btn-primary" href="'+esc(asset(d.filePath))+'" download="'+esc(d.fileName)+'">⬇ 下载</a> '+feat+' '+reviewBtns
           +'</div></div>';
       }).join(''):'<div class="col-12"><div class="alert alert-light">暂无交付物</div></div>';
       document.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){
         post('/featured/design-doc',{deliveryId:b.dataset.doc}).then(function(){toast('已设为首页策划文档');}).catch(fail);};});
       document.querySelectorAll('[data-bg]').forEach(function(b){b.onclick=function(){
         post('/featured/art-bg',{deliveryId:b.dataset.bg}).then(function(){toast('已加入首页背景图');}).catch(fail);};});
+      document.querySelectorAll('[data-review-ok]').forEach(function(b){b.onclick=function(){
+        post('/deliveries/'+b.dataset.reviewOk+'/review',{status:'ACCEPTED',note:'通过验收'}).then(function(){toast('已通过验收，已通知交付人');loadGallery();}).catch(fail);};});
+      document.querySelectorAll('[data-review-no]').forEach(function(b){b.onclick=function(){
+        var note=window.prompt('打回原因（必填，会通知交付人重新交付）：','请按需求说明修改后重新交付'); if(note===null) return;
+        post('/deliveries/'+b.dataset.reviewNo+'/review',{status:'REJECTED',note:note}).then(function(){toast('已打回，已通知交付人');loadGallery();}).catch(fail);};});
     });
   }
 
@@ -447,10 +458,11 @@
     return api('/stats').then(function(d){
       var r=d.byRole, roles=Object.keys(r);
       var rc=echarts.init(document.getElementById('roleChart'));
-      rc.setOption({tooltip:{trigger:'axis'},legend:{data:['要求卡总数','已交付']},
+      rc.setOption({tooltip:{trigger:'axis'},legend:{data:['要求卡总数','已交付','验收通过']},
         xAxis:{type:'category',data:roles},yAxis:{type:'value'},
         series:[{name:'要求卡总数',type:'bar',data:roles.map(function(x){return r[x].total;}),itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]}},
-                {name:'已交付',type:'bar',data:roles.map(function(x){return r[x].done;}),itemStyle:{color:'#F5B301',borderRadius:[6,6,0,0]}}]});
+                {name:'已交付',type:'bar',data:roles.map(function(x){return r[x].done;}),itemStyle:{color:'#F5B301',borderRadius:[6,6,0,0]}},
+                {name:'验收通过',type:'bar',data:roles.map(function(x){return r[x].accepted||0;}),itemStyle:{color:'#22C55E',borderRadius:[6,6,0,0]}}]});
       var vc=echarts.init(document.getElementById('voteChart'));
       vc.setOption({tooltip:{trigger:'axis'},grid:{left:'14%',right:'6%',bottom:'16%',top:'10%'},
         xAxis:{type:'category',data:d.ideaLabels,axisLabel:{interval:0,fontSize:10,color:'#6D28D9'}},
@@ -541,9 +553,9 @@
           var opt=rp.options.filter(function(x){return x.key===key;})[0];
           var note=window.prompt('应用「'+(opt?opt.title:key)+'」\n请填写确认说明（会记录为人工选择）：','组长确认：'+(opt?opt.title:key));
           if(note===null) return;
-          post('/schedule/apply',{option:key,note:note}).then(function(d){
+          post('/schedule/apply',{option:key,note:note,expectedVersion:rp.schedule?rp.schedule.version:undefined}).then(function(d){
             toast('已应用方案，排期更新（决策 #'+d.decisionId+'）'); return loadSchedule();
-          }).catch(fail);
+          }).catch(function(e){ fail(e); loadSchedule(); });
         };
       });
     } else {
@@ -578,6 +590,17 @@
     if(!blocked.length){ toast('当前没有不可用的成员'); return; }
     Promise.all(blocked.map(function(m){ return post('/schedule/block',{memberId:m.id,minutes:0,reason:'恢复可用'}); }))
       .then(function(){ toast('已恢复成员可用'); return loadSchedule(); }).catch(fail);
+  };
+
+  // ---------- 项目档案导出 ----------
+  var exportBtn=document.getElementById('exportBtn');
+  if(exportBtn) exportBtn.onclick=function(){
+    api('/export').then(function(d){
+      var blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='GameJam-项目档案.json';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+      toast('已导出项目档案（GameJam-项目档案.json）');
+    }).catch(fail);
   };
 
   // ---------- 通知 ----------

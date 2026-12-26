@@ -31,6 +31,8 @@ public class Team {
 
     private LocalDateTime deadlineAt;  // 交付截止时间（限时排期/重排用）
 
+    private Integer scheduleVersion;  // 排期版本（乐观锁：排期相关变更/应用方案时 +1）
+
     @CreatedDate
     private LocalDateTime createdAt;  // 创建时间
 
@@ -58,5 +60,8 @@ public class Team {
 
     public LocalDateTime getDeadlineAt() { return deadlineAt; }
     public void setDeadlineAt(LocalDateTime deadlineAt) { this.deadlineAt = deadlineAt; }
+
+    public Integer getScheduleVersion() { return scheduleVersion; }
+    public void setScheduleVersion(Integer scheduleVersion) { this.scheduleVersion = scheduleVersion; }
 
 }

@@ -24,37 +24,49 @@
           "id": 6,
           "fileName": "场景背景-夜森林.png",
           "fileType": "png",
-          "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+          "filePath": "/uploads/3055430a61f342a5954f471268e807a0.png",
           "fileSize": 99131,
           "note": "第2章场景",
-          "createdAt": "2026-12-26T19:20:10.178672",
+          "createdAt": "2026-12-26T20:14:35.180056",
           "role": "美术",
           "cardTitle": "场景背景图",
-          "memberName": "赵敏"
+          "memberName": "赵敏",
+          "reviewStatus": "PENDING",
+          "reviewNote": null,
+          "reviewedBy": null,
+          "reviewedAt": null
         },
         {
           "id": 5,
           "fileName": "主视觉-影子农场-旧版.jpg",
           "fileType": "jpg",
-          "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+          "filePath": "/uploads/a6d311ea56764a5ca65c3d77d4771bdd.jpg",
           "fileSize": 62688,
           "note": "旧版草图",
-          "createdAt": "2026-12-26T19:20:10.13461",
+          "createdAt": "2026-12-26T20:14:35.143886",
           "role": "美术",
           "cardTitle": "主视觉概念图",
-          "memberName": "赵敏"
+          "memberName": "赵敏",
+          "reviewStatus": "PENDING",
+          "reviewNote": null,
+          "reviewedBy": null,
+          "reviewedAt": null
         },
         {
           "id": 4,
           "fileName": "主视觉-影子农场.png",
           "fileType": "png",
-          "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+          "filePath": "/uploads/3a0921b7b9114d758036043b77c43b38.png",
           "fileSize": 99131,
           "note": "主视觉海报",
-          "createdAt": "2026-12-26T19:20:10.092085",
+          "createdAt": "2026-12-26T20:14:35.106128",
           "role": "美术",
           "cardTitle": "主视觉概念图",
-          "memberName": "赵敏"
+          "memberName": "赵敏",
+          "reviewStatus": "PENDING",
+          "reviewNote": null,
+          "reviewedBy": null,
+          "reviewedAt": null
         }
       ]
     }

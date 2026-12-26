@@ -1,0 +1,22 @@
+{
+  "id": 94,
+  "name": "已交付文件可下载回读（/uploads 静态映射）",
+  "endpoint": "GET /uploads/{file}",
+  "request": {
+    "method": "GET",
+    "path": "/uploads/4d9a65f9a06541e1a1cfa0f389b8299b.png",
+    "auth": "周柏至（组长）",
+    "headers": {},
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "已交付文件通过 /uploads/** 可读取"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": "binary 99131 bytes"
+  },
+  "pass": true,
+  "failReason": ""
+}

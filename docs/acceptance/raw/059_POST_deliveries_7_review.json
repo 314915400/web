@@ -1,0 +1,44 @@
+{
+  "id": 59,
+  "name": "验收：组长通过返工后的主视觉 v2",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/7/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "主角占比已按 16:9 放大，通过"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，reviewStatus=ACCEPTED"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 7,
+        "taskCardId": 4,
+        "memberId": 4,
+        "fileName": "主视觉-影子农场-v2.png",
+        "fileType": "png",
+        "filePath": "/uploads/4d9a65f9a06541e1a1cfa0f389b8299b.png",
+        "fileSize": 99131,
+        "note": "按验收意见放大主角后重新交付",
+        "reviewStatus": "ACCEPTED",
+        "reviewNote": "主角占比已按 16:9 放大，通过",
+        "reviewedBy": 1,
+        "reviewedAt": "2026-12-26T20:14:35.3294204",
+        "createdAt": "2026-12-26T20:14:35.310673"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

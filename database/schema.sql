@@ -1,7 +1,8 @@
 -- ============================================================
 -- GameJam 交付系统 · 数据库表结构（12 张表）
 -- 数据库：gamejam_db    MySQL 8.4
--- 说明：JPA ddl-auto=update 也会自动建表；本脚本供手工核对/空库初始化。
+-- 说明：12 表；V2 新增 team.schedule_version（排期乐观锁）与 delivery.review_*（交付验收）
+--      JPA ddl-auto=update 也会自动建表；本脚本供手工核对/空库初始化。
 -- ============================================================
 CREATE DATABASE IF NOT EXISTS gamejam_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE gamejam_db;
@@ -15,6 +16,10 @@ CREATE TABLE `gj_delivery` (
   `file_type` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `member_id` bigint DEFAULT NULL,
   `note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `review_note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `review_status` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `reviewed_at` datetime(6) DEFAULT NULL,
+  `reviewed_by` bigint DEFAULT NULL,
   `task_card_id` bigint NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -162,6 +167,7 @@ CREATE TABLE `gj_team` (
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `phase` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `schedule_version` int DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;

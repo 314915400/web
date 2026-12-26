@@ -1,0 +1,37 @@
+{
+  "id": 77,
+  "name": "依赖不存在被拒（约束校验）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "策划",
+      "title": "错误依赖任务",
+      "params": "",
+      "allowedTypes": "zip",
+      "assigneeId": 1,
+      "estimateMin": 10,
+      "dependsOn": [
+        999999
+      ]
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「前置任务不存在」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "前置任务不存在：id=999999"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

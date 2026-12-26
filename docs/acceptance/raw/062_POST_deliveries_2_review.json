@@ -1,0 +1,30 @@
+{
+  "id": 62,
+  "name": "不能验收自己交付的文件（组长验收自己的策划 docx）",
+  "endpoint": "POST /api/deliveries/{id}/review",
+  "request": {
+    "method": "POST",
+    "path": "/api/deliveries/2/review",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "status": "ACCEPTED",
+      "note": "自评"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「不能验收自己交付的文件」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "不能验收自己交付的文件（请由组长或其他评审人验收）"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}
