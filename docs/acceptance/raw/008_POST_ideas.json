@@ -1,0 +1,41 @@
+{
+  "id": 8,
+  "name": "制作匿名创意卡：影子农场：种植物长出影子…",
+  "endpoint": "POST /api/ideas",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas",
+    "auth": "leader",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "summary": "影子农场：种植物长出影子，剪影变道具",
+      "detail": "白天种植物，夜晚把影子剪下来当种子，长出新的影子植物；5 章 30 关；手绘紫黄剪纸风。",
+      "refImage": ""
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "teamId": 1,
+        "authorAnonCode": "A01",
+        "summary": "影子农场：种植物长出影子，剪影变道具",
+        "detail": "白天种植物，夜晚把影子剪下来当种子，长出新的影子植物；5 章 30 关；手绘紫黄剪纸风。",
+        "refImage": "",
+        "votes": 0,
+        "createdAt": "2026-12-26T19:20:08.7956949",
+        "updatedAt": null
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

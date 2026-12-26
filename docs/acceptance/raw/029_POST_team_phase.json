@@ -1,0 +1,37 @@
+{
+  "id": 29,
+  "name": "组长切换到投票阶段（voting）",
+  "endpoint": "POST /api/team/phase",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/phase",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "phase": "voting"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，team.phase=voting"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "name": "第9组-影子农场",
+        "phase": "voting",
+        "mainIdeaId": null,
+        "description": "48h GameJam · 主题「影子」",
+        "deadlineAt": null,
+        "createdAt": "2026-12-26T19:20:08.195076"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

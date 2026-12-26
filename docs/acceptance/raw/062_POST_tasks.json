@@ -1,0 +1,52 @@
+{
+  "id": 62,
+  "name": "创建排期任务：关卡文案（策划 · 预计 30 分钟）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "策划",
+      "title": "关卡文案",
+      "params": "关卡表 + 文案说明",
+      "allowedTypes": "docx",
+      "skill": "文案",
+      "assigneeId": 5,
+      "estimateMin": 30,
+      "minEstimateMin": 20,
+      "optional": false
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 9,
+        "teamId": 1,
+        "role": "策划",
+        "title": "关卡文案",
+        "params": "关卡表 + 文案说明",
+        "creatorId": 1,
+        "allowedTypes": "docx",
+        "status": "TODO",
+        "assigneeId": 5,
+        "estimateMin": 30,
+        "minEstimateMin": 20,
+        "optional": false,
+        "skill": "文案",
+        "createdAt": "2026-12-26T19:20:10.5638088"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

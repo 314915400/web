@@ -1,0 +1,46 @@
+{
+  "id": 18,
+  "name": "回复后查看意见列表（2 条：意见 + 回复）",
+  "endpoint": "GET /api/ideas/{id}/comments",
+  "request": {
+    "method": "GET",
+    "path": "/api/ideas/1/comments",
+    "auth": "周柏至（制作者）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "返回 2 条；回复带 parentId；ownerReply 标识制作者发言"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "content": "玩法有潜力，建议影子成长做成曲线",
+          "parentId": null,
+          "createdAt": "2026-12-26T19:20:09.049264",
+          "authorName": "李明",
+          "isMine": false,
+          "ownerReply": false
+        },
+        {
+          "id": 2,
+          "content": "好建议，已把影子成长改成 S 曲线",
+          "parentId": 1,
+          "createdAt": "2026-12-26T19:20:09.093342",
+          "authorName": "周柏至",
+          "isMine": true,
+          "ownerReply": true
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

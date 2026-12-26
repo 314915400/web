@@ -1,0 +1,59 @@
+{
+  "id": 58,
+  "name": "统计接口：职责完成情况 + 创意票数排行",
+  "endpoint": "GET /api/stats",
+  "request": {
+    "method": "GET",
+    "path": "/api/stats",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "byRole 策划1 程序1 音乐1 美术2；ideaVotes 最高 4（影子农场）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "byRole": {
+          "策划": {
+            "total": 1,
+            "done": 1
+          },
+          "程序": {
+            "total": 1,
+            "done": 1
+          },
+          "音乐": {
+            "total": 1,
+            "done": 1
+          },
+          "美术": {
+            "total": 2,
+            "done": 2
+          }
+        },
+        "ideaLabels": [
+          "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "像素地牢 Run：随机地牢跑酷",
+          "节拍花园：节奏养成",
+          "纸上王国：折纸解谜"
+        ],
+        "ideaVotes": [
+          4,
+          1,
+          0,
+          0
+        ],
+        "unread": 9
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

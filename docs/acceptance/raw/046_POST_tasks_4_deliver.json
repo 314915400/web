@@ -1,0 +1,31 @@
+{
+  "id": 46,
+  "name": "交付通道格式校验（美术卡拒收 zip）",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/4/deliver",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "格式不对.zip（576 bytes）",
+      "note": "格式测试"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「文件格式不允许，仅支持：png,jpg」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "文件格式不允许，仅支持：png,jpg"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

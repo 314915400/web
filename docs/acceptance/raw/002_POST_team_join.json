@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "name": "错误密码加入被拒",
+  "endpoint": "POST /api/team/join",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/join",
+    "auth": "访客（未入组）",
+    "headers": {},
+    "body": {
+      "name": "第9组-影子农场",
+      "password": "wrong-password",
+      "nickname": "路人甲",
+      "role": "程序"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「小组密码不正确」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "小组密码不正确"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

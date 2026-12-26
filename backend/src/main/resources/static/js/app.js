@@ -42,13 +42,13 @@
     });
     if(location.hash!=='#'+view) location.hash=view;
     var loaders={workspace:loadWorkspace,brainstorm:loadIdeas,voting:loadVoting,
-                 tasks:loadTasks,gallery:loadGallery,mainpage:loadMainPage,stats:loadStats};
+                 tasks:loadTasks,gallery:loadGallery,mainpage:loadMainPage,stats:loadStats,schedule:loadSchedule};
     if(loaders[view]) loaders[view]().catch(fail);
     refreshNotifBadge();
   }
   window.addEventListener('hashchange',function(){
     var v=location.hash.replace('#','');
-    if(v&&v!==state.view&&['workspace','brainstorm','voting','tasks','gallery','mainpage','stats'].includes(v)) go(v);
+    if(v&&v!==state.view&&['workspace','brainstorm','voting','tasks','gallery','mainpage','stats','schedule'].includes(v)) go(v);
   });
 
   // ---------- 身份与登录态 ----------
@@ -68,7 +68,7 @@
       api('/team/info').then(function(d){applySession(d);}).catch(function(){token='';localStorage.removeItem(TOKEN_KEY);go('entry');});
     }else{
       var v=location.hash.replace('#','');
-      go(['workspace','brainstorm','voting','tasks','gallery','mainpage','stats'].includes(v)?v:'entry');
+      go(['workspace','brainstorm','voting','tasks','gallery','mainpage','stats','schedule'].includes(v)?v:'entry');
     }
   }
 
@@ -470,6 +470,115 @@
       tick();
     });
   }
+
+  // ---------- 限时排期 / 重排 ----------
+  function roleBarClass(role){ return 'sch-role-' + (role==='策划'?'ce':role==='程序'?'prog':role==='音乐'?'music':role==='美术'?'art':'other'); }
+  function loadSchedule(){
+    return Promise.all([api('/schedule'), api('/schedule/decisions').catch(function(){return [];})]).then(function(res){
+      state.schedule=res[0]; state.decisions=res[1]; state.replan=null;
+      renderSchedule(); renderDecisions(); renderSchOptions();
+    });
+  }
+  function renderSchedule(){
+    var d=state.schedule; if(!d) return;
+    var feas=d.feasible ? '<span class="badge bg-success">可按时交付</span>' : '<span class="badge bg-danger">会超时 '+d.overMin+' 分钟</span>';
+    var dlTxt = d.deadlineInMin==null ? '未设置（点上方设置截止）' : (Math.round(d.deadlineInMin)+' 分钟后（'+String(d.deadlineAt||'').replace('T',' ').slice(11,16)+'）');
+    var chain = (d.criticalChain||[]).map(function(id){var it=d.items.filter(function(x){return x.taskId===id;})[0]; return it?esc(it.title):('#'+id);}).join(' → ');
+    document.getElementById('schStatus').innerHTML =
+      '<h2 class="h6 page-title mb-2">当前排期</h2><div class="sch-kpis">'
+      +'<div><b>'+d.makespanMin+'<small> 分</small></b><span>预计完成</span></div>'
+      +'<div><b>'+(d.deadlineInMin==null?'—':d.deadlineInMin)+'<small> 分</small></b><span>截止剩余</span></div>'
+      +'<div><b>'+d.items.length+'</b><span>排期任务</span></div></div>'
+      +'<div class="d-flex align-items-center gap-2 mt-2 flex-wrap">'+feas+'<span class="small text-secondary">截止：'+esc(dlTxt)+'</span></div>'
+      +(chain?'<div class="small text-secondary mt-2">关键链：'+chain+'</div>':'');
+
+    document.getElementById('schMembers').innerHTML=(d.members||[]).map(function(m){
+      var bl=m.blockedMin>0 ? '<span class="badge bg-danger">暂不可用 '+esc(m.blockedMin)+' 分</span>' : '<span class="badge bg-success">可用</span>';
+      return '<div class="sch-member"><div><b>'+esc(m.nickname)+'</b> <span class="role-tag '+esc(m.role)+'">'+esc(m.role)+'</span>'
+        +'<div class="small text-secondary">技能：'+esc(m.skills||'—')+' · 已排 '+esc(m.loadMin)+' 分</div></div>'
+        +'<div class="text-end">'+bl+'<br><button class="btn btn-sm btn-outline-purple mt-1" data-block="'+m.id+'" data-nick="'+esc(m.nickname)+'">模拟延期 40 分</button></div></div>';
+    }).join('');
+    document.querySelectorAll('#schMembers [data-block]').forEach(function(b){
+      b.onclick=function(){
+        post('/schedule/block',{memberId:Number(b.dataset.block),minutes:40,reason:b.dataset.nick+' 暂不可用 40 分钟（模拟延期）'})
+          .then(function(){ toast('已把 '+b.dataset.nick+' 设为暂不可用 40 分钟'); return loadSchedule(); }).catch(fail);
+      };
+    });
+
+    var c=d.constraints||{};
+    var itemsC=[['dependencySatisfied','依赖满足'],['noSameMemberOverlap','同人无重叠'],['availabilityRespected','不可用时段'],['deadlineMet','截止达标']];
+    document.getElementById('schConstraints').innerHTML=itemsC.map(function(x){
+      var ok=c[x[0]]===true; return '<span class="sch-ck '+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+' '+x[1]+'</span>';
+    }).join('');
+    document.getElementById('schReasons').innerHTML=(d.reasons||[]).map(function(r){return '<li>'+esc(r)+'</li>';}).join('');
+
+    var scale=Math.max(d.deadlineInMin||0, d.makespanMin||0, 1);
+    var dl=d.deadlineInMin==null?null:Math.min(100,(d.deadlineInMin/scale)*100);
+    document.getElementById('schTimeline').innerHTML=d.items.length?d.items.map(function(it){
+      var left=it.startMin/scale*100, w=Math.max(2,(it.endMin-it.startMin)/scale*100);
+      return '<div class="sch-row"><div class="sch-label"><b>'+esc(it.title)+'</b> <span class="role-tag '+esc(it.role)+'">'+esc(it.role)+'</span>'
+        +'<span class="small text-secondary">'+esc(it.assigneeName)+(it.optional?' · 可选':'')+((it.dependsOn&&it.dependsOn.length)?' · 前置 '+it.dependsOn.length+' 项':'')+'</span></div>'
+        +'<div class="sch-track">'+(dl!=null?'<i class="sch-dl" style="left:'+dl+'%"></i>':'')
+        +'<div class="sch-bar '+roleBarClass(it.role)+'" style="left:'+left+'%;width:'+w+'%"><span>'+it.startMin+'–'+it.endMin+' 分</span></div></div></div>';
+    }).join(''):'<div class="text-secondary small">还没有排期任务：创建要求卡时指定负责人/预计工时（在「待办交付」或 API 里），即可进入排期。</div>';
+  }
+  function renderSchOptions(){
+    var rp=state.replan, box=document.getElementById('schOptions');
+    if(!rp){ box.innerHTML='<span class="small text-secondary">点上方「重新排期并计算方案」生成建议。</span>'; return; }
+    if(rp.options&&rp.options.length){
+      box.innerHTML='<div class="mb-2">'+esc(rp.advice||'')+'</div>'+rp.options.map(function(o){
+        var badge=o.feasible?'<span class="badge bg-success">可按时 · '+o.makespanMin+' 分</span>':'<span class="badge bg-secondary">仍超时 · '+o.makespanMin+' 分</span>';
+        return '<div class="sch-opt '+(o.feasible?'ok':'')+'">'
+          +'<div class="d-flex justify-content-between align-items-start gap-2 flex-wrap"><b>'+esc(o.title)+'</b>'+badge+'</div>'
+          +'<div class="small mt-1">'+esc(o.summary||'')+'</div>'
+          +((o.changes&&o.changes.length)?'<ul class="small mb-1">'+o.changes.map(function(c){return '<li>'+esc(c.display)+'</li>';}).join('')+'</ul>':'')
+          +(o.details&&o.details.length&&(!o.changes||!o.changes.length)?'<ul class="small text-secondary mb-1">'+o.details.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')
+          +'<button class="btn btn-sm '+(o.feasible?'btn-gold':'btn-outline-secondary')+' mt-1" data-apply="'+esc(o.key)+'" '+(o.feasible?'':'disabled')+'>'+(o.feasible?'✅ 组长确认并应用此方案':'不可行，不能应用')+'</button></div>';
+      }).join('');
+      document.querySelectorAll('#schOptions [data-apply]').forEach(function(b){
+        b.onclick=function(){
+          var key=b.dataset.apply;
+          var opt=rp.options.filter(function(x){return x.key===key;})[0];
+          var note=window.prompt('应用「'+(opt?opt.title:key)+'」\n请填写确认说明（会记录为人工选择）：','组长确认：'+(opt?opt.title:key));
+          if(note===null) return;
+          post('/schedule/apply',{option:key,note:note}).then(function(d){
+            toast('已应用方案，排期更新（决策 #'+d.decisionId+'）'); return loadSchedule();
+          }).catch(fail);
+        };
+      });
+    } else {
+      box.innerHTML='<div class="small text-secondary">'+esc(rp.advice||'当前无需重排')+'</div>';
+    }
+  }
+  function renderDecisions(){
+    var list=state.decisions||[];
+    document.getElementById('schDecisions').innerHTML=list.length?list.map(function(x){
+      return '<div class="sch-decision"><div class="d-flex justify-content-between flex-wrap gap-2"><b>'+esc(x.optionTitle||x.option)+'</b>'
+        +'<span class="small text-secondary">'+esc(String(x.createdAt||'').replace('T',' ').slice(0,16))+' · '+esc(x.actor||'')+'</span></div>'
+        +'<div class="small">人工选择：'+esc(x.note||'')+'</div>'
+        +'<div class="small text-secondary">应用前：'+(x.before?('预计 '+x.before.makespanMin+' 分 / 截止 '+x.before.deadlineInMin+' 分 / '+(x.before.feasible?'可按时':'超时 '+x.before.overMin+' 分')):'—')
+        +' → 应用后：'+(x.after?('预计 '+x.after.makespanMin+' 分 / '+(x.after.feasible?'可按时':'超时')):'—')+'</div></div>';
+    }).join(''):'<span class="small text-secondary">暂无</span>';
+  }
+  document.getElementById('schReplanBtn').onclick=function(){
+    post('/schedule/replan',{}).then(function(d){
+      state.replan=d; state.schedule=d.schedule; renderSchedule(); renderSchOptions();
+      toast(d.advice||'已计算方案');
+    }).catch(fail);
+  };
+  document.getElementById('schDeadlineBtn').onclick=function(){
+    var v=window.prompt('设置截止时间：距现在多少分钟？','120');
+    if(v===null) return;
+    var mins=Number(v); if(!(mins>0)){ toast('请输入大于 0 的分钟数',true); return; }
+    post('/schedule/deadline',{minutesFromNow:mins}).then(function(){ toast('已设置截止：+'+mins+' 分钟'); return loadSchedule(); }).catch(fail);
+  };
+  document.getElementById('schUnblockBtn').onclick=function(){
+    if(!state.schedule) return;
+    var blocked=(state.schedule.members||[]).filter(function(m){return m.blockedMin>0;});
+    if(!blocked.length){ toast('当前没有不可用的成员'); return; }
+    Promise.all(blocked.map(function(m){ return post('/schedule/block',{memberId:m.id,minutes:0,reason:'恢复可用'}); }))
+      .then(function(){ toast('已恢复成员可用'); return loadSchedule(); }).catch(fail);
+  };
 
   // ---------- 通知 ----------
   function refreshNotifBadge(){

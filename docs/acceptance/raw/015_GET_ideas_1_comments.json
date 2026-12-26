@@ -1,0 +1,27 @@
+{
+  "id": 15,
+  "name": "查看某卡的意见列表（初始为空）",
+  "endpoint": "GET /api/ideas/{id}/comments",
+  "request": {
+    "method": "GET",
+    "path": "/api/ideas/1/comments",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，返回数组（此时为空）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": []
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

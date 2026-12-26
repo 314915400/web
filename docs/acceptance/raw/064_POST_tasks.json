@@ -1,0 +1,56 @@
+{
+  "id": 64,
+  "name": "创建排期任务：演示视频（可选，依赖「BGM 与音效」「关卡文案」）",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "策划",
+      "title": "演示视频（可选）",
+      "params": "提交演示视频（可选，可放弃）",
+      "allowedTypes": "zip",
+      "skill": "整合",
+      "assigneeId": 1,
+      "estimateMin": 20,
+      "minEstimateMin": 15,
+      "optional": true,
+      "dependsOn": [
+        8,
+        9
+      ]
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，optional=true"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 11,
+        "teamId": 1,
+        "role": "策划",
+        "title": "演示视频（可选）",
+        "params": "提交演示视频（可选，可放弃）",
+        "creatorId": 1,
+        "allowedTypes": "zip",
+        "status": "TODO",
+        "assigneeId": 1,
+        "estimateMin": 20,
+        "minEstimateMin": 15,
+        "optional": true,
+        "skill": "整合",
+        "createdAt": "2026-12-26T19:20:10.6305133"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

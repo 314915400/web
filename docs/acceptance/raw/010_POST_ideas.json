@@ -1,0 +1,41 @@
+{
+  "id": 10,
+  "name": "制作匿名创意卡：节拍花园：节奏养成…",
+  "endpoint": "POST /api/ideas",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas",
+    "auth": "wang",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "summary": "节拍花园：节奏养成",
+      "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+      "refImage": ""
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "teamId": 1,
+        "authorAnonCode": "A03",
+        "summary": "节拍花园：节奏养成",
+        "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+        "refImage": "",
+        "votes": 0,
+        "createdAt": "2026-12-26T19:20:08.8600999",
+        "updatedAt": null
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

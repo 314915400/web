@@ -1,0 +1,362 @@
+{
+  "id": 77,
+  "name": "决策留痕：可回看人工选择与延期前后完整排期",
+  "endpoint": "GET /api/schedule/decisions",
+  "request": {
+    "method": "GET",
+    "path": "/api/schedule/decisions",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "至少 1 条决策：option=reduce，note 含人工选择说明，before.feasible=false，after.feasible=true"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "option": "reduce",
+          "optionTitle": "方案C · 缩减范围（放弃可选项 + 压缩工时）",
+          "note": "采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）",
+          "actor": "周柏至",
+          "createdAt": "2026-12-26T19:20:10.86365",
+          "before": {
+            "now": "2026-12-26T19:20:10.840385600",
+            "deadlineAt": "2026-12-26T21:20:10.691039",
+            "deadlineInMin": 120,
+            "feasible": false,
+            "makespanMin": 150,
+            "overMin": 30,
+            "items": [
+              {
+                "taskId": 7,
+                "title": "程序 Demo",
+                "role": "程序",
+                "assigneeId": 2,
+                "assigneeName": "李明",
+                "skill": "程序",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 50,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:10:10"
+              },
+              {
+                "taskId": 8,
+                "title": "BGM 与音效",
+                "role": "音乐",
+                "assigneeId": 3,
+                "assigneeName": "王芳",
+                "skill": "音乐",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 40,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:00:10"
+              },
+              {
+                "taskId": 9,
+                "title": "关卡文案",
+                "role": "策划",
+                "assigneeId": 5,
+                "assigneeName": "陈晨",
+                "skill": "文案",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 30,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T19:50:10"
+              },
+              {
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "role": "美术",
+                "assigneeId": 4,
+                "assigneeName": "赵敏",
+                "skill": "素材",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 40,
+                "endMin": 100,
+                "startAt": "2026-12-26T20:00:10",
+                "endAt": "2026-12-26T21:00:10"
+              },
+              {
+                "taskId": 10,
+                "title": "整合打包",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [
+                  6,
+                  7
+                ],
+                "startMin": 100,
+                "endMin": 130,
+                "startAt": "2026-12-26T21:00:10",
+                "endAt": "2026-12-26T21:30:10"
+              },
+              {
+                "taskId": 11,
+                "title": "演示视频（可选）",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": true,
+                "status": "TODO",
+                "dependsOn": [
+                  8,
+                  9
+                ],
+                "startMin": 130,
+                "endMin": 150,
+                "startAt": "2026-12-26T21:30:10",
+                "endAt": "2026-12-26T21:50:10"
+              }
+            ],
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "skills": "策划,整合",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "skills": "程序",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "skills": "音乐",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 40
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "skills": "美术,素材",
+                "blockedMin": 40,
+                "blockedUntil": "2026-12-26T20:00:10.745786",
+                "loadMin": 60
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "skills": "策划,文案",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              }
+            ],
+            "constraints": {
+              "dependencySatisfied": true,
+              "allDependenciesScheduled": true,
+              "noSameMemberOverlap": true,
+              "availabilityRespected": true,
+              "deadlineMet": false
+            },
+            "criticalChain": [
+              6,
+              10,
+              11
+            ],
+            "reasons": [
+              "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+              "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+              "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+              "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+              "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+            ]
+          },
+          "after": {
+            "now": "2026-12-26T19:20:10.840385600",
+            "deadlineAt": "2026-12-26T21:20:10.691039",
+            "deadlineInMin": 120,
+            "feasible": true,
+            "makespanMin": 115,
+            "overMin": 0,
+            "items": [
+              {
+                "taskId": 7,
+                "title": "程序 Demo",
+                "role": "程序",
+                "assigneeId": 2,
+                "assigneeName": "李明",
+                "skill": "程序",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 50,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:10:10"
+              },
+              {
+                "taskId": 8,
+                "title": "BGM 与音效",
+                "role": "音乐",
+                "assigneeId": 3,
+                "assigneeName": "王芳",
+                "skill": "音乐",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 40,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:00:10"
+              },
+              {
+                "taskId": 9,
+                "title": "关卡文案",
+                "role": "策划",
+                "assigneeId": 5,
+                "assigneeName": "陈晨",
+                "skill": "文案",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 30,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T19:50:10"
+              },
+              {
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "role": "美术",
+                "assigneeId": 4,
+                "assigneeName": "赵敏",
+                "skill": "素材",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 40,
+                "endMin": 85,
+                "startAt": "2026-12-26T20:00:10",
+                "endAt": "2026-12-26T20:45:10"
+              },
+              {
+                "taskId": 10,
+                "title": "整合打包",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [
+                  6,
+                  7
+                ],
+                "startMin": 85,
+                "endMin": 115,
+                "startAt": "2026-12-26T20:45:10",
+                "endAt": "2026-12-26T21:15:10"
+              }
+            ],
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "skills": "策划,整合",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "skills": "程序",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "skills": "音乐",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 40
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "skills": "美术,素材",
+                "blockedMin": 40,
+                "blockedUntil": "2026-12-26T20:00:10.745786",
+                "loadMin": 45
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "skills": "策划,文案",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              }
+            ],
+            "constraints": {
+              "dependencySatisfied": true,
+              "allDependenciesScheduled": true,
+              "noSameMemberOverlap": true,
+              "availabilityRespected": true,
+              "deadlineMet": true
+            },
+            "criticalChain": [
+              6,
+              10
+            ],
+            "reasons": [
+              "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+              "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
+              "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+              "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

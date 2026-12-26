@@ -1,0 +1,41 @@
+{
+  "id": 44,
+  "name": "程序交付 zip：可运行 Demo（本职责）",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/2/deliver",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "gamejam-demo.zip（576 bytes）",
+      "note": "v0.1 可运行 Demo"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=zip，filePath=/uploads/…"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "taskCardId": 2,
+        "memberId": 2,
+        "fileName": "gamejam-demo.zip",
+        "fileType": "zip",
+        "filePath": "/uploads/61e6b26098584ca4bf1126dc57791a3a.zip",
+        "fileSize": 576,
+        "note": "v0.1 可运行 Demo",
+        "createdAt": "2026-12-26T19:20:09.8793861"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

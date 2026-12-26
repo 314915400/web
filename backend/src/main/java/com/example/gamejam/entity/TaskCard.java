@@ -34,6 +34,14 @@ public class TaskCard {
 
     private String status;  // 状态：TODO / DONE
 
+    // ===== 限时排期字段（任务依赖/重排） =====
+    private Long assigneeId;       // 负责人 memberId
+    private Integer estimateMin;   // 预计工时（分钟，默认30）
+    private Integer minEstimateMin;// 缩减范围时的最短工时（可压缩下限）
+    @Column(name = "is_optional")
+    private Boolean optional;      // 是否可选（缩减范围时优先放弃）
+    private String skill;          // 所需技能（默认同职责）
+
     @CreatedDate
     private LocalDateTime createdAt;  // 创建时间
 
@@ -64,5 +72,20 @@ public class TaskCard {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public Long getAssigneeId() { return assigneeId; }
+    public void setAssigneeId(Long assigneeId) { this.assigneeId = assigneeId; }
+
+    public Integer getEstimateMin() { return estimateMin; }
+    public void setEstimateMin(Integer estimateMin) { this.estimateMin = estimateMin; }
+
+    public Integer getMinEstimateMin() { return minEstimateMin; }
+    public void setMinEstimateMin(Integer minEstimateMin) { this.minEstimateMin = minEstimateMin; }
+
+    public Boolean getOptional() { return optional; }
+    public void setOptional(Boolean optional) { this.optional = optional; }
+
+    public String getSkill() { return skill; }
+    public void setSkill(String skill) { this.skill = skill; }
 
 }

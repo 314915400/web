@@ -1,0 +1,27 @@
+{
+  "id": 36,
+  "name": "非组长结算被拒",
+  "endpoint": "POST /api/vote/settle",
+  "request": {
+    "method": "POST",
+    "path": "/api/vote/settle",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有组长能结束投票并结算」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "只有组长能结束投票并结算"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

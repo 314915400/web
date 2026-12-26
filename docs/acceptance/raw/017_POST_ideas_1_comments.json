@@ -1,0 +1,37 @@
+{
+  "id": 17,
+  "name": "制作者周柏至回复该意见",
+  "endpoint": "POST /api/ideas/{id}/comments",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/comments",
+    "auth": "周柏至（制作者）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "content": "好建议，已把影子成长改成 S 曲线",
+      "parentId": 1
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，回复挂在 parentId 下并通知被回复者"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "ideaId": 1,
+        "authorId": 1,
+        "content": "好建议，已把影子成长改成 S 曲线",
+        "parentId": 1,
+        "createdAt": "2026-12-26T19:20:09.0933424"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,41 @@
+{
+  "id": 49,
+  "name": "美术交付 png：主视觉概念图",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/4/deliver",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "主视觉-影子农场.png（99131 bytes）",
+      "note": "主视觉海报"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=png"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 4,
+        "taskCardId": 4,
+        "memberId": 4,
+        "fileName": "主视觉-影子农场.png",
+        "fileType": "png",
+        "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+        "fileSize": 99131,
+        "note": "主视觉海报",
+        "createdAt": "2026-12-26T19:20:10.0920847"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

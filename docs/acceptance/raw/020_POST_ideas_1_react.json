@@ -1,0 +1,33 @@
+{
+  "id": 20,
+  "name": "滑动表态：王芳左滑不喜欢（PASS）",
+  "endpoint": "POST /api/ideas/{id}/react",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/react",
+    "auth": "王芳（音乐）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "action": "PASS"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，action=PASS（不计入喜欢数）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "ideaId": 1,
+        "action": "PASS",
+        "likes": 1
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

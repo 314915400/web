@@ -1,0 +1,85 @@
+{
+  "id": 57,
+  "name": "主页面聚合：主创意 + 精选策划 docx + 美术背景",
+  "endpoint": "GET /api/main",
+  "request": {
+    "method": "GET",
+    "path": "/api/main",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "mainIdea.summary 含影子农场；designDoc=策划案-影子农场.docx；artBackgrounds≥2"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "delivery",
+          "mainIdeaId": 1,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.195076"
+        },
+        "mainIdea": {
+          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "votes": 4,
+          "id": 1,
+          "refImage": ""
+        },
+        "designDoc": {
+          "id": 2,
+          "taskCardId": 1,
+          "memberId": 1,
+          "fileName": "策划案-影子农场.docx",
+          "fileType": "docx",
+          "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+          "fileSize": 37123,
+          "note": "v1.0 完整策划案",
+          "createdAt": "2026-12-26T19:20:09.993984"
+        },
+        "artBackgrounds": [
+          {
+            "id": 6,
+            "taskCardId": 5,
+            "memberId": 4,
+            "fileName": "场景背景-夜森林.png",
+            "fileType": "png",
+            "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+            "fileSize": 99131,
+            "note": "第2章场景",
+            "createdAt": "2026-12-26T19:20:10.178672"
+          },
+          {
+            "id": 4,
+            "taskCardId": 4,
+            "memberId": 4,
+            "fileName": "主视觉-影子农场.png",
+            "fileType": "png",
+            "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+            "fileSize": 99131,
+            "note": "主视觉海报",
+            "createdAt": "2026-12-26T19:20:10.092085"
+          }
+        ],
+        "stats": {
+          "members": 5,
+          "votes": 5,
+          "ideas": 4,
+          "tasks": 5
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

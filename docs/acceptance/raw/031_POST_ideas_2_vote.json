@@ -1,0 +1,27 @@
+{
+  "id": 31,
+  "name": "投票防重：周柏至对同一张卡再投被拒",
+  "endpoint": "POST /api/ideas/{id}/vote",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/2/vote",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message=「你已经投过这张卡了」；数据库 UK(member_id, idea_id) 兜底"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "你已经投过这张卡了"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

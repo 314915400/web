@@ -1,0 +1,65 @@
+{
+  "id": 55,
+  "name": "美术 png 加入首页背景（置顶）",
+  "endpoint": "POST /api/featured/art-bg",
+  "request": {
+    "method": "POST",
+    "path": "/api/featured/art-bg",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "deliveryId": 4
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，返回 {designDoc, artBackgrounds}；所有美术 png 自动在背景中"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "designDoc": {
+          "id": 2,
+          "taskCardId": 1,
+          "memberId": 1,
+          "fileName": "策划案-影子农场.docx",
+          "fileType": "docx",
+          "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+          "fileSize": 37123,
+          "note": "v1.0 完整策划案",
+          "createdAt": "2026-12-26T19:20:09.993984"
+        },
+        "artBackgrounds": [
+          {
+            "id": 4,
+            "taskCardId": 4,
+            "memberId": 4,
+            "fileName": "主视觉-影子农场.png",
+            "fileType": "png",
+            "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+            "fileSize": 99131,
+            "note": "主视觉海报",
+            "createdAt": "2026-12-26T19:20:10.092085"
+          },
+          {
+            "id": 6,
+            "taskCardId": 5,
+            "memberId": 4,
+            "fileName": "场景背景-夜森林.png",
+            "fileType": "png",
+            "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+            "fileSize": 99131,
+            "note": "第2章场景",
+            "createdAt": "2026-12-26T19:20:10.178672"
+          }
+        ]
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

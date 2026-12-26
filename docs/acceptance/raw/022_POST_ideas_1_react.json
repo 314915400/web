@@ -1,0 +1,29 @@
+{
+  "id": 22,
+  "name": "非法表态 action 被拒",
+  "endpoint": "POST /api/ideas/{id}/react",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/react",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "action": "XX"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「LIKE」「PASS」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "表态只能是 LIKE（喜欢）或 PASS（不喜欢）"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

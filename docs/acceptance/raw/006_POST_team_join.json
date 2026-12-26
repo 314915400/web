@@ -1,0 +1,55 @@
+{
+  "id": 6,
+  "name": "组员加入并挑选职责：陈晨（策划，技能 策划,文案）",
+  "endpoint": "POST /api/team/join",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/join",
+    "auth": "组员 陈晨",
+    "headers": {},
+    "body": {
+      "name": "第9组-影子农场",
+      "password": "jam2026",
+      "nickname": "陈晨",
+      "role": "策划",
+      "note": "关卡 / 文案",
+      "skills": "策划,文案"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，member.role 与 skills 正确，返回 token"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "brainstorm",
+          "mainIdeaId": null,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.195076"
+        },
+        "member": {
+          "id": 5,
+          "teamId": 1,
+          "nickname": "陈晨",
+          "role": "策划",
+          "note": "关卡 / 文案",
+          "anonCode": "A05",
+          "token": "<陈晨-token>",
+          "leader": false,
+          "skills": "策划,文案",
+          "blockedUntil": null,
+          "createdAt": "2026-12-26T19:20:08.6921794"
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

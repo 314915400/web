@@ -1,0 +1,41 @@
+{
+  "id": 47,
+  "name": "策划交付 docx：游戏策划案",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/1/deliver",
+    "auth": "周柏至（策划）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "策划案-影子农场.docx（37123 bytes）",
+      "note": "v1.0 完整策划案"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=docx"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "taskCardId": 1,
+        "memberId": 1,
+        "fileName": "策划案-影子农场.docx",
+        "fileType": "docx",
+        "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+        "fileSize": 37123,
+        "note": "v1.0 完整策划案",
+        "createdAt": "2026-12-26T19:20:09.9939843"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

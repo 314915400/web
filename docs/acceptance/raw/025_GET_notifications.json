@@ -1,0 +1,37 @@
+{
+  "id": 25,
+  "name": "被回复者收到「回复」通知",
+  "endpoint": "GET /api/notifications",
+  "request": {
+    "method": "GET",
+    "path": "/api/notifications",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "李明收到 type=REPLY 的通知（周柏至 回复了你的意见：…）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 6,
+          "memberId": 2,
+          "type": "REPLY",
+          "content": "周柏至 回复了你的意见：好建议，已把影子成长改成 S 曲线",
+          "refId": 1,
+          "read": false,
+          "createdAt": "2026-12-26T19:20:09.106002"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

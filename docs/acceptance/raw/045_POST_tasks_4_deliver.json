@@ -1,0 +1,31 @@
+{
+  "id": 45,
+  "name": "非对应职责交付被拒（程序交美术卡）",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/4/deliver",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "非法交付.png（99131 bytes）",
+      "note": "越权测试"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有对应职责组员可交付」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "该卡属于「美术」职责，只有对应职责组员可交付"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

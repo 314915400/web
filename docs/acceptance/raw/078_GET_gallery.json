@@ -1,0 +1,100 @@
+{
+  "id": 78,
+  "name": "重排后回读交付文件：展厅仍可查 6 个文件",
+  "endpoint": "GET /api/gallery",
+  "request": {
+    "method": "GET",
+    "path": "/api/gallery",
+    "auth": "王芳（音乐）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "6 个交付文件仍可回读（排期变化不影响已交付文件）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 6,
+          "fileName": "场景背景-夜森林.png",
+          "fileType": "png",
+          "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+          "fileSize": 99131,
+          "note": "第2章场景",
+          "createdAt": "2026-12-26T19:20:10.178672",
+          "role": "美术",
+          "cardTitle": "场景背景图",
+          "memberName": "赵敏"
+        },
+        {
+          "id": 5,
+          "fileName": "主视觉-影子农场-旧版.jpg",
+          "fileType": "jpg",
+          "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+          "fileSize": 62688,
+          "note": "旧版草图",
+          "createdAt": "2026-12-26T19:20:10.13461",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏"
+        },
+        {
+          "id": 4,
+          "fileName": "主视觉-影子农场.png",
+          "fileType": "png",
+          "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+          "fileSize": 99131,
+          "note": "主视觉海报",
+          "createdAt": "2026-12-26T19:20:10.092085",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏"
+        },
+        {
+          "id": 3,
+          "fileName": "bgm-pack.zip",
+          "fileType": "zip",
+          "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+          "fileSize": 576,
+          "note": "白天/夜晚主题曲 + 音效",
+          "createdAt": "2026-12-26T19:20:10.04395",
+          "role": "音乐",
+          "cardTitle": "BGM 与音效包",
+          "memberName": "王芳"
+        },
+        {
+          "id": 2,
+          "fileName": "策划案-影子农场.docx",
+          "fileType": "docx",
+          "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+          "fileSize": 37123,
+          "note": "v1.0 完整策划案",
+          "createdAt": "2026-12-26T19:20:09.993984",
+          "role": "策划",
+          "cardTitle": "游戏策划案文档",
+          "memberName": "周柏至"
+        },
+        {
+          "id": 1,
+          "fileName": "gamejam-demo.zip",
+          "fileType": "zip",
+          "filePath": "/uploads/61e6b26098584ca4bf1126dc57791a3a.zip",
+          "fileSize": 576,
+          "note": "v0.1 可运行 Demo",
+          "createdAt": "2026-12-26T19:20:09.879386",
+          "role": "程序",
+          "cardTitle": "可运行 Demo 压缩包",
+          "memberName": "李明"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

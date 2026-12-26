@@ -6,7 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -36,12 +38,12 @@ public class GameJamController {
     @PostMapping("/team/create")
     public Object createTeam(@RequestBody Map<String, String> b) {
         return svc.createTeam(b.get("name"), b.get("password"), b.get("description"),
-                              b.get("leaderName"), b.get("role"), b.get("note"));
+                              b.get("leaderName"), b.get("role"), b.get("note"), b.get("skills"));
     }
     @PostMapping("/team/join")
     public Object joinTeam(@RequestBody Map<String, String> b) {
         return svc.joinTeam(b.get("name"), b.get("password"), b.get("nickname"),
-                            b.get("role"), b.get("note"));
+                            b.get("role"), b.get("note"), b.get("skills"));
     }
     @GetMapping("/team/info")
     public Object teamInfo(@RequestHeader(value = "X-Token", required = false) String t) { return svc.teamInfo(t); }
@@ -89,9 +91,23 @@ public class GameJamController {
 
     // ---- 4. 要求卡片与交付 ----
     @PostMapping("/tasks")
-    public Object createTask(@RequestHeader(value = "X-Token", required = false) String t, @RequestBody Map<String, String> b) {
-        return svc.createTaskCard(t, b.get("role"), b.get("title"), b.get("params"), b.get("allowedTypes"));
+    public Object createTask(@RequestHeader(value = "X-Token", required = false) String t, @RequestBody Map<String, Object> b) {
+        Long assigneeId = b.get("assigneeId") == null ? null : Long.valueOf(String.valueOf(b.get("assigneeId")));
+        Integer estimateMin = b.get("estimateMin") == null ? null : Integer.valueOf(String.valueOf(b.get("estimateMin")));
+        Integer minEstimateMin = b.get("minEstimateMin") == null ? null : Integer.valueOf(String.valueOf(b.get("minEstimateMin")));
+        Boolean optional = b.get("optional") == null ? null : Boolean.valueOf(String.valueOf(b.get("optional")));
+        String skill = b.get("skill") == null ? null : String.valueOf(b.get("skill"));
+        List<Long> dependsOn = null;
+        Object depObj = b.get("dependsOn");
+        if (depObj instanceof List<?> list) {
+            dependsOn = new ArrayList<>();
+            for (Object o : list) if (o != null) dependsOn.add(Long.valueOf(String.valueOf(o)));
+        }
+        return svc.createTaskCard(t, str(b.get("role")), str(b.get("title")), str(b.get("params")), str(b.get("allowedTypes")),
+                assigneeId, estimateMin, minEstimateMin, optional, skill, dependsOn);
     }
+
+    private static String str(Object o) { return o == null ? null : String.valueOf(o); }
     @GetMapping("/tasks")
     public Object listTasks(@RequestHeader(value = "X-Token", required = false) String t,
                             @RequestParam(required = false) String role) { return svc.listTaskCards(t, role); }

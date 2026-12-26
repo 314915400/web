@@ -1,0 +1,37 @@
+{
+  "id": 33,
+  "name": "投票：王芳 投主创意「影子农场」",
+  "endpoint": "POST /api/ideas/{id}/vote",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/vote",
+    "auth": "王芳（组员）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，votes=2"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "teamId": 1,
+        "authorAnonCode": "A01",
+        "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+        "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+        "refImage": "",
+        "votes": 2,
+        "createdAt": "2026-12-26T19:20:08.795695",
+        "updatedAt": "2026-12-26T19:20:08.95154"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,47 @@
+{
+  "id": 42,
+  "name": "创建美术要求卡：场景背景图",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "美术",
+      "title": "场景背景图",
+      "params": "夜森林 / 玻璃海，png 1024×576",
+      "allowedTypes": "png"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 5,
+        "teamId": 1,
+        "role": "美术",
+        "title": "场景背景图",
+        "params": "夜森林 / 玻璃海，png 1024×576",
+        "creatorId": 1,
+        "allowedTypes": "png",
+        "status": "TODO",
+        "assigneeId": null,
+        "estimateMin": 30,
+        "minEstimateMin": 30,
+        "optional": false,
+        "skill": "美术",
+        "createdAt": "2026-12-26T19:20:09.7634837"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

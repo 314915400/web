@@ -34,6 +34,10 @@ public class Member {
 
     private Boolean leader;  // 是否组长
 
+    private String skills;  // 技能标签（逗号分隔，如 "美术,素材"）；不填默认同职责
+
+    private LocalDateTime blockedUntil;  // 暂不可用至（延期/请假），null=可用
+
     @CreatedDate
     private LocalDateTime createdAt;  // 加入时间
 
@@ -64,5 +68,11 @@ public class Member {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public String getSkills() { return skills; }
+    public void setSkills(String skills) { this.skills = skills; }
+
+    public LocalDateTime getBlockedUntil() { return blockedUntil; }
+    public void setBlockedUntil(LocalDateTime blockedUntil) { this.blockedUntil = blockedUntil; }
 
 }

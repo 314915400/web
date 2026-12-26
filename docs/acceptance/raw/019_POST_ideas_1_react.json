@@ -1,0 +1,33 @@
+{
+  "id": 19,
+  "name": "滑动表态：李明右滑喜欢（LIKE）",
+  "endpoint": "POST /api/ideas/{id}/react",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/react",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "action": "LIKE"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，action=LIKE，likes=1"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "ideaId": 1,
+        "action": "LIKE",
+        "likes": 1
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

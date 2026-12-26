@@ -1,0 +1,30 @@
+{
+  "id": 73,
+  "name": "应用不可行方案被拒（parallel 仍超 10 分钟）",
+  "endpoint": "POST /api/schedule/apply",
+  "request": {
+    "method": "POST",
+    "path": "/api/schedule/apply",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "option": "parallel",
+      "note": "试试并行"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「仍无法按时完成」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "方案「方案B · 先做可并行工作（只调执行顺序）」仍无法按时完成（超 10.0 分钟），不能应用，请改选可行方案"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

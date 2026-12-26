@@ -188,3 +188,34 @@ a:hover{color:var(--purple-700)}
   .deck-actions{gap:16px}
   .bg-stage .bg-content{padding:22px 18px}
 }
+
+/* ============================================================
+   限时排期 / 任务依赖 / 重排 视图
+   ============================================================ */
+.sch-kpis{display:flex;gap:10px}
+.sch-kpis>div{flex:1;background:var(--purple-100);border-radius:12px;padding:8px 8px;text-align:center}
+.sch-kpis b{font-size:22px;color:var(--purple-700);display:block;line-height:1.2}
+.sch-kpis b small{font-size:11px;font-weight:500}
+.sch-kpis span{font-size:11px;color:var(--sub)}
+.sch-member{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sch-member:last-child{border-bottom:0}
+.sch-ck{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.sch-ck.ok{background:#DCFCE7;color:#166534}
+.sch-ck.bad{background:#FEE2E2;color:#B91C1C}
+.sch-row{margin-bottom:12px}
+.sch-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-bottom:4px}
+.sch-track{position:relative;background:#F2EDFB;border-radius:8px;height:24px;overflow:hidden}
+.sch-bar{position:absolute;top:0;bottom:0;border-radius:7px;display:flex;align-items:center;padding:0 6px;min-width:30px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(46,16,101,.15)}
+.sch-bar.sch-role-ce{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.sch-bar.sch-role-prog{background:linear-gradient(135deg,#F5B301,#D97706);color:#3B2A00}
+.sch-bar.sch-role-music{background:linear-gradient(135deg,#A78BFA,#7C3AED)}
+.sch-bar.sch-role-art{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#3B2A00}
+.sch-bar.sch-role-other{background:#64748b}
+.sch-dl{position:absolute;top:0;bottom:0;width:2px;background:#e11d48;opacity:.75;z-index:2}
+.sch-opt{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.sch-opt.ok{border-color:#BBF7D0;background:#F7FEF9}
+.sch-decision{border-left:3px solid var(--gold);background:#FFFDF5;border-radius:0 10px 10px 0;padding:8px 10px;margin-bottom:8px;font-size:12.5px}
+@media (max-width: 768px){
+  .sch-kpis{flex-wrap:wrap}
+  .sch-kpis>div{min-width:90px}
+}

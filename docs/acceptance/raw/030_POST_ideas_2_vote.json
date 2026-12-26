@@ -1,0 +1,37 @@
+{
+  "id": 30,
+  "name": "投票：周柏至投「像素地牢 Run」",
+  "endpoint": "POST /api/ideas/{id}/vote",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/2/vote",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，votes=1"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "teamId": 1,
+        "authorAnonCode": "A02",
+        "summary": "像素地牢 Run：随机地牢跑酷",
+        "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+        "refImage": "",
+        "votes": 1,
+        "createdAt": "2026-12-26T19:20:08.830902",
+        "updatedAt": null
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

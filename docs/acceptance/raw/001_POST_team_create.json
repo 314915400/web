@@ -1,0 +1,56 @@
+{
+  "id": 1,
+  "name": "组长创建小组（带密码）",
+  "endpoint": "POST /api/team/create",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/create",
+    "auth": "周柏至（创建组长）",
+    "headers": {},
+    "body": {
+      "name": "第9组-影子农场",
+      "password": "jam2026",
+      "description": "48h GameJam · 主题「影子」",
+      "leaderName": "周柏至",
+      "role": "策划",
+      "note": "组长 / 玩法策划",
+      "skills": "策划,整合"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，返回 team.id 与组长 token，leader=true"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "brainstorm",
+          "mainIdeaId": null,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.1950758"
+        },
+        "member": {
+          "id": 1,
+          "teamId": 1,
+          "nickname": "周柏至",
+          "role": "策划",
+          "note": "组长 / 玩法策划",
+          "anonCode": "A01",
+          "token": "<周柏至-token>",
+          "leader": true,
+          "skills": "策划,整合",
+          "blockedUntil": null,
+          "createdAt": "2026-12-26T19:20:08.3307543"
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

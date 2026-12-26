@@ -1,0 +1,36 @@
+{
+  "id": 16,
+  "name": "李明对周柏至的匿名创意卡发表意见",
+  "endpoint": "POST /api/ideas/{id}/comments",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/comments",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "content": "玩法有潜力，建议影子成长做成曲线"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，意见入库并通知卡片制作者"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "ideaId": 1,
+        "authorId": 2,
+        "content": "玩法有潜力，建议影子成长做成曲线",
+        "parentId": null,
+        "createdAt": "2026-12-26T19:20:09.0492639"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,29 @@
+{
+  "id": 14,
+  "name": "非制作者修改他人创意卡被拒",
+  "endpoint": "PUT /api/ideas/{id}",
+  "request": {
+    "method": "PUT",
+    "path": "/api/ideas/1",
+    "auth": "李明（非制作者）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "summary": "被篡改"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有该创意卡的制作者…能修改」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "只有该创意卡的制作者（匿名身份）能修改卡片"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

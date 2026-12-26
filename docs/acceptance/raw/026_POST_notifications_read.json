@@ -1,0 +1,27 @@
+{
+  "id": 26,
+  "name": "全部通知标为已读",
+  "endpoint": "POST /api/notifications/read",
+  "request": {
+    "method": "POST",
+    "path": "/api/notifications/read",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": true
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

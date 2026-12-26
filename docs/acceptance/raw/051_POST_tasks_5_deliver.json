@@ -1,0 +1,41 @@
+{
+  "id": 51,
+  "name": "美术交付 png：场景背景-夜森林",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/5/deliver",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "场景背景-夜森林.png（99131 bytes）",
+      "note": "第2章场景"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=png"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 6,
+        "taskCardId": 5,
+        "memberId": 4,
+        "fileName": "场景背景-夜森林.png",
+        "fileType": "png",
+        "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+        "fileSize": 99131,
+        "note": "第2章场景",
+        "createdAt": "2026-12-26T19:20:10.1786724"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,47 @@
+{
+  "id": 41,
+  "name": "创建美术要求卡：主视觉概念图",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "美术",
+      "title": "主视觉概念图",
+      "params": "1200×675，png 或 jpg",
+      "allowedTypes": "png,jpg"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 4,
+        "teamId": 1,
+        "role": "美术",
+        "title": "主视觉概念图",
+        "params": "1200×675，png 或 jpg",
+        "creatorId": 1,
+        "allowedTypes": "png,jpg",
+        "status": "TODO",
+        "assigneeId": null,
+        "estimateMin": 30,
+        "minEstimateMin": 30,
+        "optional": false,
+        "skill": "美术",
+        "createdAt": "2026-12-26T19:20:09.7421349"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -20,6 +20,7 @@
         <li class="nav-item"><a class="nav-link" href="#brainstorm" data-view="brainstorm">头脑风暴</a></li>
         <li class="nav-item"><a class="nav-link" href="#voting" data-view="voting">投票</a></li>
         <li class="nav-item"><a class="nav-link" href="#tasks" data-view="tasks">待办交付</a></li>
+        <li class="nav-item"><a class="nav-link" href="#schedule" data-view="schedule">限时排期</a></li>
         <li class="nav-item"><a class="nav-link" href="#gallery" data-view="gallery">职责展厅</a></li>
         <li class="nav-item"><a class="nav-link" href="#mainpage" data-view="mainpage">主页面</a></li>
         <li class="nav-item"><a class="nav-link" href="#stats" data-view="stats">统计</a></li>
@@ -168,6 +169,33 @@
       <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">各职责要求卡完成情况</h2><div id="roleChart" style="height:320px"></div></div></div>
       <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">创意卡票数排行</h2><div id="voteChart" style="height:320px"></div></div></div>
       <div class="col-12"><div class="card p-3"><h2 class="h6 page-title">Canvas 氛围装饰（GameJam 能量条）</h2><canvas id="fxCanvas" class="mini-canvas"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 视图：限时排期 / 任务依赖 / 重排 ================= -->
+  <section class="view d-none" id="view-schedule">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+      <div>
+        <h1 class="h3 page-title mb-1">限时排期 · 任务依赖与重排</h1>
+        <p class="page-sub mb-0">依赖 · 同人互斥 · 不可用时段 · 截止时间 四重约束；延期超时自动定位关键链并给出三种备选方案，组长确认后应用</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary btn-sm" id="schDeadlineBtn">⏰ 设置截止 +120 分钟</button>
+        <button class="btn btn-gold btn-sm" id="schReplanBtn">♻ 重新排期并计算方案</button>
+        <button class="btn btn-outline-purple btn-sm" id="schUnblockBtn">↩ 恢复成员可用</button>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card p-3" id="schStatus"></div>
+        <div class="card p-3"><h2 class="h6 page-title mb-2">成员 / 技能 / 可用性</h2><div id="schMembers"></div></div>
+        <div class="card p-3"><h2 class="h6 page-title mb-2">约束检查与原因</h2><div id="schConstraints" class="d-flex gap-2 flex-wrap mb-2"></div><ul id="schReasons" class="small mb-0" style="padding-left:1.05rem;line-height:1.8"></ul></div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card p-3"><h2 class="h6 page-title mb-2">排期时间线（分钟，自现在起 · 红线=截止）</h2><div id="schTimeline"></div></div>
+        <div class="card p-3"><h2 class="h6 page-title mb-2">备选方案 <small class="page-sub fw-normal">自动建议不会改动数据，需组长确认后应用</small></h2><div id="schOptions" class="small text-secondary">点上方「重新排期并计算方案」生成建议。</div></div>
+        <div class="card p-3"><h2 class="h6 page-title mb-2">决策留痕（谁在什么时候选择了哪个方案）</h2><div id="schDecisions" class="small text-secondary">暂无</div></div>
+      </div>
     </div>
   </section>
 </div>

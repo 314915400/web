@@ -29,6 +29,8 @@ public class Team {
 
     private String description;  // 小组简介/比赛主题
 
+    private LocalDateTime deadlineAt;  // 交付截止时间（限时排期/重排用）
+
     @CreatedDate
     private LocalDateTime createdAt;  // 创建时间
 
@@ -53,5 +55,8 @@ public class Team {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public LocalDateTime getDeadlineAt() { return deadlineAt; }
+    public void setDeadlineAt(LocalDateTime deadlineAt) { this.deadlineAt = deadlineAt; }
 
 }

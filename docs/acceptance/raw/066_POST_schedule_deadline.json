@@ -1,0 +1,29 @@
+{
+  "id": 66,
+  "name": "非组长设置截止时间被拒",
+  "endpoint": "POST /api/schedule/deadline",
+  "request": {
+    "method": "POST",
+    "path": "/api/schedule/deadline",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "minutesFromNow": 120
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有组长」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "只有组长能设置截止时间"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,29 @@
+{
+  "id": 28,
+  "name": "非组长切换阶段被拒",
+  "endpoint": "POST /api/team/phase",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/phase",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "phase": "voting"
+    }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有组长能切换阶段」"
+  },
+  "actual": {
+    "httpStatus": 400,
+    "body": {
+      "success": false,
+      "message": "只有组长能切换阶段"
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

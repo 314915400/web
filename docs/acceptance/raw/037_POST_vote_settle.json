@@ -1,0 +1,48 @@
+{
+  "id": 37,
+  "name": "组长结束投票并结算：影子农场 4 票成为主创意",
+  "endpoint": "POST /api/vote/settle",
+  "request": {
+    "method": "POST",
+    "path": "/api/vote/settle",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {}
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，mainIdea.id=影子农场卡，team.phase=delivery"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "delivery",
+          "mainIdeaId": 1,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.195076"
+        },
+        "mainIdea": {
+          "id": 1,
+          "teamId": 1,
+          "authorAnonCode": "A01",
+          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+          "refImage": "",
+          "votes": 4,
+          "createdAt": "2026-12-26T19:20:08.795695",
+          "updatedAt": "2026-12-26T19:20:08.95154"
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

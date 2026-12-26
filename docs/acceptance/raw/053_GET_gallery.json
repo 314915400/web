@@ -1,0 +1,64 @@
+{
+  "id": 53,
+  "name": "职责展厅按职责筛选：美术 3 个文件",
+  "endpoint": "GET /api/gallery",
+  "request": {
+    "method": "GET",
+    "path": "/api/gallery?role=%E7%BE%8E%E6%9C%AF",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "只返回美术职责的 3 个文件（2 png + 1 jpg）"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 6,
+          "fileName": "场景背景-夜森林.png",
+          "fileType": "png",
+          "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+          "fileSize": 99131,
+          "note": "第2章场景",
+          "createdAt": "2026-12-26T19:20:10.178672",
+          "role": "美术",
+          "cardTitle": "场景背景图",
+          "memberName": "赵敏"
+        },
+        {
+          "id": 5,
+          "fileName": "主视觉-影子农场-旧版.jpg",
+          "fileType": "jpg",
+          "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+          "fileSize": 62688,
+          "note": "旧版草图",
+          "createdAt": "2026-12-26T19:20:10.13461",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏"
+        },
+        {
+          "id": 4,
+          "fileName": "主视觉-影子农场.png",
+          "fileType": "png",
+          "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+          "fileSize": 99131,
+          "note": "主视觉海报",
+          "createdAt": "2026-12-26T19:20:10.092085",
+          "role": "美术",
+          "cardTitle": "主视觉概念图",
+          "memberName": "赵敏"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

@@ -1,0 +1,47 @@
+{
+  "id": 39,
+  "name": "创建程序要求卡：可运行 Demo 压缩包",
+  "endpoint": "POST /api/tasks",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "role": "程序",
+      "title": "可运行 Demo 压缩包",
+      "params": "含源码与运行说明，zip",
+      "allowedTypes": "zip"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "teamId": 1,
+        "role": "程序",
+        "title": "可运行 Demo 压缩包",
+        "params": "含源码与运行说明，zip",
+        "creatorId": 1,
+        "allowedTypes": "zip",
+        "status": "TODO",
+        "assigneeId": null,
+        "estimateMin": 30,
+        "minEstimateMin": 30,
+        "optional": false,
+        "skill": "程序",
+        "createdAt": "2026-12-26T19:20:09.6963821"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

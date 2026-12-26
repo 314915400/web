@@ -1,0 +1,73 @@
+{
+  "id": 27,
+  "name": "已读后通知列表：read 全为 true",
+  "endpoint": "GET /api/notifications",
+  "request": {
+    "method": "GET",
+    "path": "/api/notifications",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "所有通知 read=true"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 5,
+          "memberId": 1,
+          "type": "COMMENT",
+          "content": "你的匿名创意卡「影子农场：种植物长出影子，剪影变道具（已修订）」收到新意见：玩法有潜力，建议影子成长做成曲线",
+          "refId": 1,
+          "read": true,
+          "createdAt": "2026-12-26T19:20:09.065617"
+        },
+        {
+          "id": 4,
+          "memberId": 1,
+          "type": "JOIN",
+          "content": "陈晨 加入了小组（职责：策划）",
+          "refId": 5,
+          "read": true,
+          "createdAt": "2026-12-26T19:20:08.702299"
+        },
+        {
+          "id": 3,
+          "memberId": 1,
+          "type": "JOIN",
+          "content": "赵敏 加入了小组（职责：美术）",
+          "refId": 4,
+          "read": true,
+          "createdAt": "2026-12-26T19:20:08.656777"
+        },
+        {
+          "id": 2,
+          "memberId": 1,
+          "type": "JOIN",
+          "content": "王芳 加入了小组（职责：音乐）",
+          "refId": 3,
+          "read": true,
+          "createdAt": "2026-12-26T19:20:08.609891"
+        },
+        {
+          "id": 1,
+          "memberId": 1,
+          "type": "JOIN",
+          "content": "李明 加入了小组（职责：程序）",
+          "refId": 2,
+          "read": true,
+          "createdAt": "2026-12-26T19:20:08.545972"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

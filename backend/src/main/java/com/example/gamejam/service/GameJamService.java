@@ -3,6 +3,7 @@ package com.example.gamejam.service;
 import com.example.gamejam.entity.*;
 import com.example.gamejam.repository.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -34,6 +35,7 @@ public class GameJamService {
     private final DeliveryRepository deliveryRepo;
     private final FeaturedRepository featuredRepo;
     private final IdeaReactionRepository reactionRepo;   // 滑动表态（左滑PASS / 右滑LIKE）
+    private final ScheduleService scheduleService;       // 限时排期：依赖校验 + 重排
 
     @Value("${gamejam.upload-dir:./uploads}")
     private String uploadDir;
@@ -42,11 +44,12 @@ public class GameJamService {
                           IdeaRepository ideaRepo, IdeaCommentRepository commentRepo,
                           NotificationRepository notifRepo, VoteRepository voteRepo,
                           TaskCardRepository taskRepo, DeliveryRepository deliveryRepo,
-                          FeaturedRepository featuredRepo, IdeaReactionRepository reactionRepo) {
+                          FeaturedRepository featuredRepo, IdeaReactionRepository reactionRepo,
+                          ScheduleService scheduleService) {
         this.teamRepo = teamRepo; this.memberRepo = memberRepo; this.ideaRepo = ideaRepo;
         this.commentRepo = commentRepo; this.notifRepo = notifRepo; this.voteRepo = voteRepo;
         this.taskRepo = taskRepo; this.deliveryRepo = deliveryRepo; this.featuredRepo = featuredRepo;
-        this.reactionRepo = reactionRepo;
+        this.reactionRepo = reactionRepo; this.scheduleService = scheduleService;
     }
 
     // ============ 通用工具 ============
@@ -83,7 +86,7 @@ public class GameJamService {
     // ============ 1. 小组与成员 ============
     @Transactional
     public Map<String, Object> createTeam(String name, String password, String description,
-                                          String leaderName, String role, String note) {
+                                          String leaderName, String role, String note, String skills) {
         if (name == null || name.isBlank() || leaderName == null || leaderName.isBlank())
             throw new IllegalArgumentException("组名与组长昵称不能为空");
         if (teamRepo.findByName(name.trim()) != null)
@@ -96,19 +99,20 @@ public class GameJamService {
         teamRepo.save(t);
 
         Member leader = addMemberInternal(t, leaderName, role == null ? "组长" : role,
-                                         note == null ? "" : note, true);
+                                         note == null ? "" : note, true, skills);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("team", t); data.put("member", leader);
         return ok(data);
     }
 
-    private Member addMemberInternal(Team t, String nickname, String role, String note, boolean leader) {
+    private Member addMemberInternal(Team t, String nickname, String role, String note, boolean leader, String skills) {
         Member m = new Member();
         m.setTeamId(t.getId());
         m.setNickname(nickname.trim());
         m.setRole(role == null || role.isBlank() ? "未定" : role.trim());
         m.setNote(note == null ? "" : note.trim());
         m.setLeader(leader);
+        m.setSkills(skills == null || skills.isBlank() ? m.getRole() : skills.trim());   // 技能标签（默认同职责）
         m.setAnonCode(nextAnonCode(t.getId()));
         m.setToken(UUID.randomUUID().toString().replace("-", ""));
         memberRepo.save(m);
@@ -117,7 +121,7 @@ public class GameJamService {
 
     @Transactional
     public Map<String, Object> joinTeam(String name, String password, String nickname,
-                                        String role, String note) {
+                                        String role, String note, String skills) {
         Team t = teamRepo.findByName(name == null ? "" : name.trim());
         if (t == null) throw new IllegalArgumentException("找不到该小组");
         if (t.getPassword() != null && !t.getPassword().equals(password == null ? "" : password.trim()))
@@ -134,7 +138,7 @@ public class GameJamService {
             return ok(data);
         }
 
-        Member m = addMemberInternal(t, nick, role, note, false);
+        Member m = addMemberInternal(t, nick, role, note, false, skills);
         // 通知组长有新组员加入
         memberRepo.findByTeamId(t.getId()).stream()
                  .filter(Member::getLeader).findFirst()
@@ -154,6 +158,7 @@ public class GameJamService {
             x.put("id", m.getId()); x.put("nickname", m.getNickname());
             x.put("role", m.getRole()); x.put("note", m.getNote());
             x.put("leader", m.getLeader());
+            x.put("skills", m.getSkills() == null ? m.getRole() : m.getSkills());
             return x;
         }).collect(Collectors.toList());
         Map<String, Object> data = new LinkedHashMap<>();
@@ -330,7 +335,11 @@ public class GameJamService {
         if (voteRepo.existsByMemberIdAndIdeaId(me.getId(), ideaId))
             throw new IllegalArgumentException("你已经投过这张卡了");
         Vote v = new Vote(); v.setTeamId(t.getId()); v.setMemberId(me.getId()); v.setIdeaId(ideaId);
-        voteRepo.save(v);
+        try {
+            voteRepo.saveAndFlush(v);   // 立即 flush：并发重复提交由唯一约束 UK(member_id, idea_id) 兜底拦下
+        } catch (DataIntegrityViolationException dup) {
+            throw new IllegalArgumentException("你已经投过这张卡了");
+        }
         i.setVotes((i.getVotes() == null ? 0 : i.getVotes()) + 1);
         ideaRepo.save(i);
         return ok(i);
@@ -360,7 +369,9 @@ public class GameJamService {
     // ============ 4. 要求卡片与待办交付 ============
     @Transactional
     public Map<String, Object> createTaskCard(String token, String role, String title,
-                                              String params, String allowedTypes) {
+                                              String params, String allowedTypes,
+                                              Long assigneeId, Integer estimateMin, Integer minEstimateMin,
+                                              Boolean optional, String skill, List<Long> dependsOn) {
         Member me = requireMember(token);
         TaskCard c = new TaskCard();
         c.setTeamId(me.getTeamId());
@@ -368,7 +379,26 @@ public class GameJamService {
         c.setCreatorId(me.getId());
         c.setAllowedTypes(allowedTypes == null || allowedTypes.isBlank() ? "zip,png,jpg,docx,xlsx" : allowedTypes);
         c.setStatus("TODO");
+
+        // ===== 限时排期字段（可选：只传旧字段时为普通要求卡，不显示在排期里） =====
+        // 只有显式指定负责人的任务才纳入排期（普通交付要求卡不传 assigneeId，不进入排期）
+        Long aid = assigneeId;
+        if (aid != null) {
+            Member asg = memberRepo.findById(aid).orElse(null);
+            if (asg == null || !Objects.equals(asg.getTeamId(), me.getTeamId()))
+                throw new IllegalArgumentException("负责人必须是本组成员");
+        }
+        int est = (estimateMin == null || estimateMin <= 0) ? 30 : estimateMin;
+        c.setAssigneeId(aid);
+        c.setEstimateMin(est);
+        c.setMinEstimateMin((minEstimateMin == null || minEstimateMin <= 0) ? est : Math.min(minEstimateMin, est));
+        c.setOptional(Boolean.TRUE.equals(optional));
+        c.setSkill(skill == null || skill.isBlank() ? role : skill.trim());
         taskRepo.save(c);
+
+        // 前置依赖（如「整合打包」依赖「素材绘制」「程序 Demo」）；带环检测，失败整体回滚
+        scheduleService.addDependencies(me.getTeamId(), c.getId(), dependsOn);
+
         // 通知对应职责组员
         for (Member m : memberRepo.findByTeamId(me.getTeamId())) {
             if (Objects.equals(m.getRole(), role))

@@ -1,0 +1,41 @@
+{
+  "id": 50,
+  "name": "美术交付 jpg：主视觉旧版",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/4/deliver",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "主视觉-影子农场-旧版.jpg（62688 bytes）",
+      "note": "旧版草图"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=jpg"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 5,
+        "taskCardId": 4,
+        "memberId": 4,
+        "fileName": "主视觉-影子农场-旧版.jpg",
+        "fileType": "jpg",
+        "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+        "fileSize": 62688,
+        "note": "旧版草图",
+        "createdAt": "2026-12-26T19:20:10.1346097"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

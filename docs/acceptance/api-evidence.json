@@ -1,0 +1,5890 @@
+{
+  "title": "GameJam 交付系统 · 逐条验收证据",
+  "generatedAt": "2026-12-26T11:20:11.454Z",
+  "baseUrl": "http://localhost:8080",
+  "database": {
+    "type": "MySQL",
+    "version": "8.4",
+    "name": "gamejam_db"
+  },
+  "reproduce": "node tools/acceptance.mjs  （先启动 SpringBoot，并用空库）",
+  "totals": {
+    "cases": 79,
+    "passed": 79,
+    "failed": 0,
+    "javaBusinessCases": 78,
+    "javaBusinessPassed": 78,
+    "endpoints": 29,
+    "endpointsPassed": 29,
+    "auxiliaryCases": 1
+  },
+  "endpoints": [
+    {
+      "endpoint": "DELETE /api/featured/art-bg/{deliveryId}",
+      "handler": "GameJamController#removeArtBg",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/gallery",
+      "handler": "GameJamController#gallery",
+      "source": "controller/GameJamController.java",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/ideas",
+      "handler": "GameJamController#listIdeas",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/ideas/{id}/comments",
+      "handler": "GameJamController#listComments",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/main",
+      "handler": "GameJamController#mainPage",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/notifications",
+      "handler": "GameJamController#notifications",
+      "source": "controller/GameJamController.java",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/schedule",
+      "handler": "ScheduleController#schedule → ScheduleService#getSchedule",
+      "source": "controller/ScheduleController.java",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/schedule/decisions",
+      "handler": "ScheduleController#decisions → ScheduleService#decisions",
+      "source": "controller/ScheduleController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/stats",
+      "handler": "GameJamController#stats",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/tasks",
+      "handler": "GameJamController#listTasks",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "GET /api/team/info",
+      "handler": "GameJamController#teamInfo",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/featured/art-bg",
+      "handler": "GameJamController#addArtBg",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/featured/design-doc",
+      "handler": "GameJamController#setDesignDoc",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/ideas",
+      "handler": "GameJamController#createIdea",
+      "source": "controller/GameJamController.java",
+      "cases": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/ideas/{id}/comments",
+      "handler": "GameJamController#commentIdea",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/ideas/{id}/react",
+      "handler": "GameJamController#react",
+      "source": "controller/GameJamController.java",
+      "cases": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "handler": "GameJamController#vote",
+      "source": "controller/GameJamController.java",
+      "cases": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/notifications/read",
+      "handler": "GameJamController#readNotifications",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/schedule/apply",
+      "handler": "ScheduleController#apply → ScheduleService#apply",
+      "source": "controller/ScheduleController.java",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/schedule/block",
+      "handler": "ScheduleController#block → ScheduleService#setBlocked",
+      "source": "controller/ScheduleController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/schedule/deadline",
+      "handler": "ScheduleController#deadline → ScheduleService#setDeadline",
+      "source": "controller/ScheduleController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/schedule/replan",
+      "handler": "ScheduleController#replan → ScheduleService#replan",
+      "source": "controller/ScheduleController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/tasks",
+      "handler": "GameJamController#createTask",
+      "source": "controller/GameJamController.java",
+      "cases": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "handler": "GameJamController#deliver",
+      "source": "controller/GameJamController.java",
+      "cases": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/team/create",
+      "handler": "GameJamController#createTeam",
+      "source": "controller/GameJamController.java",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/team/join",
+      "handler": "GameJamController#joinTeam",
+      "source": "controller/GameJamController.java",
+      "cases": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/team/phase",
+      "handler": "GameJamController#setPhase",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "POST /api/vote/settle",
+      "handler": "GameJamController#settleVote",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "endpoint": "PUT /api/ideas/{id}",
+      "handler": "GameJamController#updateIdea",
+      "source": "controller/GameJamController.java",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "name": "组长创建小组（带密码）",
+      "endpoint": "POST /api/team/create",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/create",
+        "auth": "周柏至（创建组长）",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "jam2026",
+          "description": "48h GameJam · 主题「影子」",
+          "leaderName": "周柏至",
+          "role": "策划",
+          "note": "组长 / 玩法策划",
+          "skills": "策划,整合"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，返回 team.id 与组长 token，leader=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.1950758"
+            },
+            "member": {
+              "id": 1,
+              "teamId": 1,
+              "nickname": "周柏至",
+              "role": "策划",
+              "note": "组长 / 玩法策划",
+              "anonCode": "A01",
+              "token": "<周柏至-token>",
+              "leader": true,
+              "skills": "策划,整合",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.3307543"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 2,
+      "name": "错误密码加入被拒",
+      "endpoint": "POST /api/team/join",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#joinTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/join",
+        "auth": "访客（未入组）",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "wrong-password",
+          "nickname": "路人甲",
+          "role": "程序"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「小组密码不正确」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "小组密码不正确"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 3,
+      "name": "组员加入并挑选职责：李明（程序，技能 程序）",
+      "endpoint": "POST /api/team/join",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#joinTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/join",
+        "auth": "组员 李明",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "jam2026",
+          "nickname": "李明",
+          "role": "程序",
+          "note": "Unity / Java 程序",
+          "skills": "程序"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，member.role 与 skills 正确，返回 token"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "member": {
+              "id": 2,
+              "teamId": 1,
+              "nickname": "李明",
+              "role": "程序",
+              "note": "Unity / Java 程序",
+              "anonCode": "A02",
+              "token": "<李明-token>",
+              "leader": false,
+              "skills": "程序",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.52951"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 4,
+      "name": "组员加入并挑选职责：王芳（音乐，技能 音乐）",
+      "endpoint": "POST /api/team/join",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#joinTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/join",
+        "auth": "组员 王芳",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "jam2026",
+          "nickname": "王芳",
+          "role": "音乐",
+          "note": "作曲 / 音效",
+          "skills": "音乐"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，member.role 与 skills 正确，返回 token"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "member": {
+              "id": 3,
+              "teamId": 1,
+              "nickname": "王芳",
+              "role": "音乐",
+              "note": "作曲 / 音效",
+              "anonCode": "A03",
+              "token": "<王芳-token>",
+              "leader": false,
+              "skills": "音乐",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.5960233"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 5,
+      "name": "组员加入并挑选职责：赵敏（美术，技能 美术,素材）",
+      "endpoint": "POST /api/team/join",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#joinTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/join",
+        "auth": "组员 赵敏",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "jam2026",
+          "nickname": "赵敏",
+          "role": "美术",
+          "note": "原画 / 素材绘制（唯一会做素材）",
+          "skills": "美术,素材"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，member.role 与 skills 正确，返回 token"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "member": {
+              "id": 4,
+              "teamId": 1,
+              "nickname": "赵敏",
+              "role": "美术",
+              "note": "原画 / 素材绘制（唯一会做素材）",
+              "anonCode": "A04",
+              "token": "<赵敏-token>",
+              "leader": false,
+              "skills": "美术,素材",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.6443144"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 6,
+      "name": "组员加入并挑选职责：陈晨（策划，技能 策划,文案）",
+      "endpoint": "POST /api/team/join",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#joinTeam",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/join",
+        "auth": "组员 陈晨",
+        "headers": {},
+        "body": {
+          "name": "第9组-影子农场",
+          "password": "jam2026",
+          "nickname": "陈晨",
+          "role": "策划",
+          "note": "关卡 / 文案",
+          "skills": "策划,文案"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，member.role 与 skills 正确，返回 token"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "member": {
+              "id": 5,
+              "teamId": 1,
+              "nickname": "陈晨",
+              "role": "策划",
+              "note": "关卡 / 文案",
+              "anonCode": "A05",
+              "token": "<陈晨-token>",
+              "leader": false,
+              "skills": "策划,文案",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.6921794"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 7,
+      "name": "查看小组信息（5 名成员，成员列表不泄露 token/anonCode）",
+      "endpoint": "GET /api/team/info",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#teamInfo",
+      "request": {
+        "method": "GET",
+        "path": "/api/team/info",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "members 共 5 人，每项含 nickname/role/skills，不含 token 与 anonCode"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "brainstorm",
+              "mainIdeaId": null,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "note": "组长 / 玩法策划",
+                "leader": true,
+                "skills": "策划,整合"
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "note": "Unity / Java 程序",
+                "leader": false,
+                "skills": "程序"
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "note": "作曲 / 音效",
+                "leader": false,
+                "skills": "音乐"
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "note": "原画 / 素材绘制（唯一会做素材）",
+                "leader": false,
+                "skills": "美术,素材"
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "note": "关卡 / 文案",
+                "leader": false,
+                "skills": "策划,文案"
+              }
+            ],
+            "me": {
+              "id": 1,
+              "teamId": 1,
+              "nickname": "周柏至",
+              "role": "策划",
+              "note": "组长 / 玩法策划",
+              "anonCode": "A01",
+              "token": "<周柏至-token>",
+              "leader": true,
+              "skills": "策划,整合",
+              "blockedUntil": null,
+              "createdAt": "2026-12-26T19:20:08.330754"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 8,
+      "name": "制作匿名创意卡：影子农场：种植物长出影子…",
+      "endpoint": "POST /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas",
+        "auth": "leader",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "影子农场：种植物长出影子，剪影变道具",
+          "detail": "白天种植物，夜晚把影子剪下来当种子，长出新的影子植物；5 章 30 关；手绘紫黄剪纸风。",
+          "refImage": ""
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具",
+            "detail": "白天种植物，夜晚把影子剪下来当种子，长出新的影子植物；5 章 30 关；手绘紫黄剪纸风。",
+            "refImage": "",
+            "votes": 0,
+            "createdAt": "2026-12-26T19:20:08.7956949",
+            "updatedAt": null
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 9,
+      "name": "制作匿名创意卡：像素地牢 Run：随机地…",
+      "endpoint": "POST /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas",
+        "auth": "li",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "像素地牢 Run：随机地牢跑酷",
+          "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+          "refImage": ""
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 2,
+            "teamId": 1,
+            "authorAnonCode": "A02",
+            "summary": "像素地牢 Run：随机地牢跑酷",
+            "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+            "refImage": "",
+            "votes": 0,
+            "createdAt": "2026-12-26T19:20:08.8309018",
+            "updatedAt": null
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 10,
+      "name": "制作匿名创意卡：节拍花园：节奏养成…",
+      "endpoint": "POST /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas",
+        "auth": "wang",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "节拍花园：节奏养成",
+          "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+          "refImage": ""
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 3,
+            "teamId": 1,
+            "authorAnonCode": "A03",
+            "summary": "节拍花园：节奏养成",
+            "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+            "refImage": "",
+            "votes": 0,
+            "createdAt": "2026-12-26T19:20:08.8600999",
+            "updatedAt": null
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 11,
+      "name": "制作匿名创意卡：纸上王国：折纸解谜…",
+      "endpoint": "POST /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas",
+        "auth": "zhao",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "纸上王国：折纸解谜",
+          "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
+          "refImage": ""
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "创建成功；卡片只存匿名编号（authorAnonCode），不存 memberId（不记名）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 4,
+            "teamId": 1,
+            "authorAnonCode": "A04",
+            "summary": "纸上王国：折纸解谜",
+            "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
+            "refImage": "",
+            "votes": 0,
+            "createdAt": "2026-12-26T19:20:08.8845216",
+            "updatedAt": null
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 12,
+      "name": "查看全部创意卡（匿名）：仅 mine 标记自己那张",
+      "endpoint": "GET /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#listIdeas",
+      "request": {
+        "method": "GET",
+        "path": "/api/ideas",
+        "auth": "王芳（音乐）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "返回 4 张卡；含 votes/likes/myReaction/commentCount/mine；不含作者身份字段"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 4,
+              "summary": "纸上王国：折纸解谜",
+              "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.884522",
+              "updatedAt": null,
+              "mine": false,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 3,
+              "summary": "节拍花园：节奏养成",
+              "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.8601",
+              "updatedAt": null,
+              "mine": true,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 2,
+              "summary": "像素地牢 Run：随机地牢跑酷",
+              "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.830902",
+              "updatedAt": null,
+              "mine": false,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 1,
+              "summary": "影子农场：种植物长出影子，剪影变道具",
+              "detail": "白天种植物，夜晚把影子剪下来当种子，长出新的影子植物；5 章 30 关；手绘紫黄剪纸风。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.795695",
+              "updatedAt": null,
+              "mine": false,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 13,
+      "name": "制作者修改自己的创意卡",
+      "endpoint": "PUT /api/ideas/{id}",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#updateIdea",
+      "request": {
+        "method": "PUT",
+        "path": "/api/ideas/1",
+        "auth": "周柏至（制作者）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，summary 已更新"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "refImage": "",
+            "votes": 0,
+            "createdAt": "2026-12-26T19:20:08.795695",
+            "updatedAt": "2026-12-26T19:20:08.9515397"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 14,
+      "name": "非制作者修改他人创意卡被拒",
+      "endpoint": "PUT /api/ideas/{id}",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#updateIdea",
+      "request": {
+        "method": "PUT",
+        "path": "/api/ideas/1",
+        "auth": "李明（非制作者）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "summary": "被篡改"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有该创意卡的制作者…能修改」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有该创意卡的制作者（匿名身份）能修改卡片"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 15,
+      "name": "查看某卡的意见列表（初始为空）",
+      "endpoint": "GET /api/ideas/{id}/comments",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#listComments",
+      "request": {
+        "method": "GET",
+        "path": "/api/ideas/1/comments",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，返回数组（此时为空）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": []
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 16,
+      "name": "李明对周柏至的匿名创意卡发表意见",
+      "endpoint": "POST /api/ideas/{id}/comments",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#commentIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/comments",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "content": "玩法有潜力，建议影子成长做成曲线"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，意见入库并通知卡片制作者"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "ideaId": 1,
+            "authorId": 2,
+            "content": "玩法有潜力，建议影子成长做成曲线",
+            "parentId": null,
+            "createdAt": "2026-12-26T19:20:09.0492639"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 17,
+      "name": "制作者周柏至回复该意见",
+      "endpoint": "POST /api/ideas/{id}/comments",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#commentIdea",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/comments",
+        "auth": "周柏至（制作者）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "content": "好建议，已把影子成长改成 S 曲线",
+          "parentId": 1
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，回复挂在 parentId 下并通知被回复者"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 2,
+            "ideaId": 1,
+            "authorId": 1,
+            "content": "好建议，已把影子成长改成 S 曲线",
+            "parentId": 1,
+            "createdAt": "2026-12-26T19:20:09.0933424"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 18,
+      "name": "回复后查看意见列表（2 条：意见 + 回复）",
+      "endpoint": "GET /api/ideas/{id}/comments",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#listComments",
+      "request": {
+        "method": "GET",
+        "path": "/api/ideas/1/comments",
+        "auth": "周柏至（制作者）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "返回 2 条；回复带 parentId；ownerReply 标识制作者发言"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 1,
+              "content": "玩法有潜力，建议影子成长做成曲线",
+              "parentId": null,
+              "createdAt": "2026-12-26T19:20:09.049264",
+              "authorName": "李明",
+              "isMine": false,
+              "ownerReply": false
+            },
+            {
+              "id": 2,
+              "content": "好建议，已把影子成长改成 S 曲线",
+              "parentId": 1,
+              "createdAt": "2026-12-26T19:20:09.093342",
+              "authorName": "周柏至",
+              "isMine": true,
+              "ownerReply": true
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 19,
+      "name": "滑动表态：李明右滑喜欢（LIKE）",
+      "endpoint": "POST /api/ideas/{id}/react",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#react",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/react",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "action": "LIKE"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，action=LIKE，likes=1"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "ideaId": 1,
+            "action": "LIKE",
+            "likes": 1
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 20,
+      "name": "滑动表态：王芳左滑不喜欢（PASS）",
+      "endpoint": "POST /api/ideas/{id}/react",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#react",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/react",
+        "auth": "王芳（音乐）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "action": "PASS"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，action=PASS（不计入喜欢数）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "ideaId": 1,
+            "action": "PASS",
+            "likes": 1
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 21,
+      "name": "滑动表态：赵敏右滑喜欢（likes=2）",
+      "endpoint": "POST /api/ideas/{id}/react",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#react",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/react",
+        "auth": "赵敏（美术）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "action": "LIKE"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，likes=2"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "ideaId": 1,
+            "action": "LIKE",
+            "likes": 2
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 22,
+      "name": "非法表态 action 被拒",
+      "endpoint": "POST /api/ideas/{id}/react",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#react",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/react",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "action": "XX"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「LIKE」「PASS」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "表态只能是 LIKE（喜欢）或 PASS（不喜欢）"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 23,
+      "name": "表态后查看列表：likes 与 myReaction 生效",
+      "endpoint": "GET /api/ideas",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#listIdeas",
+      "request": {
+        "method": "GET",
+        "path": "/api/ideas",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "李明的 myReaction=LIKE，该卡 likes=2"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 4,
+              "summary": "纸上王国：折纸解谜",
+              "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.884522",
+              "updatedAt": null,
+              "mine": false,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 3,
+              "summary": "节拍花园：节奏养成",
+              "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.8601",
+              "updatedAt": null,
+              "mine": false,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 2,
+              "summary": "像素地牢 Run：随机地牢跑酷",
+              "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.830902",
+              "updatedAt": null,
+              "mine": true,
+              "commentCount": 0,
+              "likes": 0,
+              "myReaction": null
+            },
+            {
+              "id": 1,
+              "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+              "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+              "refImage": "",
+              "votes": 0,
+              "createdAt": "2026-12-26T19:20:08.795695",
+              "updatedAt": "2026-12-26T19:20:08.95154",
+              "mine": false,
+              "commentCount": 2,
+              "likes": 2,
+              "myReaction": "LIKE"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 24,
+      "name": "制作者收到「新意见」通知",
+      "endpoint": "GET /api/notifications",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#notifications",
+      "request": {
+        "method": "GET",
+        "path": "/api/notifications",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "包含 type=COMMENT 的通知（你的匿名创意卡「…」收到新意见…）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 5,
+              "memberId": 1,
+              "type": "COMMENT",
+              "content": "你的匿名创意卡「影子农场：种植物长出影子，剪影变道具（已修订）」收到新意见：玩法有潜力，建议影子成长做成曲线",
+              "refId": 1,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:09.065617"
+            },
+            {
+              "id": 4,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "陈晨 加入了小组（职责：策划）",
+              "refId": 5,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:08.702299"
+            },
+            {
+              "id": 3,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "赵敏 加入了小组（职责：美术）",
+              "refId": 4,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:08.656777"
+            },
+            {
+              "id": 2,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "王芳 加入了小组（职责：音乐）",
+              "refId": 3,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:08.609891"
+            },
+            {
+              "id": 1,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "李明 加入了小组（职责：程序）",
+              "refId": 2,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:08.545972"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 25,
+      "name": "被回复者收到「回复」通知",
+      "endpoint": "GET /api/notifications",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#notifications",
+      "request": {
+        "method": "GET",
+        "path": "/api/notifications",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "李明收到 type=REPLY 的通知（周柏至 回复了你的意见：…）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 6,
+              "memberId": 2,
+              "type": "REPLY",
+              "content": "周柏至 回复了你的意见：好建议，已把影子成长改成 S 曲线",
+              "refId": 1,
+              "read": false,
+              "createdAt": "2026-12-26T19:20:09.106002"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 26,
+      "name": "全部通知标为已读",
+      "endpoint": "POST /api/notifications/read",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#readNotifications",
+      "request": {
+        "method": "POST",
+        "path": "/api/notifications/read",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": true
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 27,
+      "name": "已读后通知列表：read 全为 true",
+      "endpoint": "GET /api/notifications",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#notifications",
+      "request": {
+        "method": "GET",
+        "path": "/api/notifications",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "所有通知 read=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 5,
+              "memberId": 1,
+              "type": "COMMENT",
+              "content": "你的匿名创意卡「影子农场：种植物长出影子，剪影变道具（已修订）」收到新意见：玩法有潜力，建议影子成长做成曲线",
+              "refId": 1,
+              "read": true,
+              "createdAt": "2026-12-26T19:20:09.065617"
+            },
+            {
+              "id": 4,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "陈晨 加入了小组（职责：策划）",
+              "refId": 5,
+              "read": true,
+              "createdAt": "2026-12-26T19:20:08.702299"
+            },
+            {
+              "id": 3,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "赵敏 加入了小组（职责：美术）",
+              "refId": 4,
+              "read": true,
+              "createdAt": "2026-12-26T19:20:08.656777"
+            },
+            {
+              "id": 2,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "王芳 加入了小组（职责：音乐）",
+              "refId": 3,
+              "read": true,
+              "createdAt": "2026-12-26T19:20:08.609891"
+            },
+            {
+              "id": 1,
+              "memberId": 1,
+              "type": "JOIN",
+              "content": "李明 加入了小组（职责：程序）",
+              "refId": 2,
+              "read": true,
+              "createdAt": "2026-12-26T19:20:08.545972"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 28,
+      "name": "非组长切换阶段被拒",
+      "endpoint": "POST /api/team/phase",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#setPhase",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/phase",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "phase": "voting"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有组长能切换阶段」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有组长能切换阶段"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 29,
+      "name": "组长切换到投票阶段（voting）",
+      "endpoint": "POST /api/team/phase",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#setPhase",
+      "request": {
+        "method": "POST",
+        "path": "/api/team/phase",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "phase": "voting"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，team.phase=voting"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "name": "第9组-影子农场",
+            "phase": "voting",
+            "mainIdeaId": null,
+            "description": "48h GameJam · 主题「影子」",
+            "deadlineAt": null,
+            "createdAt": "2026-12-26T19:20:08.195076"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 30,
+      "name": "投票：周柏至投「像素地牢 Run」",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/2/vote",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，votes=1"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 2,
+            "teamId": 1,
+            "authorAnonCode": "A02",
+            "summary": "像素地牢 Run：随机地牢跑酷",
+            "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+            "refImage": "",
+            "votes": 1,
+            "createdAt": "2026-12-26T19:20:08.830902",
+            "updatedAt": null
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 31,
+      "name": "投票防重：周柏至对同一张卡再投被拒",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/2/vote",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message=「你已经投过这张卡了」；数据库 UK(member_id, idea_id) 兜底"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "你已经投过这张卡了"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 32,
+      "name": "投票：李明 投主创意「影子农场」",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/vote",
+        "auth": "李明（组员）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，votes=1"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "refImage": "",
+            "votes": 1,
+            "createdAt": "2026-12-26T19:20:08.795695",
+            "updatedAt": "2026-12-26T19:20:08.95154"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 33,
+      "name": "投票：王芳 投主创意「影子农场」",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/vote",
+        "auth": "王芳（组员）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，votes=2"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "refImage": "",
+            "votes": 2,
+            "createdAt": "2026-12-26T19:20:08.795695",
+            "updatedAt": "2026-12-26T19:20:08.95154"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 34,
+      "name": "投票：赵敏 投主创意「影子农场」",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/vote",
+        "auth": "赵敏（组员）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，votes=3"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "refImage": "",
+            "votes": 3,
+            "createdAt": "2026-12-26T19:20:08.795695",
+            "updatedAt": "2026-12-26T19:20:08.95154"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 35,
+      "name": "投票：陈晨 投主创意「影子农场」",
+      "endpoint": "POST /api/ideas/{id}/vote",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#vote",
+      "request": {
+        "method": "POST",
+        "path": "/api/ideas/1/vote",
+        "auth": "陈晨（组员）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，votes=4"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "authorAnonCode": "A01",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "refImage": "",
+            "votes": 4,
+            "createdAt": "2026-12-26T19:20:08.795695",
+            "updatedAt": "2026-12-26T19:20:08.95154"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 36,
+      "name": "非组长结算被拒",
+      "endpoint": "POST /api/vote/settle",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#settleVote",
+      "request": {
+        "method": "POST",
+        "path": "/api/vote/settle",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有组长能结束投票并结算」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有组长能结束投票并结算"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 37,
+      "name": "组长结束投票并结算：影子农场 4 票成为主创意",
+      "endpoint": "POST /api/vote/settle",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#settleVote",
+      "request": {
+        "method": "POST",
+        "path": "/api/vote/settle",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，mainIdea.id=影子农场卡，team.phase=delivery"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "delivery",
+              "mainIdeaId": 1,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "mainIdea": {
+              "id": 1,
+              "teamId": 1,
+              "authorAnonCode": "A01",
+              "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+              "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+              "refImage": "",
+              "votes": 4,
+              "createdAt": "2026-12-26T19:20:08.795695",
+              "updatedAt": "2026-12-26T19:20:08.95154"
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 38,
+      "name": "创建策划要求卡：游戏策划案文档",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "策划",
+          "title": "游戏策划案文档",
+          "params": "完整策划案：玩法/关卡/美术方向，docx",
+          "allowedTypes": "docx"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "role": "策划",
+            "title": "游戏策划案文档",
+            "params": "完整策划案：玩法/关卡/美术方向，docx",
+            "creatorId": 1,
+            "allowedTypes": "docx",
+            "status": "TODO",
+            "assigneeId": null,
+            "estimateMin": 30,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "策划",
+            "createdAt": "2026-12-26T19:20:09.6694504"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 39,
+      "name": "创建程序要求卡：可运行 Demo 压缩包",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "程序",
+          "title": "可运行 Demo 压缩包",
+          "params": "含源码与运行说明，zip",
+          "allowedTypes": "zip"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 2,
+            "teamId": 1,
+            "role": "程序",
+            "title": "可运行 Demo 压缩包",
+            "params": "含源码与运行说明，zip",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": null,
+            "estimateMin": 30,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "程序",
+            "createdAt": "2026-12-26T19:20:09.6963821"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 40,
+      "name": "创建音乐要求卡：BGM 与音效包",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "音乐",
+          "title": "BGM 与音效包",
+          "params": "白天/夜晚主题曲 + 3 音效，zip",
+          "allowedTypes": "zip"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 3,
+            "teamId": 1,
+            "role": "音乐",
+            "title": "BGM 与音效包",
+            "params": "白天/夜晚主题曲 + 3 音效，zip",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": null,
+            "estimateMin": 30,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "音乐",
+            "createdAt": "2026-12-26T19:20:09.7223558"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 41,
+      "name": "创建美术要求卡：主视觉概念图",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "美术",
+          "title": "主视觉概念图",
+          "params": "1200×675，png 或 jpg",
+          "allowedTypes": "png,jpg"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 4,
+            "teamId": 1,
+            "role": "美术",
+            "title": "主视觉概念图",
+            "params": "1200×675，png 或 jpg",
+            "creatorId": 1,
+            "allowedTypes": "png,jpg",
+            "status": "TODO",
+            "assigneeId": null,
+            "estimateMin": 30,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "美术",
+            "createdAt": "2026-12-26T19:20:09.7421349"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 42,
+      "name": "创建美术要求卡：场景背景图",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "美术",
+          "title": "场景背景图",
+          "params": "夜森林 / 玻璃海，png 1024×576",
+          "allowedTypes": "png"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；不传 assigneeId → 普通要求卡，不进入排期"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 5,
+            "teamId": 1,
+            "role": "美术",
+            "title": "场景背景图",
+            "params": "夜森林 / 玻璃海，png 1024×576",
+            "creatorId": 1,
+            "allowedTypes": "png",
+            "status": "TODO",
+            "assigneeId": null,
+            "estimateMin": 30,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "美术",
+            "createdAt": "2026-12-26T19:20:09.7634837"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 43,
+      "name": "程序组员待办列表：只把本职责卡标为 myTodo",
+      "endpoint": "GET /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#listTasks",
+      "request": {
+        "method": "GET",
+        "path": "/api/tasks",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "共 5 张要求卡；仅「程序」卡 myTodo=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 5,
+              "role": "美术",
+              "title": "场景背景图",
+              "params": "夜森林 / 玻璃海，png 1024×576",
+              "allowedTypes": "png",
+              "status": "TODO",
+              "createdAt": "2026-12-26T19:20:09.763484",
+              "deliveries": [],
+              "myTodo": false
+            },
+            {
+              "id": 4,
+              "role": "美术",
+              "title": "主视觉概念图",
+              "params": "1200×675，png 或 jpg",
+              "allowedTypes": "png,jpg",
+              "status": "TODO",
+              "createdAt": "2026-12-26T19:20:09.742135",
+              "deliveries": [],
+              "myTodo": false
+            },
+            {
+              "id": 3,
+              "role": "音乐",
+              "title": "BGM 与音效包",
+              "params": "白天/夜晚主题曲 + 3 音效，zip",
+              "allowedTypes": "zip",
+              "status": "TODO",
+              "createdAt": "2026-12-26T19:20:09.722356",
+              "deliveries": [],
+              "myTodo": false
+            },
+            {
+              "id": 2,
+              "role": "程序",
+              "title": "可运行 Demo 压缩包",
+              "params": "含源码与运行说明，zip",
+              "allowedTypes": "zip",
+              "status": "TODO",
+              "createdAt": "2026-12-26T19:20:09.696382",
+              "deliveries": [],
+              "myTodo": true
+            },
+            {
+              "id": 1,
+              "role": "策划",
+              "title": "游戏策划案文档",
+              "params": "完整策划案：玩法/关卡/美术方向，docx",
+              "allowedTypes": "docx",
+              "status": "TODO",
+              "createdAt": "2026-12-26T19:20:09.66945",
+              "deliveries": [],
+              "myTodo": false
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 44,
+      "name": "程序交付 zip：可运行 Demo（本职责）",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/2/deliver",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "gamejam-demo.zip（576 bytes）",
+          "note": "v0.1 可运行 Demo"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=zip，filePath=/uploads/…"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "taskCardId": 2,
+            "memberId": 2,
+            "fileName": "gamejam-demo.zip",
+            "fileType": "zip",
+            "filePath": "/uploads/61e6b26098584ca4bf1126dc57791a3a.zip",
+            "fileSize": 576,
+            "note": "v0.1 可运行 Demo",
+            "createdAt": "2026-12-26T19:20:09.8793861"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 45,
+      "name": "非对应职责交付被拒（程序交美术卡）",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/4/deliver",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "非法交付.png（99131 bytes）",
+          "note": "越权测试"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有对应职责组员可交付」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "该卡属于「美术」职责，只有对应职责组员可交付"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 46,
+      "name": "交付通道格式校验（美术卡拒收 zip）",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/4/deliver",
+        "auth": "赵敏（美术）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "格式不对.zip（576 bytes）",
+          "note": "格式测试"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「文件格式不允许，仅支持：png,jpg」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "文件格式不允许，仅支持：png,jpg"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 47,
+      "name": "策划交付 docx：游戏策划案",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/1/deliver",
+        "auth": "周柏至（策划）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "策划案-影子农场.docx（37123 bytes）",
+          "note": "v1.0 完整策划案"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=docx"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 2,
+            "taskCardId": 1,
+            "memberId": 1,
+            "fileName": "策划案-影子农场.docx",
+            "fileType": "docx",
+            "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+            "fileSize": 37123,
+            "note": "v1.0 完整策划案",
+            "createdAt": "2026-12-26T19:20:09.9939843"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 48,
+      "name": "音乐交付 zip：BGM 与音效包",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/3/deliver",
+        "auth": "王芳（音乐）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "bgm-pack.zip（576 bytes）",
+          "note": "白天/夜晚主题曲 + 音效"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=zip"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 3,
+            "taskCardId": 3,
+            "memberId": 3,
+            "fileName": "bgm-pack.zip",
+            "fileType": "zip",
+            "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+            "fileSize": 576,
+            "note": "白天/夜晚主题曲 + 音效",
+            "createdAt": "2026-12-26T19:20:10.0439495"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 49,
+      "name": "美术交付 png：主视觉概念图",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/4/deliver",
+        "auth": "赵敏（美术）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "主视觉-影子农场.png（99131 bytes）",
+          "note": "主视觉海报"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=png"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 4,
+            "taskCardId": 4,
+            "memberId": 4,
+            "fileName": "主视觉-影子农场.png",
+            "fileType": "png",
+            "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+            "fileSize": 99131,
+            "note": "主视觉海报",
+            "createdAt": "2026-12-26T19:20:10.0920847"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 50,
+      "name": "美术交付 jpg：主视觉旧版",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/4/deliver",
+        "auth": "赵敏（美术）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "主视觉-影子农场-旧版.jpg（62688 bytes）",
+          "note": "旧版草图"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=jpg"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 5,
+            "taskCardId": 4,
+            "memberId": 4,
+            "fileName": "主视觉-影子农场-旧版.jpg",
+            "fileType": "jpg",
+            "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+            "fileSize": 62688,
+            "note": "旧版草图",
+            "createdAt": "2026-12-26T19:20:10.1346097"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 51,
+      "name": "美术交付 png：场景背景-夜森林",
+      "endpoint": "POST /api/tasks/{id}/deliver",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#deliver",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks/5/deliver",
+        "auth": "赵敏（美术）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "multipart": true,
+          "file": "场景背景-夜森林.png（99131 bytes）",
+          "note": "第2章场景"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，fileType=png"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 6,
+            "taskCardId": 5,
+            "memberId": 4,
+            "fileName": "场景背景-夜森林.png",
+            "fileType": "png",
+            "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+            "fileSize": 99131,
+            "note": "第2章场景",
+            "createdAt": "2026-12-26T19:20:10.1786724"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 52,
+      "name": "职责展厅：跨职责查看全部交付（6 个文件）",
+      "endpoint": "GET /api/gallery",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#gallery",
+      "request": {
+        "method": "GET",
+        "path": "/api/gallery",
+        "auth": "王芳（音乐）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "6 个交付文件（design1 + prog1 + music1 + art1×2 + art2×1），每项带 role/filePath"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 6,
+              "fileName": "场景背景-夜森林.png",
+              "fileType": "png",
+              "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+              "fileSize": 99131,
+              "note": "第2章场景",
+              "createdAt": "2026-12-26T19:20:10.178672",
+              "role": "美术",
+              "cardTitle": "场景背景图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 5,
+              "fileName": "主视觉-影子农场-旧版.jpg",
+              "fileType": "jpg",
+              "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+              "fileSize": 62688,
+              "note": "旧版草图",
+              "createdAt": "2026-12-26T19:20:10.13461",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 4,
+              "fileName": "主视觉-影子农场.png",
+              "fileType": "png",
+              "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+              "fileSize": 99131,
+              "note": "主视觉海报",
+              "createdAt": "2026-12-26T19:20:10.092085",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 3,
+              "fileName": "bgm-pack.zip",
+              "fileType": "zip",
+              "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+              "fileSize": 576,
+              "note": "白天/夜晚主题曲 + 音效",
+              "createdAt": "2026-12-26T19:20:10.04395",
+              "role": "音乐",
+              "cardTitle": "BGM 与音效包",
+              "memberName": "王芳"
+            },
+            {
+              "id": 2,
+              "fileName": "策划案-影子农场.docx",
+              "fileType": "docx",
+              "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+              "fileSize": 37123,
+              "note": "v1.0 完整策划案",
+              "createdAt": "2026-12-26T19:20:09.993984",
+              "role": "策划",
+              "cardTitle": "游戏策划案文档",
+              "memberName": "周柏至"
+            },
+            {
+              "id": 1,
+              "fileName": "gamejam-demo.zip",
+              "fileType": "zip",
+              "filePath": "/uploads/61e6b26098584ca4bf1126dc57791a3a.zip",
+              "fileSize": 576,
+              "note": "v0.1 可运行 Demo",
+              "createdAt": "2026-12-26T19:20:09.879386",
+              "role": "程序",
+              "cardTitle": "可运行 Demo 压缩包",
+              "memberName": "李明"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 53,
+      "name": "职责展厅按职责筛选：美术 3 个文件",
+      "endpoint": "GET /api/gallery",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#gallery",
+      "request": {
+        "method": "GET",
+        "path": "/api/gallery?role=%E7%BE%8E%E6%9C%AF",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "只返回美术职责的 3 个文件（2 png + 1 jpg）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 6,
+              "fileName": "场景背景-夜森林.png",
+              "fileType": "png",
+              "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+              "fileSize": 99131,
+              "note": "第2章场景",
+              "createdAt": "2026-12-26T19:20:10.178672",
+              "role": "美术",
+              "cardTitle": "场景背景图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 5,
+              "fileName": "主视觉-影子农场-旧版.jpg",
+              "fileType": "jpg",
+              "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+              "fileSize": 62688,
+              "note": "旧版草图",
+              "createdAt": "2026-12-26T19:20:10.13461",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 4,
+              "fileName": "主视觉-影子农场.png",
+              "fileType": "png",
+              "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+              "fileSize": 99131,
+              "note": "主视觉海报",
+              "createdAt": "2026-12-26T19:20:10.092085",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 54,
+      "name": "设为首页策划文档（策划 docx 单选）",
+      "endpoint": "POST /api/featured/design-doc",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#setDesignDoc",
+      "request": {
+        "method": "POST",
+        "path": "/api/featured/design-doc",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "deliveryId": 2
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，记录 DESIGN_DOC 精选"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 1,
+            "teamId": 1,
+            "kind": "DESIGN_DOC",
+            "deliveryId": 2,
+            "sortOrder": 0,
+            "createdAt": "2026-12-26T19:20:10.2586152"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 55,
+      "name": "美术 png 加入首页背景（置顶）",
+      "endpoint": "POST /api/featured/art-bg",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#addArtBg",
+      "request": {
+        "method": "POST",
+        "path": "/api/featured/art-bg",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "deliveryId": 4
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，返回 {designDoc, artBackgrounds}；所有美术 png 自动在背景中"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "designDoc": {
+              "id": 2,
+              "taskCardId": 1,
+              "memberId": 1,
+              "fileName": "策划案-影子农场.docx",
+              "fileType": "docx",
+              "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+              "fileSize": 37123,
+              "note": "v1.0 完整策划案",
+              "createdAt": "2026-12-26T19:20:09.993984"
+            },
+            "artBackgrounds": [
+              {
+                "id": 4,
+                "taskCardId": 4,
+                "memberId": 4,
+                "fileName": "主视觉-影子农场.png",
+                "fileType": "png",
+                "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+                "fileSize": 99131,
+                "note": "主视觉海报",
+                "createdAt": "2026-12-26T19:20:10.092085"
+              },
+              {
+                "id": 6,
+                "taskCardId": 5,
+                "memberId": 4,
+                "fileName": "场景背景-夜森林.png",
+                "fileType": "png",
+                "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+                "fileSize": 99131,
+                "note": "第2章场景",
+                "createdAt": "2026-12-26T19:20:10.178672"
+              }
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 56,
+      "name": "取消置顶某张美术背景",
+      "endpoint": "DELETE /api/featured/art-bg/{deliveryId}",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#removeArtBg",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/featured/art-bg/4",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true（美术全部 png 仍自动出现在首页背景，置顶记录被移除）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "designDoc": {
+              "id": 2,
+              "taskCardId": 1,
+              "memberId": 1,
+              "fileName": "策划案-影子农场.docx",
+              "fileType": "docx",
+              "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+              "fileSize": 37123,
+              "note": "v1.0 完整策划案",
+              "createdAt": "2026-12-26T19:20:09.993984"
+            },
+            "artBackgrounds": [
+              {
+                "id": 6,
+                "taskCardId": 5,
+                "memberId": 4,
+                "fileName": "场景背景-夜森林.png",
+                "fileType": "png",
+                "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+                "fileSize": 99131,
+                "note": "第2章场景",
+                "createdAt": "2026-12-26T19:20:10.178672"
+              },
+              {
+                "id": 4,
+                "taskCardId": 4,
+                "memberId": 4,
+                "fileName": "主视觉-影子农场.png",
+                "fileType": "png",
+                "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+                "fileSize": 99131,
+                "note": "主视觉海报",
+                "createdAt": "2026-12-26T19:20:10.092085"
+              }
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 57,
+      "name": "主页面聚合：主创意 + 精选策划 docx + 美术背景",
+      "endpoint": "GET /api/main",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#mainPage",
+      "request": {
+        "method": "GET",
+        "path": "/api/main",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "mainIdea.summary 含影子农场；designDoc=策划案-影子农场.docx；artBackgrounds≥2"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "team": {
+              "id": 1,
+              "name": "第9组-影子农场",
+              "phase": "delivery",
+              "mainIdeaId": 1,
+              "description": "48h GameJam · 主题「影子」",
+              "deadlineAt": null,
+              "createdAt": "2026-12-26T19:20:08.195076"
+            },
+            "mainIdea": {
+              "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+              "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+              "votes": 4,
+              "id": 1,
+              "refImage": ""
+            },
+            "designDoc": {
+              "id": 2,
+              "taskCardId": 1,
+              "memberId": 1,
+              "fileName": "策划案-影子农场.docx",
+              "fileType": "docx",
+              "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+              "fileSize": 37123,
+              "note": "v1.0 完整策划案",
+              "createdAt": "2026-12-26T19:20:09.993984"
+            },
+            "artBackgrounds": [
+              {
+                "id": 6,
+                "taskCardId": 5,
+                "memberId": 4,
+                "fileName": "场景背景-夜森林.png",
+                "fileType": "png",
+                "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+                "fileSize": 99131,
+                "note": "第2章场景",
+                "createdAt": "2026-12-26T19:20:10.178672"
+              },
+              {
+                "id": 4,
+                "taskCardId": 4,
+                "memberId": 4,
+                "fileName": "主视觉-影子农场.png",
+                "fileType": "png",
+                "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+                "fileSize": 99131,
+                "note": "主视觉海报",
+                "createdAt": "2026-12-26T19:20:10.092085"
+              }
+            ],
+            "stats": {
+              "members": 5,
+              "votes": 5,
+              "ideas": 4,
+              "tasks": 5
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 58,
+      "name": "统计接口：职责完成情况 + 创意票数排行",
+      "endpoint": "GET /api/stats",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#stats",
+      "request": {
+        "method": "GET",
+        "path": "/api/stats",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "byRole 策划1 程序1 音乐1 美术2；ideaVotes 最高 4（影子农场）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "byRole": {
+              "策划": {
+                "total": 1,
+                "done": 1
+              },
+              "程序": {
+                "total": 1,
+                "done": 1
+              },
+              "音乐": {
+                "total": 1,
+                "done": 1
+              },
+              "美术": {
+                "total": 2,
+                "done": 2
+              }
+            },
+            "ideaLabels": [
+              "影子农场：种植物长出影子，剪影变道具（已修订）",
+              "像素地牢 Run：随机地牢跑酷",
+              "节拍花园：节奏养成",
+              "纸上王国：折纸解谜"
+            ],
+            "ideaVotes": [
+              4,
+              1,
+              0,
+              0
+            ],
+            "unread": 9
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 59,
+      "name": "创建排期任务：素材绘制（主视觉）（美术 · 预计 60 分钟）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "美术",
+          "title": "素材绘制（主视觉）",
+          "params": "主视觉 1200×675 png",
+          "allowedTypes": "png",
+          "skill": "素材",
+          "assigneeId": 4,
+          "estimateMin": 60,
+          "minEstimateMin": 45,
+          "optional": false
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 6,
+            "teamId": 1,
+            "role": "美术",
+            "title": "素材绘制（主视觉）",
+            "params": "主视觉 1200×675 png",
+            "creatorId": 1,
+            "allowedTypes": "png",
+            "status": "TODO",
+            "assigneeId": 4,
+            "estimateMin": 60,
+            "minEstimateMin": 45,
+            "optional": false,
+            "skill": "素材",
+            "createdAt": "2026-12-26T19:20:10.4938744"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 60,
+      "name": "创建排期任务：程序 Demo（程序 · 预计 50 分钟）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "程序",
+          "title": "程序 Demo",
+          "params": "可运行 Demo 打包",
+          "allowedTypes": "zip",
+          "skill": "程序",
+          "assigneeId": 2,
+          "estimateMin": 50,
+          "minEstimateMin": 40,
+          "optional": false
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 7,
+            "teamId": 1,
+            "role": "程序",
+            "title": "程序 Demo",
+            "params": "可运行 Demo 打包",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": 2,
+            "estimateMin": 50,
+            "minEstimateMin": 40,
+            "optional": false,
+            "skill": "程序",
+            "createdAt": "2026-12-26T19:20:10.5187338"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 61,
+      "name": "创建排期任务：BGM 与音效（音乐 · 预计 40 分钟）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "音乐",
+          "title": "BGM 与音效",
+          "params": "白天/夜晚主题曲 + 音效",
+          "allowedTypes": "zip",
+          "skill": "音乐",
+          "assigneeId": 3,
+          "estimateMin": 40,
+          "minEstimateMin": 30,
+          "optional": false
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 8,
+            "teamId": 1,
+            "role": "音乐",
+            "title": "BGM 与音效",
+            "params": "白天/夜晚主题曲 + 音效",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": 3,
+            "estimateMin": 40,
+            "minEstimateMin": 30,
+            "optional": false,
+            "skill": "音乐",
+            "createdAt": "2026-12-26T19:20:10.5378151"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 62,
+      "name": "创建排期任务：关卡文案（策划 · 预计 30 分钟）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "策划",
+          "title": "关卡文案",
+          "params": "关卡表 + 文案说明",
+          "allowedTypes": "docx",
+          "skill": "文案",
+          "assigneeId": 5,
+          "estimateMin": 30,
+          "minEstimateMin": 20,
+          "optional": false
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，assigneeId/estimateMin/minEstimateMin 入库（进入排期）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 9,
+            "teamId": 1,
+            "role": "策划",
+            "title": "关卡文案",
+            "params": "关卡表 + 文案说明",
+            "creatorId": 1,
+            "allowedTypes": "docx",
+            "status": "TODO",
+            "assigneeId": 5,
+            "estimateMin": 30,
+            "minEstimateMin": 20,
+            "optional": false,
+            "skill": "文案",
+            "createdAt": "2026-12-26T19:20:10.5638088"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 63,
+      "name": "创建排期任务：整合打包（依赖「素材绘制」与「程序 Demo」）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "策划",
+          "title": "整合打包",
+          "params": "整合素材、程序、音乐、文案并打包",
+          "allowedTypes": "zip",
+          "skill": "整合",
+          "assigneeId": 1,
+          "estimateMin": 30,
+          "minEstimateMin": 15,
+          "dependsOn": [
+            6,
+            7
+          ]
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；依赖 [素材绘制, 程序Demo] 入库，无环"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 10,
+            "teamId": 1,
+            "role": "策划",
+            "title": "整合打包",
+            "params": "整合素材、程序、音乐、文案并打包",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": 1,
+            "estimateMin": 30,
+            "minEstimateMin": 15,
+            "optional": false,
+            "skill": "整合",
+            "createdAt": "2026-12-26T19:20:10.5879201"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 64,
+      "name": "创建排期任务：演示视频（可选，依赖「BGM 与音效」「关卡文案」）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "策划",
+          "title": "演示视频（可选）",
+          "params": "提交演示视频（可选，可放弃）",
+          "allowedTypes": "zip",
+          "skill": "整合",
+          "assigneeId": 1,
+          "estimateMin": 20,
+          "minEstimateMin": 15,
+          "optional": true,
+          "dependsOn": [
+            8,
+            9
+          ]
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，optional=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": 11,
+            "teamId": 1,
+            "role": "策划",
+            "title": "演示视频（可选）",
+            "params": "提交演示视频（可选，可放弃）",
+            "creatorId": 1,
+            "allowedTypes": "zip",
+            "status": "TODO",
+            "assigneeId": 1,
+            "estimateMin": 20,
+            "minEstimateMin": 15,
+            "optional": true,
+            "skill": "整合",
+            "createdAt": "2026-12-26T19:20:10.6305133"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 65,
+      "name": "依赖不存在被拒（约束校验）",
+      "endpoint": "POST /api/tasks",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#createTask",
+      "request": {
+        "method": "POST",
+        "path": "/api/tasks",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "role": "策划",
+          "title": "错误依赖任务",
+          "params": "",
+          "allowedTypes": "zip",
+          "assigneeId": 1,
+          "estimateMin": 10,
+          "dependsOn": [
+            999999
+          ]
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「前置任务不存在」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "前置任务不存在：id=999999"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 66,
+      "name": "非组长设置截止时间被拒",
+      "endpoint": "POST /api/schedule/deadline",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#deadline → ScheduleService#setDeadline",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/deadline",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "minutesFromNow": 120
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有组长」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有组长能设置截止时间"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 67,
+      "name": "组长设置交付截止时间：+120 分钟",
+      "endpoint": "POST /api/schedule/deadline",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#deadline → ScheduleService#setDeadline",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/deadline",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "minutesFromNow": 120
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，deadlineInMin ≈ 120"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "teamId": 1,
+            "deadlineAt": "2026-12-26T21:20:10.6910386",
+            "deadlineInMin": 120
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 68,
+      "name": "查看基准排期：依赖/互斥/可用性/截止 约束检查",
+      "endpoint": "GET /api/schedule",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#schedule → ScheduleService#getSchedule",
+      "request": {
+        "method": "GET",
+        "path": "/api/schedule",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "6 个排期任务；makespan=110 ≤ 120；feasible=true；4 项约束检查为 true；关键链含「素材绘制→整合打包」"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "now": "2026-12-26T19:20:10.716676800",
+            "deadlineAt": "2026-12-26T21:20:10.691039",
+            "deadlineInMin": 120,
+            "feasible": true,
+            "makespanMin": 110,
+            "overMin": 0,
+            "items": [
+              {
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "role": "美术",
+                "assigneeId": 4,
+                "assigneeName": "赵敏",
+                "skill": "素材",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 60,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:20:10"
+              },
+              {
+                "taskId": 7,
+                "title": "程序 Demo",
+                "role": "程序",
+                "assigneeId": 2,
+                "assigneeName": "李明",
+                "skill": "程序",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 50,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:10:10"
+              },
+              {
+                "taskId": 8,
+                "title": "BGM 与音效",
+                "role": "音乐",
+                "assigneeId": 3,
+                "assigneeName": "王芳",
+                "skill": "音乐",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 40,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:00:10"
+              },
+              {
+                "taskId": 9,
+                "title": "关卡文案",
+                "role": "策划",
+                "assigneeId": 5,
+                "assigneeName": "陈晨",
+                "skill": "文案",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 30,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T19:50:10"
+              },
+              {
+                "taskId": 10,
+                "title": "整合打包",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [
+                  6,
+                  7
+                ],
+                "startMin": 60,
+                "endMin": 90,
+                "startAt": "2026-12-26T20:20:10",
+                "endAt": "2026-12-26T20:50:10"
+              },
+              {
+                "taskId": 11,
+                "title": "演示视频（可选）",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": true,
+                "status": "TODO",
+                "dependsOn": [
+                  8,
+                  9
+                ],
+                "startMin": 90,
+                "endMin": 110,
+                "startAt": "2026-12-26T20:50:10",
+                "endAt": "2026-12-26T21:10:10"
+              }
+            ],
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "skills": "策划,整合",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "skills": "程序",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "skills": "音乐",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 40
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "skills": "美术,素材",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 60
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "skills": "策划,文案",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              }
+            ],
+            "constraints": {
+              "dependencySatisfied": true,
+              "allDependenciesScheduled": true,
+              "noSameMemberOverlap": true,
+              "availabilityRespected": true,
+              "deadlineMet": true
+            },
+            "criticalChain": [
+              6,
+              10,
+              11
+            ],
+            "reasons": [
+              "「整合打包」要等前置任务全部完成才能开始 → 60~90 分。",
+              "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 90~110 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+              "预计 110 分钟完成，截止 120 分钟 → 可按时交付。"
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 69,
+      "name": "非组长设置成员不可用被拒",
+      "endpoint": "POST /api/schedule/block",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#block → ScheduleService#setBlocked",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/block",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "memberId": 4,
+          "minutes": 40
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有组长」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有组长能设置成员暂时不可用"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 70,
+      "name": "模拟延期：唯一会做素材的赵敏暂不可用 40 分钟",
+      "endpoint": "POST /api/schedule/block",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#block → ScheduleService#setBlocked",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/block",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "memberId": 4,
+          "minutes": 40,
+          "reason": "美术延期 40 分钟"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true，blockedMin=40（到点自动恢复）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "memberId": 4,
+            "nickname": "赵敏",
+            "skills": "美术,素材",
+            "blockedUntil": "2026-12-26T20:00:10.7457861",
+            "blockedMin": 40,
+            "reason": "美术延期 40 分钟"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 71,
+      "name": "延期后查看排期：可行变 false，并说明原因与关键链",
+      "endpoint": "GET /api/schedule",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#schedule → ScheduleService#getSchedule",
+      "request": {
+        "method": "GET",
+        "path": "/api/schedule",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "feasible=false；overMin>0；约束仍满足依赖/互斥/可用性，仅 deadlineMet=false；reasons 说明赵敏不可用→素材→整合链路"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "now": "2026-12-26T19:20:10.768014100",
+            "deadlineAt": "2026-12-26T21:20:10.691039",
+            "deadlineInMin": 120,
+            "feasible": false,
+            "makespanMin": 150,
+            "overMin": 30,
+            "items": [
+              {
+                "taskId": 7,
+                "title": "程序 Demo",
+                "role": "程序",
+                "assigneeId": 2,
+                "assigneeName": "李明",
+                "skill": "程序",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 50,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:10:10"
+              },
+              {
+                "taskId": 8,
+                "title": "BGM 与音效",
+                "role": "音乐",
+                "assigneeId": 3,
+                "assigneeName": "王芳",
+                "skill": "音乐",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 40,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:00:10"
+              },
+              {
+                "taskId": 9,
+                "title": "关卡文案",
+                "role": "策划",
+                "assigneeId": 5,
+                "assigneeName": "陈晨",
+                "skill": "文案",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 30,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T19:50:10"
+              },
+              {
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "role": "美术",
+                "assigneeId": 4,
+                "assigneeName": "赵敏",
+                "skill": "素材",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 40,
+                "endMin": 100,
+                "startAt": "2026-12-26T20:00:10",
+                "endAt": "2026-12-26T21:00:10"
+              },
+              {
+                "taskId": 10,
+                "title": "整合打包",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [
+                  6,
+                  7
+                ],
+                "startMin": 100,
+                "endMin": 130,
+                "startAt": "2026-12-26T21:00:10",
+                "endAt": "2026-12-26T21:30:10"
+              },
+              {
+                "taskId": 11,
+                "title": "演示视频（可选）",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": true,
+                "status": "TODO",
+                "dependsOn": [
+                  8,
+                  9
+                ],
+                "startMin": 130,
+                "endMin": 150,
+                "startAt": "2026-12-26T21:30:10",
+                "endAt": "2026-12-26T21:50:10"
+              }
+            ],
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "skills": "策划,整合",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "skills": "程序",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "skills": "音乐",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 40
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "skills": "美术,素材",
+                "blockedMin": 40,
+                "blockedUntil": "2026-12-26T20:00:10.745786",
+                "loadMin": 60
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "skills": "策划,文案",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              }
+            ],
+            "constraints": {
+              "dependencySatisfied": true,
+              "allDependenciesScheduled": true,
+              "noSameMemberOverlap": true,
+              "availabilityRespected": true,
+              "deadlineMet": false
+            },
+            "criticalChain": [
+              6,
+              10,
+              11
+            ],
+            "reasons": [
+              "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+              "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+              "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+              "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+              "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 72,
+      "name": "重新排期：自动给出 3 个备选方案（换人 / 并行 / 缩减范围）",
+      "endpoint": "POST /api/schedule/replan",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#replan → ScheduleService#replan",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/replan",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {}
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "options=3：reassign 不可行（素材只有赵敏会）；parallel 不可行（130 分超 10）；reduce 可行（115 分≤120）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "schedule": {
+              "now": "2026-12-26T19:20:10.785643700",
+              "deadlineAt": "2026-12-26T21:20:10.691039",
+              "deadlineInMin": 120,
+              "feasible": false,
+              "makespanMin": 150,
+              "overMin": 30,
+              "items": [
+                {
+                  "taskId": 7,
+                  "title": "程序 Demo",
+                  "role": "程序",
+                  "assigneeId": 2,
+                  "assigneeName": "李明",
+                  "skill": "程序",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 50,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:10:10"
+                },
+                {
+                  "taskId": 8,
+                  "title": "BGM 与音效",
+                  "role": "音乐",
+                  "assigneeId": 3,
+                  "assigneeName": "王芳",
+                  "skill": "音乐",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 40,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:00:10"
+                },
+                {
+                  "taskId": 9,
+                  "title": "关卡文案",
+                  "role": "策划",
+                  "assigneeId": 5,
+                  "assigneeName": "陈晨",
+                  "skill": "文案",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 30,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T19:50:10"
+                },
+                {
+                  "taskId": 6,
+                  "title": "素材绘制（主视觉）",
+                  "role": "美术",
+                  "assigneeId": 4,
+                  "assigneeName": "赵敏",
+                  "skill": "素材",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 40,
+                  "endMin": 100,
+                  "startAt": "2026-12-26T20:00:10",
+                  "endAt": "2026-12-26T21:00:10"
+                },
+                {
+                  "taskId": 10,
+                  "title": "整合打包",
+                  "role": "策划",
+                  "assigneeId": 1,
+                  "assigneeName": "周柏至",
+                  "skill": "整合",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [
+                    6,
+                    7
+                  ],
+                  "startMin": 100,
+                  "endMin": 130,
+                  "startAt": "2026-12-26T21:00:10",
+                  "endAt": "2026-12-26T21:30:10"
+                },
+                {
+                  "taskId": 11,
+                  "title": "演示视频（可选）",
+                  "role": "策划",
+                  "assigneeId": 1,
+                  "assigneeName": "周柏至",
+                  "skill": "整合",
+                  "optional": true,
+                  "status": "TODO",
+                  "dependsOn": [
+                    8,
+                    9
+                  ],
+                  "startMin": 130,
+                  "endMin": 150,
+                  "startAt": "2026-12-26T21:30:10",
+                  "endAt": "2026-12-26T21:50:10"
+                }
+              ],
+              "members": [
+                {
+                  "id": 1,
+                  "nickname": "周柏至",
+                  "role": "策划",
+                  "skills": "策划,整合",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 50
+                },
+                {
+                  "id": 2,
+                  "nickname": "李明",
+                  "role": "程序",
+                  "skills": "程序",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 50
+                },
+                {
+                  "id": 3,
+                  "nickname": "王芳",
+                  "role": "音乐",
+                  "skills": "音乐",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 40
+                },
+                {
+                  "id": 4,
+                  "nickname": "赵敏",
+                  "role": "美术",
+                  "skills": "美术,素材",
+                  "blockedMin": 40,
+                  "blockedUntil": "2026-12-26T20:00:10.745786",
+                  "loadMin": 60
+                },
+                {
+                  "id": 5,
+                  "nickname": "陈晨",
+                  "role": "策划",
+                  "skills": "策划,文案",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 30
+                }
+              ],
+              "constraints": {
+                "dependencySatisfied": true,
+                "allDependenciesScheduled": true,
+                "noSameMemberOverlap": true,
+                "availabilityRespected": true,
+                "deadlineMet": false
+              },
+              "criticalChain": [
+                6,
+                10,
+                11
+              ],
+              "reasons": [
+                "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+                "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+                "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+                "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+              ]
+            },
+            "reasons": [
+              "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+              "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+              "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+              "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+              "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+            ],
+            "criticalChain": [
+              6,
+              10,
+              11
+            ],
+            "options": [
+              {
+                "key": "reassign",
+                "title": "方案A · 换人（改派负责人）",
+                "feasible": false,
+                "makespanMin": 150,
+                "overMin": 30,
+                "schedule": {
+                  "now": "2026-12-26T19:20:10.785643700",
+                  "deadlineAt": "2026-12-26T21:20:10.691039",
+                  "deadlineInMin": 120,
+                  "feasible": false,
+                  "makespanMin": 150,
+                  "overMin": 30,
+                  "items": [
+                    {
+                      "taskId": 7,
+                      "title": "程序 Demo",
+                      "role": "程序",
+                      "assigneeId": 2,
+                      "assigneeName": "李明",
+                      "skill": "程序",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 50,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:10:10"
+                    },
+                    {
+                      "taskId": 8,
+                      "title": "BGM 与音效",
+                      "role": "音乐",
+                      "assigneeId": 3,
+                      "assigneeName": "王芳",
+                      "skill": "音乐",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 40,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:00:10"
+                    },
+                    {
+                      "taskId": 9,
+                      "title": "关卡文案",
+                      "role": "策划",
+                      "assigneeId": 5,
+                      "assigneeName": "陈晨",
+                      "skill": "文案",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 30,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T19:50:10"
+                    },
+                    {
+                      "taskId": 6,
+                      "title": "素材绘制（主视觉）",
+                      "role": "美术",
+                      "assigneeId": 4,
+                      "assigneeName": "赵敏",
+                      "skill": "素材",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 40,
+                      "endMin": 100,
+                      "startAt": "2026-12-26T20:00:10",
+                      "endAt": "2026-12-26T21:00:10"
+                    },
+                    {
+                      "taskId": 10,
+                      "title": "整合打包",
+                      "role": "策划",
+                      "assigneeId": 1,
+                      "assigneeName": "周柏至",
+                      "skill": "整合",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [
+                        6,
+                        7
+                      ],
+                      "startMin": 100,
+                      "endMin": 130,
+                      "startAt": "2026-12-26T21:00:10",
+                      "endAt": "2026-12-26T21:30:10"
+                    },
+                    {
+                      "taskId": 11,
+                      "title": "演示视频（可选）",
+                      "role": "策划",
+                      "assigneeId": 1,
+                      "assigneeName": "周柏至",
+                      "skill": "整合",
+                      "optional": true,
+                      "status": "TODO",
+                      "dependsOn": [
+                        8,
+                        9
+                      ],
+                      "startMin": 130,
+                      "endMin": 150,
+                      "startAt": "2026-12-26T21:30:10",
+                      "endAt": "2026-12-26T21:50:10"
+                    }
+                  ],
+                  "members": [
+                    {
+                      "id": 1,
+                      "nickname": "周柏至",
+                      "role": "策划",
+                      "skills": "策划,整合",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 50
+                    },
+                    {
+                      "id": 2,
+                      "nickname": "李明",
+                      "role": "程序",
+                      "skills": "程序",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 50
+                    },
+                    {
+                      "id": 3,
+                      "nickname": "王芳",
+                      "role": "音乐",
+                      "skills": "音乐",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 40
+                    },
+                    {
+                      "id": 4,
+                      "nickname": "赵敏",
+                      "role": "美术",
+                      "skills": "美术,素材",
+                      "blockedMin": 40,
+                      "blockedUntil": "2026-12-26T20:00:10.745786",
+                      "loadMin": 60
+                    },
+                    {
+                      "id": 5,
+                      "nickname": "陈晨",
+                      "role": "策划",
+                      "skills": "策划,文案",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 30
+                    }
+                  ],
+                  "constraints": {
+                    "dependencySatisfied": true,
+                    "allDependenciesScheduled": true,
+                    "noSameMemberOverlap": true,
+                    "availabilityRespected": true,
+                    "deadlineMet": false
+                  },
+                  "criticalChain": [
+                    6,
+                    10,
+                    11
+                  ],
+                  "reasons": [
+                    "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                    "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+                    "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+                    "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+                    "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                    "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+                  ]
+                },
+                "changes": [],
+                "details": [
+                  "「素材绘制（主视觉）」需要技能「素材」：组内只有 赵敏 具备，且其暂不可用 → 没有可替换的成员"
+                ],
+                "summary": "换人不可行：「素材绘制（主视觉）」需要技能「素材」：组内只有 赵敏 具备，且其暂不可用 → 没有可替换的成员。"
+              },
+              {
+                "key": "parallel",
+                "title": "方案B · 先做可并行工作（只调执行顺序）",
+                "feasible": false,
+                "makespanMin": 130,
+                "overMin": 10,
+                "schedule": {
+                  "now": "2026-12-26T19:20:10.785643700",
+                  "deadlineAt": "2026-12-26T21:20:10.691039",
+                  "deadlineInMin": 120,
+                  "feasible": false,
+                  "makespanMin": 130,
+                  "overMin": 10,
+                  "items": [
+                    {
+                      "taskId": 7,
+                      "title": "程序 Demo",
+                      "role": "程序",
+                      "assigneeId": 2,
+                      "assigneeName": "李明",
+                      "skill": "程序",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 50,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:10:10"
+                    },
+                    {
+                      "taskId": 8,
+                      "title": "BGM 与音效",
+                      "role": "音乐",
+                      "assigneeId": 3,
+                      "assigneeName": "王芳",
+                      "skill": "音乐",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 40,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:00:10"
+                    },
+                    {
+                      "taskId": 9,
+                      "title": "关卡文案",
+                      "role": "策划",
+                      "assigneeId": 5,
+                      "assigneeName": "陈晨",
+                      "skill": "文案",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 30,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T19:50:10"
+                    },
+                    {
+                      "taskId": 6,
+                      "title": "素材绘制（主视觉）",
+                      "role": "美术",
+                      "assigneeId": 4,
+                      "assigneeName": "赵敏",
+                      "skill": "素材",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 40,
+                      "endMin": 100,
+                      "startAt": "2026-12-26T20:00:10",
+                      "endAt": "2026-12-26T21:00:10"
+                    },
+                    {
+                      "taskId": 11,
+                      "title": "演示视频（可选）",
+                      "role": "策划",
+                      "assigneeId": 1,
+                      "assigneeName": "周柏至",
+                      "skill": "整合",
+                      "optional": true,
+                      "status": "TODO",
+                      "dependsOn": [
+                        8,
+                        9
+                      ],
+                      "startMin": 40,
+                      "endMin": 60,
+                      "startAt": "2026-12-26T20:00:10",
+                      "endAt": "2026-12-26T20:20:10"
+                    },
+                    {
+                      "taskId": 10,
+                      "title": "整合打包",
+                      "role": "策划",
+                      "assigneeId": 1,
+                      "assigneeName": "周柏至",
+                      "skill": "整合",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [
+                        6,
+                        7
+                      ],
+                      "startMin": 100,
+                      "endMin": 130,
+                      "startAt": "2026-12-26T21:00:10",
+                      "endAt": "2026-12-26T21:30:10"
+                    }
+                  ],
+                  "members": [
+                    {
+                      "id": 1,
+                      "nickname": "周柏至",
+                      "role": "策划",
+                      "skills": "策划,整合",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 50
+                    },
+                    {
+                      "id": 2,
+                      "nickname": "李明",
+                      "role": "程序",
+                      "skills": "程序",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 50
+                    },
+                    {
+                      "id": 3,
+                      "nickname": "王芳",
+                      "role": "音乐",
+                      "skills": "音乐",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 40
+                    },
+                    {
+                      "id": 4,
+                      "nickname": "赵敏",
+                      "role": "美术",
+                      "skills": "美术,素材",
+                      "blockedMin": 40,
+                      "blockedUntil": "2026-12-26T20:00:10.745786",
+                      "loadMin": 60
+                    },
+                    {
+                      "id": 5,
+                      "nickname": "陈晨",
+                      "role": "策划",
+                      "skills": "策划,文案",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 30
+                    }
+                  ],
+                  "constraints": {
+                    "dependencySatisfied": true,
+                    "allDependenciesScheduled": true,
+                    "noSameMemberOverlap": true,
+                    "availabilityRespected": true,
+                    "deadlineMet": false
+                  },
+                  "criticalChain": [
+                    6,
+                    10
+                  ],
+                  "reasons": [
+                    "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                    "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+                    "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+                    "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                    "预计 130 分钟完成，超过截止（120 分钟）10 分钟。"
+                  ]
+                },
+                "changes": [],
+                "details": [
+                  "不换人、不压缩：0 分即可并行开工的有 程序 Demo（李明）、BGM 与音效（王芳）、关卡文案（陈晨）"
+                ],
+                "summary": "并行不可行：不动负责人和工时，只能把能并行的工作提前（程序 Demo（李明）、BGM 与音效（王芳）、关卡文案（陈晨））；关键链仍是 「素材绘制（主视觉）」 → 「整合打包」，预计 130 分钟，超 10 分钟。"
+              },
+              {
+                "key": "reduce",
+                "title": "方案C · 缩减范围（放弃可选项 + 压缩工时）",
+                "feasible": true,
+                "makespanMin": 115,
+                "overMin": 0,
+                "schedule": {
+                  "now": "2026-12-26T19:20:10.785643700",
+                  "deadlineAt": "2026-12-26T21:20:10.691039",
+                  "deadlineInMin": 120,
+                  "feasible": true,
+                  "makespanMin": 115,
+                  "overMin": 0,
+                  "items": [
+                    {
+                      "taskId": 7,
+                      "title": "程序 Demo",
+                      "role": "程序",
+                      "assigneeId": 2,
+                      "assigneeName": "李明",
+                      "skill": "程序",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 50,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:10:10"
+                    },
+                    {
+                      "taskId": 8,
+                      "title": "BGM 与音效",
+                      "role": "音乐",
+                      "assigneeId": 3,
+                      "assigneeName": "王芳",
+                      "skill": "音乐",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 40,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T20:00:10"
+                    },
+                    {
+                      "taskId": 9,
+                      "title": "关卡文案",
+                      "role": "策划",
+                      "assigneeId": 5,
+                      "assigneeName": "陈晨",
+                      "skill": "文案",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 0,
+                      "endMin": 30,
+                      "startAt": "2026-12-26T19:20:10",
+                      "endAt": "2026-12-26T19:50:10"
+                    },
+                    {
+                      "taskId": 6,
+                      "title": "素材绘制（主视觉）",
+                      "role": "美术",
+                      "assigneeId": 4,
+                      "assigneeName": "赵敏",
+                      "skill": "素材",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [],
+                      "startMin": 40,
+                      "endMin": 85,
+                      "startAt": "2026-12-26T20:00:10",
+                      "endAt": "2026-12-26T20:45:10"
+                    },
+                    {
+                      "taskId": 10,
+                      "title": "整合打包",
+                      "role": "策划",
+                      "assigneeId": 1,
+                      "assigneeName": "周柏至",
+                      "skill": "整合",
+                      "optional": false,
+                      "status": "TODO",
+                      "dependsOn": [
+                        6,
+                        7
+                      ],
+                      "startMin": 85,
+                      "endMin": 115,
+                      "startAt": "2026-12-26T20:45:10",
+                      "endAt": "2026-12-26T21:15:10"
+                    }
+                  ],
+                  "members": [
+                    {
+                      "id": 1,
+                      "nickname": "周柏至",
+                      "role": "策划",
+                      "skills": "策划,整合",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 30
+                    },
+                    {
+                      "id": 2,
+                      "nickname": "李明",
+                      "role": "程序",
+                      "skills": "程序",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 50
+                    },
+                    {
+                      "id": 3,
+                      "nickname": "王芳",
+                      "role": "音乐",
+                      "skills": "音乐",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 40
+                    },
+                    {
+                      "id": 4,
+                      "nickname": "赵敏",
+                      "role": "美术",
+                      "skills": "美术,素材",
+                      "blockedMin": 40,
+                      "blockedUntil": "2026-12-26T20:00:10.745786",
+                      "loadMin": 45
+                    },
+                    {
+                      "id": 5,
+                      "nickname": "陈晨",
+                      "role": "策划",
+                      "skills": "策划,文案",
+                      "blockedMin": 0,
+                      "blockedUntil": null,
+                      "loadMin": 30
+                    }
+                  ],
+                  "constraints": {
+                    "dependencySatisfied": true,
+                    "allDependenciesScheduled": true,
+                    "noSameMemberOverlap": true,
+                    "availabilityRespected": true,
+                    "deadlineMet": true
+                  },
+                  "criticalChain": [
+                    6,
+                    10
+                  ],
+                  "reasons": [
+                    "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                    "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
+                    "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
+                    "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                    "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
+                  ]
+                },
+                "changes": [
+                  {
+                    "kind": "drop",
+                    "taskId": 11,
+                    "title": "演示视频（可选）",
+                    "display": "放弃可选任务「演示视频（可选）」（省 20 分钟）"
+                  },
+                  {
+                    "kind": "compress",
+                    "taskId": 6,
+                    "title": "素材绘制（主视觉）",
+                    "display": "压缩「素材绘制（主视觉）」：60 → 45 分钟（精简版）",
+                    "fromMin": 60,
+                    "toMin": 45
+                  }
+                ],
+                "details": [
+                  "放弃可选任务「演示视频（可选）」（省 20 分钟）",
+                  "压缩「素材绘制（主视觉）」：60 → 45 分钟（精简版）"
+                ],
+                "summary": "缩减范围后可按时完成：放弃可选任务「演示视频（可选）」（省 20 分钟）；压缩「素材绘制（主视觉）」：60 → 45 分钟（精简版） → 预计 115 分钟（截止 120 分钟）。"
+              }
+            ],
+            "advice": "有可按时完成的备选方案：请组长确认（人工选择）后应用——自动建议本身不会改动任务。"
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 73,
+      "name": "应用不可行方案被拒（parallel 仍超 10 分钟）",
+      "endpoint": "POST /api/schedule/apply",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#apply → ScheduleService#apply",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/apply",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "option": "parallel",
+          "note": "试试并行"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「仍无法按时完成」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "方案「方案B · 先做可并行工作（只调执行顺序）」仍无法按时完成（超 10.0 分钟），不能应用，请改选可行方案"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 74,
+      "name": "非组长确认应用被拒",
+      "endpoint": "POST /api/schedule/apply",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#apply → ScheduleService#apply",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/apply",
+        "auth": "李明（程序）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "option": "reduce",
+          "note": "越权"
+        }
+      },
+      "expected": {
+        "httpStatus": 400,
+        "assertion": "success=false，message 含「只有组长能确认并应用重排方案」"
+      },
+      "actual": {
+        "httpStatus": 400,
+        "body": {
+          "success": false,
+          "message": "只有组长能确认并应用重排方案"
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 75,
+      "name": "组长确认应用方案C（缩减范围）：放弃可选演示视频 + 压缩素材绘制 60→45",
+      "endpoint": "POST /api/schedule/apply",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#apply → ScheduleService#apply",
+      "request": {
+        "method": "POST",
+        "path": "/api/schedule/apply",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": {
+          "option": "reduce",
+          "note": "采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）"
+        }
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "success=true；decisionId；appliedChanges=2（drop/compress）；after.feasible=true（≤120）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "decisionId": 1,
+            "option": "reduce",
+            "optionTitle": "方案C · 缩减范围（放弃可选项 + 压缩工时）",
+            "note": "采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）",
+            "actor": "周柏至",
+            "appliedChanges": [
+              {
+                "kind": "drop",
+                "taskId": 11,
+                "title": "演示视频（可选）",
+                "display": "放弃可选任务「演示视频（可选）」（省 20 分钟）"
+              },
+              {
+                "kind": "compress",
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "display": "压缩「素材绘制（主视觉）」：60 → 45 分钟（精简版）",
+                "fromMin": 60,
+                "toMin": 45
+              }
+            ],
+            "before": {
+              "now": "2026-12-26T19:20:10.840385600",
+              "deadlineAt": "2026-12-26T21:20:10.691039",
+              "deadlineInMin": 120,
+              "feasible": false,
+              "makespanMin": 150,
+              "overMin": 30,
+              "items": [
+                {
+                  "taskId": 7,
+                  "title": "程序 Demo",
+                  "role": "程序",
+                  "assigneeId": 2,
+                  "assigneeName": "李明",
+                  "skill": "程序",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 50,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:10:10"
+                },
+                {
+                  "taskId": 8,
+                  "title": "BGM 与音效",
+                  "role": "音乐",
+                  "assigneeId": 3,
+                  "assigneeName": "王芳",
+                  "skill": "音乐",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 40,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:00:10"
+                },
+                {
+                  "taskId": 9,
+                  "title": "关卡文案",
+                  "role": "策划",
+                  "assigneeId": 5,
+                  "assigneeName": "陈晨",
+                  "skill": "文案",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 30,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T19:50:10"
+                },
+                {
+                  "taskId": 6,
+                  "title": "素材绘制（主视觉）",
+                  "role": "美术",
+                  "assigneeId": 4,
+                  "assigneeName": "赵敏",
+                  "skill": "素材",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 40,
+                  "endMin": 100,
+                  "startAt": "2026-12-26T20:00:10",
+                  "endAt": "2026-12-26T21:00:10"
+                },
+                {
+                  "taskId": 10,
+                  "title": "整合打包",
+                  "role": "策划",
+                  "assigneeId": 1,
+                  "assigneeName": "周柏至",
+                  "skill": "整合",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [
+                    6,
+                    7
+                  ],
+                  "startMin": 100,
+                  "endMin": 130,
+                  "startAt": "2026-12-26T21:00:10",
+                  "endAt": "2026-12-26T21:30:10"
+                },
+                {
+                  "taskId": 11,
+                  "title": "演示视频（可选）",
+                  "role": "策划",
+                  "assigneeId": 1,
+                  "assigneeName": "周柏至",
+                  "skill": "整合",
+                  "optional": true,
+                  "status": "TODO",
+                  "dependsOn": [
+                    8,
+                    9
+                  ],
+                  "startMin": 130,
+                  "endMin": 150,
+                  "startAt": "2026-12-26T21:30:10",
+                  "endAt": "2026-12-26T21:50:10"
+                }
+              ],
+              "members": [
+                {
+                  "id": 1,
+                  "nickname": "周柏至",
+                  "role": "策划",
+                  "skills": "策划,整合",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 50
+                },
+                {
+                  "id": 2,
+                  "nickname": "李明",
+                  "role": "程序",
+                  "skills": "程序",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 50
+                },
+                {
+                  "id": 3,
+                  "nickname": "王芳",
+                  "role": "音乐",
+                  "skills": "音乐",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 40
+                },
+                {
+                  "id": 4,
+                  "nickname": "赵敏",
+                  "role": "美术",
+                  "skills": "美术,素材",
+                  "blockedMin": 40,
+                  "blockedUntil": "2026-12-26T20:00:10.745786",
+                  "loadMin": 60
+                },
+                {
+                  "id": 5,
+                  "nickname": "陈晨",
+                  "role": "策划",
+                  "skills": "策划,文案",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 30
+                }
+              ],
+              "constraints": {
+                "dependencySatisfied": true,
+                "allDependenciesScheduled": true,
+                "noSameMemberOverlap": true,
+                "availabilityRespected": true,
+                "deadlineMet": false
+              },
+              "criticalChain": [
+                6,
+                10,
+                11
+              ],
+              "reasons": [
+                "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+                "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+                "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+                "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+              ]
+            },
+            "after": {
+              "now": "2026-12-26T19:20:10.840385600",
+              "deadlineAt": "2026-12-26T21:20:10.691039",
+              "deadlineInMin": 120,
+              "feasible": true,
+              "makespanMin": 115,
+              "overMin": 0,
+              "items": [
+                {
+                  "taskId": 7,
+                  "title": "程序 Demo",
+                  "role": "程序",
+                  "assigneeId": 2,
+                  "assigneeName": "李明",
+                  "skill": "程序",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 50,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:10:10"
+                },
+                {
+                  "taskId": 8,
+                  "title": "BGM 与音效",
+                  "role": "音乐",
+                  "assigneeId": 3,
+                  "assigneeName": "王芳",
+                  "skill": "音乐",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 40,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T20:00:10"
+                },
+                {
+                  "taskId": 9,
+                  "title": "关卡文案",
+                  "role": "策划",
+                  "assigneeId": 5,
+                  "assigneeName": "陈晨",
+                  "skill": "文案",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 0,
+                  "endMin": 30,
+                  "startAt": "2026-12-26T19:20:10",
+                  "endAt": "2026-12-26T19:50:10"
+                },
+                {
+                  "taskId": 6,
+                  "title": "素材绘制（主视觉）",
+                  "role": "美术",
+                  "assigneeId": 4,
+                  "assigneeName": "赵敏",
+                  "skill": "素材",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [],
+                  "startMin": 40,
+                  "endMin": 85,
+                  "startAt": "2026-12-26T20:00:10",
+                  "endAt": "2026-12-26T20:45:10"
+                },
+                {
+                  "taskId": 10,
+                  "title": "整合打包",
+                  "role": "策划",
+                  "assigneeId": 1,
+                  "assigneeName": "周柏至",
+                  "skill": "整合",
+                  "optional": false,
+                  "status": "TODO",
+                  "dependsOn": [
+                    6,
+                    7
+                  ],
+                  "startMin": 85,
+                  "endMin": 115,
+                  "startAt": "2026-12-26T20:45:10",
+                  "endAt": "2026-12-26T21:15:10"
+                }
+              ],
+              "members": [
+                {
+                  "id": 1,
+                  "nickname": "周柏至",
+                  "role": "策划",
+                  "skills": "策划,整合",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 30
+                },
+                {
+                  "id": 2,
+                  "nickname": "李明",
+                  "role": "程序",
+                  "skills": "程序",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 50
+                },
+                {
+                  "id": 3,
+                  "nickname": "王芳",
+                  "role": "音乐",
+                  "skills": "音乐",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 40
+                },
+                {
+                  "id": 4,
+                  "nickname": "赵敏",
+                  "role": "美术",
+                  "skills": "美术,素材",
+                  "blockedMin": 40,
+                  "blockedUntil": "2026-12-26T20:00:10.745786",
+                  "loadMin": 45
+                },
+                {
+                  "id": 5,
+                  "nickname": "陈晨",
+                  "role": "策划",
+                  "skills": "策划,文案",
+                  "blockedMin": 0,
+                  "blockedUntil": null,
+                  "loadMin": 30
+                }
+              ],
+              "constraints": {
+                "dependencySatisfied": true,
+                "allDependenciesScheduled": true,
+                "noSameMemberOverlap": true,
+                "availabilityRespected": true,
+                "deadlineMet": true
+              },
+              "criticalChain": [
+                6,
+                10
+              ],
+              "reasons": [
+                "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
+                "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
+                "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
+              ]
+            }
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 76,
+      "name": "应用后查看排期：可行恢复，约束全部通过",
+      "endpoint": "GET /api/schedule",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#schedule → ScheduleService#getSchedule",
+      "request": {
+        "method": "GET",
+        "path": "/api/schedule",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "feasible=true；makespan≈115≤120；演示视频已 DROPPED 不在排期；4 项约束全 true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "now": "2026-12-26T19:20:10.888734800",
+            "deadlineAt": "2026-12-26T21:20:10.691039",
+            "deadlineInMin": 120,
+            "feasible": true,
+            "makespanMin": 115,
+            "overMin": 0,
+            "items": [
+              {
+                "taskId": 7,
+                "title": "程序 Demo",
+                "role": "程序",
+                "assigneeId": 2,
+                "assigneeName": "李明",
+                "skill": "程序",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 50,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:10:10"
+              },
+              {
+                "taskId": 8,
+                "title": "BGM 与音效",
+                "role": "音乐",
+                "assigneeId": 3,
+                "assigneeName": "王芳",
+                "skill": "音乐",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 40,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T20:00:10"
+              },
+              {
+                "taskId": 9,
+                "title": "关卡文案",
+                "role": "策划",
+                "assigneeId": 5,
+                "assigneeName": "陈晨",
+                "skill": "文案",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 0,
+                "endMin": 30,
+                "startAt": "2026-12-26T19:20:10",
+                "endAt": "2026-12-26T19:50:10"
+              },
+              {
+                "taskId": 6,
+                "title": "素材绘制（主视觉）",
+                "role": "美术",
+                "assigneeId": 4,
+                "assigneeName": "赵敏",
+                "skill": "素材",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [],
+                "startMin": 40,
+                "endMin": 85,
+                "startAt": "2026-12-26T20:00:10",
+                "endAt": "2026-12-26T20:45:10"
+              },
+              {
+                "taskId": 10,
+                "title": "整合打包",
+                "role": "策划",
+                "assigneeId": 1,
+                "assigneeName": "周柏至",
+                "skill": "整合",
+                "optional": false,
+                "status": "TODO",
+                "dependsOn": [
+                  6,
+                  7
+                ],
+                "startMin": 85,
+                "endMin": 115,
+                "startAt": "2026-12-26T20:45:10",
+                "endAt": "2026-12-26T21:15:10"
+              }
+            ],
+            "members": [
+              {
+                "id": 1,
+                "nickname": "周柏至",
+                "role": "策划",
+                "skills": "策划,整合",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              },
+              {
+                "id": 2,
+                "nickname": "李明",
+                "role": "程序",
+                "skills": "程序",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 50
+              },
+              {
+                "id": 3,
+                "nickname": "王芳",
+                "role": "音乐",
+                "skills": "音乐",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 40
+              },
+              {
+                "id": 4,
+                "nickname": "赵敏",
+                "role": "美术",
+                "skills": "美术,素材",
+                "blockedMin": 40,
+                "blockedUntil": "2026-12-26T20:00:10.745786",
+                "loadMin": 45
+              },
+              {
+                "id": 5,
+                "nickname": "陈晨",
+                "role": "策划",
+                "skills": "策划,文案",
+                "blockedMin": 0,
+                "blockedUntil": null,
+                "loadMin": 30
+              }
+            ],
+            "constraints": {
+              "dependencySatisfied": true,
+              "allDependenciesScheduled": true,
+              "noSameMemberOverlap": true,
+              "availabilityRespected": true,
+              "deadlineMet": true
+            },
+            "criticalChain": [
+              6,
+              10
+            ],
+            "reasons": [
+              "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+              "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
+              "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
+              "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+              "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 77,
+      "name": "决策留痕：可回看人工选择与延期前后完整排期",
+      "endpoint": "GET /api/schedule/decisions",
+      "javaSource": "controller/ScheduleController.java",
+      "handler": "ScheduleController#decisions → ScheduleService#decisions",
+      "request": {
+        "method": "GET",
+        "path": "/api/schedule/decisions",
+        "auth": "周柏至（组长）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "至少 1 条决策：option=reduce，note 含人工选择说明，before.feasible=false，after.feasible=true"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 1,
+              "option": "reduce",
+              "optionTitle": "方案C · 缩减范围（放弃可选项 + 压缩工时）",
+              "note": "采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）",
+              "actor": "周柏至",
+              "createdAt": "2026-12-26T19:20:10.86365",
+              "before": {
+                "now": "2026-12-26T19:20:10.840385600",
+                "deadlineAt": "2026-12-26T21:20:10.691039",
+                "deadlineInMin": 120,
+                "feasible": false,
+                "makespanMin": 150,
+                "overMin": 30,
+                "items": [
+                  {
+                    "taskId": 7,
+                    "title": "程序 Demo",
+                    "role": "程序",
+                    "assigneeId": 2,
+                    "assigneeName": "李明",
+                    "skill": "程序",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 50,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T20:10:10"
+                  },
+                  {
+                    "taskId": 8,
+                    "title": "BGM 与音效",
+                    "role": "音乐",
+                    "assigneeId": 3,
+                    "assigneeName": "王芳",
+                    "skill": "音乐",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 40,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T20:00:10"
+                  },
+                  {
+                    "taskId": 9,
+                    "title": "关卡文案",
+                    "role": "策划",
+                    "assigneeId": 5,
+                    "assigneeName": "陈晨",
+                    "skill": "文案",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 30,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T19:50:10"
+                  },
+                  {
+                    "taskId": 6,
+                    "title": "素材绘制（主视觉）",
+                    "role": "美术",
+                    "assigneeId": 4,
+                    "assigneeName": "赵敏",
+                    "skill": "素材",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 40,
+                    "endMin": 100,
+                    "startAt": "2026-12-26T20:00:10",
+                    "endAt": "2026-12-26T21:00:10"
+                  },
+                  {
+                    "taskId": 10,
+                    "title": "整合打包",
+                    "role": "策划",
+                    "assigneeId": 1,
+                    "assigneeName": "周柏至",
+                    "skill": "整合",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [
+                      6,
+                      7
+                    ],
+                    "startMin": 100,
+                    "endMin": 130,
+                    "startAt": "2026-12-26T21:00:10",
+                    "endAt": "2026-12-26T21:30:10"
+                  },
+                  {
+                    "taskId": 11,
+                    "title": "演示视频（可选）",
+                    "role": "策划",
+                    "assigneeId": 1,
+                    "assigneeName": "周柏至",
+                    "skill": "整合",
+                    "optional": true,
+                    "status": "TODO",
+                    "dependsOn": [
+                      8,
+                      9
+                    ],
+                    "startMin": 130,
+                    "endMin": 150,
+                    "startAt": "2026-12-26T21:30:10",
+                    "endAt": "2026-12-26T21:50:10"
+                  }
+                ],
+                "members": [
+                  {
+                    "id": 1,
+                    "nickname": "周柏至",
+                    "role": "策划",
+                    "skills": "策划,整合",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 50
+                  },
+                  {
+                    "id": 2,
+                    "nickname": "李明",
+                    "role": "程序",
+                    "skills": "程序",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 50
+                  },
+                  {
+                    "id": 3,
+                    "nickname": "王芳",
+                    "role": "音乐",
+                    "skills": "音乐",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 40
+                  },
+                  {
+                    "id": 4,
+                    "nickname": "赵敏",
+                    "role": "美术",
+                    "skills": "美术,素材",
+                    "blockedMin": 40,
+                    "blockedUntil": "2026-12-26T20:00:10.745786",
+                    "loadMin": 60
+                  },
+                  {
+                    "id": 5,
+                    "nickname": "陈晨",
+                    "role": "策划",
+                    "skills": "策划,文案",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 30
+                  }
+                ],
+                "constraints": {
+                  "dependencySatisfied": true,
+                  "allDependenciesScheduled": true,
+                  "noSameMemberOverlap": true,
+                  "availabilityRespected": true,
+                  "deadlineMet": false
+                },
+                "criticalChain": [
+                  6,
+                  10,
+                  11
+                ],
+                "reasons": [
+                  "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                  "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
+                  "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
+                  "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
+                  "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                  "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
+                ]
+              },
+              "after": {
+                "now": "2026-12-26T19:20:10.840385600",
+                "deadlineAt": "2026-12-26T21:20:10.691039",
+                "deadlineInMin": 120,
+                "feasible": true,
+                "makespanMin": 115,
+                "overMin": 0,
+                "items": [
+                  {
+                    "taskId": 7,
+                    "title": "程序 Demo",
+                    "role": "程序",
+                    "assigneeId": 2,
+                    "assigneeName": "李明",
+                    "skill": "程序",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 50,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T20:10:10"
+                  },
+                  {
+                    "taskId": 8,
+                    "title": "BGM 与音效",
+                    "role": "音乐",
+                    "assigneeId": 3,
+                    "assigneeName": "王芳",
+                    "skill": "音乐",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 40,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T20:00:10"
+                  },
+                  {
+                    "taskId": 9,
+                    "title": "关卡文案",
+                    "role": "策划",
+                    "assigneeId": 5,
+                    "assigneeName": "陈晨",
+                    "skill": "文案",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 0,
+                    "endMin": 30,
+                    "startAt": "2026-12-26T19:20:10",
+                    "endAt": "2026-12-26T19:50:10"
+                  },
+                  {
+                    "taskId": 6,
+                    "title": "素材绘制（主视觉）",
+                    "role": "美术",
+                    "assigneeId": 4,
+                    "assigneeName": "赵敏",
+                    "skill": "素材",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [],
+                    "startMin": 40,
+                    "endMin": 85,
+                    "startAt": "2026-12-26T20:00:10",
+                    "endAt": "2026-12-26T20:45:10"
+                  },
+                  {
+                    "taskId": 10,
+                    "title": "整合打包",
+                    "role": "策划",
+                    "assigneeId": 1,
+                    "assigneeName": "周柏至",
+                    "skill": "整合",
+                    "optional": false,
+                    "status": "TODO",
+                    "dependsOn": [
+                      6,
+                      7
+                    ],
+                    "startMin": 85,
+                    "endMin": 115,
+                    "startAt": "2026-12-26T20:45:10",
+                    "endAt": "2026-12-26T21:15:10"
+                  }
+                ],
+                "members": [
+                  {
+                    "id": 1,
+                    "nickname": "周柏至",
+                    "role": "策划",
+                    "skills": "策划,整合",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 30
+                  },
+                  {
+                    "id": 2,
+                    "nickname": "李明",
+                    "role": "程序",
+                    "skills": "程序",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 50
+                  },
+                  {
+                    "id": 3,
+                    "nickname": "王芳",
+                    "role": "音乐",
+                    "skills": "音乐",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 40
+                  },
+                  {
+                    "id": 4,
+                    "nickname": "赵敏",
+                    "role": "美术",
+                    "skills": "美术,素材",
+                    "blockedMin": 40,
+                    "blockedUntil": "2026-12-26T20:00:10.745786",
+                    "loadMin": 45
+                  },
+                  {
+                    "id": 5,
+                    "nickname": "陈晨",
+                    "role": "策划",
+                    "skills": "策划,文案",
+                    "blockedMin": 0,
+                    "blockedUntil": null,
+                    "loadMin": 30
+                  }
+                ],
+                "constraints": {
+                  "dependencySatisfied": true,
+                  "allDependenciesScheduled": true,
+                  "noSameMemberOverlap": true,
+                  "availabilityRespected": true,
+                  "deadlineMet": true
+                },
+                "criticalChain": [
+                  6,
+                  10
+                ],
+                "reasons": [
+                  "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
+                  "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
+                  "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
+                  "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                  "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 78,
+      "name": "重排后回读交付文件：展厅仍可查 6 个文件",
+      "endpoint": "GET /api/gallery",
+      "javaSource": "controller/GameJamController.java",
+      "handler": "GameJamController#gallery",
+      "request": {
+        "method": "GET",
+        "path": "/api/gallery",
+        "auth": "王芳（音乐）",
+        "headers": {
+          "X-Token": "<token>"
+        },
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "6 个交付文件仍可回读（排期变化不影响已交付文件）"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "id": 6,
+              "fileName": "场景背景-夜森林.png",
+              "fileType": "png",
+              "filePath": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+              "fileSize": 99131,
+              "note": "第2章场景",
+              "createdAt": "2026-12-26T19:20:10.178672",
+              "role": "美术",
+              "cardTitle": "场景背景图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 5,
+              "fileName": "主视觉-影子农场-旧版.jpg",
+              "fileType": "jpg",
+              "filePath": "/uploads/4d6a8e5a147742128f1e4ffb38162ba1.jpg",
+              "fileSize": 62688,
+              "note": "旧版草图",
+              "createdAt": "2026-12-26T19:20:10.13461",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 4,
+              "fileName": "主视觉-影子农场.png",
+              "fileType": "png",
+              "filePath": "/uploads/0305e2dd8883482baf4927db31d27a07.png",
+              "fileSize": 99131,
+              "note": "主视觉海报",
+              "createdAt": "2026-12-26T19:20:10.092085",
+              "role": "美术",
+              "cardTitle": "主视觉概念图",
+              "memberName": "赵敏"
+            },
+            {
+              "id": 3,
+              "fileName": "bgm-pack.zip",
+              "fileType": "zip",
+              "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+              "fileSize": 576,
+              "note": "白天/夜晚主题曲 + 音效",
+              "createdAt": "2026-12-26T19:20:10.04395",
+              "role": "音乐",
+              "cardTitle": "BGM 与音效包",
+              "memberName": "王芳"
+            },
+            {
+              "id": 2,
+              "fileName": "策划案-影子农场.docx",
+              "fileType": "docx",
+              "filePath": "/uploads/6cdda45bf73b4c309d935b83be22ebe6.docx",
+              "fileSize": 37123,
+              "note": "v1.0 完整策划案",
+              "createdAt": "2026-12-26T19:20:09.993984",
+              "role": "策划",
+              "cardTitle": "游戏策划案文档",
+              "memberName": "周柏至"
+            },
+            {
+              "id": 1,
+              "fileName": "gamejam-demo.zip",
+              "fileType": "zip",
+              "filePath": "/uploads/61e6b26098584ca4bf1126dc57791a3a.zip",
+              "fileSize": 576,
+              "note": "v0.1 可运行 Demo",
+              "createdAt": "2026-12-26T19:20:09.879386",
+              "role": "程序",
+              "cardTitle": "可运行 Demo 压缩包",
+              "memberName": "李明"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "failReason": ""
+    },
+    {
+      "id": 79,
+      "name": "已交付文件可下载回读（/uploads 静态映射）",
+      "endpoint": "GET /uploads/{file}",
+      "javaSource": "config/UploadConfig.java",
+      "handler": "静态资源映射",
+      "request": {
+        "method": "GET",
+        "path": "/uploads/a11249e652f5447c9d9dc557d57f9cde.png",
+        "auth": "周柏至（组长）",
+        "headers": {},
+        "body": null
+      },
+      "expected": {
+        "httpStatus": 200,
+        "assertion": "已交付文件通过 /uploads/** 可读取"
+      },
+      "actual": {
+        "httpStatus": 200,
+        "body": "binary 99131 bytes"
+      },
+      "pass": true,
+      "failReason": ""
+    }
+  ]
+}

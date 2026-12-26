@@ -1,0 +1,41 @@
+{
+  "id": 48,
+  "name": "音乐交付 zip：BGM 与音效包",
+  "endpoint": "POST /api/tasks/{id}/deliver",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/3/deliver",
+    "auth": "王芳（音乐）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "multipart": true,
+      "file": "bgm-pack.zip（576 bytes）",
+      "note": "白天/夜晚主题曲 + 音效"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，fileType=zip"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "taskCardId": 3,
+        "memberId": 3,
+        "fileName": "bgm-pack.zip",
+        "fileType": "zip",
+        "filePath": "/uploads/f45d0979eb9246278206cb0be418ef5c.zip",
+        "fileSize": 576,
+        "note": "白天/夜晚主题曲 + 音效",
+        "createdAt": "2026-12-26T19:20:10.0439495"
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

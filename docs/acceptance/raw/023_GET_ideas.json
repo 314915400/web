@@ -1,0 +1,80 @@
+{
+  "id": 23,
+  "name": "表态后查看列表：likes 与 myReaction 生效",
+  "endpoint": "GET /api/ideas",
+  "request": {
+    "method": "GET",
+    "path": "/api/ideas",
+    "auth": "李明（程序）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "李明的 myReaction=LIKE，该卡 likes=2"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 4,
+          "summary": "纸上王国：折纸解谜",
+          "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
+          "refImage": "",
+          "votes": 0,
+          "createdAt": "2026-12-26T19:20:08.884522",
+          "updatedAt": null,
+          "mine": false,
+          "commentCount": 0,
+          "likes": 0,
+          "myReaction": null
+        },
+        {
+          "id": 3,
+          "summary": "节拍花园：节奏养成",
+          "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
+          "refImage": "",
+          "votes": 0,
+          "createdAt": "2026-12-26T19:20:08.8601",
+          "updatedAt": null,
+          "mine": false,
+          "commentCount": 0,
+          "likes": 0,
+          "myReaction": null
+        },
+        {
+          "id": 2,
+          "summary": "像素地牢 Run：随机地牢跑酷",
+          "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
+          "refImage": "",
+          "votes": 0,
+          "createdAt": "2026-12-26T19:20:08.830902",
+          "updatedAt": null,
+          "mine": true,
+          "commentCount": 0,
+          "likes": 0,
+          "myReaction": null
+        },
+        {
+          "id": 1,
+          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+          "refImage": "",
+          "votes": 0,
+          "createdAt": "2026-12-26T19:20:08.795695",
+          "updatedAt": "2026-12-26T19:20:08.95154",
+          "mine": false,
+          "commentCount": 2,
+          "likes": 2,
+          "myReaction": "LIKE"
+        }
+      ]
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

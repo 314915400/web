@@ -1,0 +1,55 @@
+{
+  "id": 5,
+  "name": "组员加入并挑选职责：赵敏（美术，技能 美术,素材）",
+  "endpoint": "POST /api/team/join",
+  "request": {
+    "method": "POST",
+    "path": "/api/team/join",
+    "auth": "组员 赵敏",
+    "headers": {},
+    "body": {
+      "name": "第9组-影子农场",
+      "password": "jam2026",
+      "nickname": "赵敏",
+      "role": "美术",
+      "note": "原画 / 素材绘制（唯一会做素材）",
+      "skills": "美术,素材"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，member.role 与 skills 正确，返回 token"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "brainstorm",
+          "mainIdeaId": null,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.195076"
+        },
+        "member": {
+          "id": 4,
+          "teamId": 1,
+          "nickname": "赵敏",
+          "role": "美术",
+          "note": "原画 / 素材绘制（唯一会做素材）",
+          "anonCode": "A04",
+          "token": "<赵敏-token>",
+          "leader": false,
+          "skills": "美术,素材",
+          "blockedUntil": null,
+          "createdAt": "2026-12-26T19:20:08.6443144"
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

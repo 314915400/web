@@ -1,0 +1,33 @@
+{
+  "id": 21,
+  "name": "滑动表态：赵敏右滑喜欢（likes=2）",
+  "endpoint": "POST /api/ideas/{id}/react",
+  "request": {
+    "method": "POST",
+    "path": "/api/ideas/1/react",
+    "auth": "赵敏（美术）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "action": "LIKE"
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，likes=2"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "ideaId": 1,
+        "action": "LIKE",
+        "likes": 2
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

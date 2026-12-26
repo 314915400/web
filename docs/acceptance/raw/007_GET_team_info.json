@@ -1,0 +1,92 @@
+{
+  "id": 7,
+  "name": "查看小组信息（5 名成员，成员列表不泄露 token/anonCode）",
+  "endpoint": "GET /api/team/info",
+  "request": {
+    "method": "GET",
+    "path": "/api/team/info",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "members 共 5 人，每项含 nickname/role/skills，不含 token 与 anonCode"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "team": {
+          "id": 1,
+          "name": "第9组-影子农场",
+          "phase": "brainstorm",
+          "mainIdeaId": null,
+          "description": "48h GameJam · 主题「影子」",
+          "deadlineAt": null,
+          "createdAt": "2026-12-26T19:20:08.195076"
+        },
+        "members": [
+          {
+            "id": 1,
+            "nickname": "周柏至",
+            "role": "策划",
+            "note": "组长 / 玩法策划",
+            "leader": true,
+            "skills": "策划,整合"
+          },
+          {
+            "id": 2,
+            "nickname": "李明",
+            "role": "程序",
+            "note": "Unity / Java 程序",
+            "leader": false,
+            "skills": "程序"
+          },
+          {
+            "id": 3,
+            "nickname": "王芳",
+            "role": "音乐",
+            "note": "作曲 / 音效",
+            "leader": false,
+            "skills": "音乐"
+          },
+          {
+            "id": 4,
+            "nickname": "赵敏",
+            "role": "美术",
+            "note": "原画 / 素材绘制（唯一会做素材）",
+            "leader": false,
+            "skills": "美术,素材"
+          },
+          {
+            "id": 5,
+            "nickname": "陈晨",
+            "role": "策划",
+            "note": "关卡 / 文案",
+            "leader": false,
+            "skills": "策划,文案"
+          }
+        ],
+        "me": {
+          "id": 1,
+          "teamId": 1,
+          "nickname": "周柏至",
+          "role": "策划",
+          "note": "组长 / 玩法策划",
+          "anonCode": "A01",
+          "token": "<周柏至-token>",
+          "leader": true,
+          "skills": "策划,整合",
+          "blockedUntil": null,
+          "createdAt": "2026-12-26T19:20:08.330754"
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}
