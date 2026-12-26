@@ -22,23 +22,23 @@
       "data": {
         "byRole": {
           "策划": {
-            "accepted": 0,
             "total": 1,
+            "accepted": 0,
             "done": 1
           },
           "程序": {
-            "accepted": 1,
             "total": 1,
+            "accepted": 1,
             "done": 1
           },
           "音乐": {
-            "accepted": 1,
             "total": 1,
+            "accepted": 1,
             "done": 1
           },
           "美术": {
-            "accepted": 2,
             "total": 2,
+            "accepted": 2,
             "done": 2
           }
         },

@@ -4,7 +4,7 @@
   "endpoint": "GET /uploads/{file}",
   "request": {
     "method": "GET",
-    "path": "/uploads/4d9a65f9a06541e1a1cfa0f389b8299b.png",
+    "path": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
     "auth": "周柏至（组长）",
     "headers": {},
     "body": null
