@@ -1,5 +1,5 @@
 {
-  "id": 70,
+  "id": 71,
   "name": "主页面聚合：主创意 + 精选策划 docx + 美术背景",
   "endpoint": "GET /api/main",
   "request": {
@@ -28,14 +28,14 @@
           "description": "48h GameJam · 主题「影子」",
           "deadlineAt": null,
           "scheduleVersion": null,
-          "createdAt": "2026-12-26T20:39:05.758799"
+          "createdAt": "2026-12-31T14:21:25.596863"
         },
         "mainIdea": {
           "votes": 4,
-          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
-          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+          "id": 1,
           "refImage": "",
-          "id": 1
+          "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+          "summary": "影子农场：种植物长出影子，剪影变道具（已修订）"
         },
         "designDoc": {
           "id": 2,
@@ -43,14 +43,14 @@
           "memberId": 1,
           "fileName": "策划案-影子农场.docx",
           "fileType": "docx",
-          "filePath": "/uploads/4c500f7722af460f9a938289dcecb98f.docx",
+          "filePath": "/uploads/47d4b1ca19b741d2b8c1e1c81dd3148b.docx",
           "fileSize": 37123,
           "note": "v1.0 完整策划案",
           "reviewStatus": "PENDING",
           "reviewNote": null,
           "reviewedBy": null,
           "reviewedAt": null,
-          "createdAt": "2026-12-26T20:39:06.955002"
+          "createdAt": "2026-12-31T14:21:26.325364"
         },
         "artBackgrounds": [
           {
@@ -59,14 +59,14 @@
             "memberId": 4,
             "fileName": "主视觉-影子农场-v2.png",
             "fileType": "png",
-            "filePath": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
+            "filePath": "/uploads/b2e4fa96ff21408882feecc761549226.png",
             "fileSize": 99131,
             "note": "按验收意见放大主角后重新交付",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "主角占比已按 16:9 放大，通过",
             "reviewedBy": 1,
-            "reviewedAt": "2026-12-26T20:39:07.332235",
-            "createdAt": "2026-12-26T20:39:07.305664"
+            "reviewedAt": "2026-12-31T14:21:26.806879",
+            "createdAt": "2026-12-31T14:21:26.616691"
           },
           {
             "id": 6,
@@ -74,14 +74,14 @@
             "memberId": 4,
             "fileName": "场景背景-夜森林.png",
             "fileType": "png",
-            "filePath": "/uploads/385d2d1c47a94485887ee5a0ba220302.png",
+            "filePath": "/uploads/31f1ee555214421e82ca5e44addb791a.png",
             "fileSize": 99131,
             "note": "第2章场景",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "场景背景符合规格",
             "reviewedBy": 1,
-            "reviewedAt": "2026-12-26T20:39:07.353066",
-            "createdAt": "2026-12-26T20:39:07.136504"
+            "reviewedAt": "2026-12-31T14:21:26.929421",
+            "createdAt": "2026-12-31T14:21:26.44948"
           },
           {
             "id": 4,
@@ -89,21 +89,21 @@
             "memberId": 4,
             "fileName": "主视觉-影子农场.png",
             "fileType": "png",
-            "filePath": "/uploads/d461b6553d234ffdbfc16d677a914e8c.png",
+            "filePath": "/uploads/1011bcd8873d40c9a88de702dd767cd5.png",
             "fileSize": 99131,
             "note": "主视觉海报",
             "reviewStatus": "REJECTED",
             "reviewNote": "主视觉里主角占比太小，请按 16:9 放大主角后重新出一版",
             "reviewedBy": 1,
-            "reviewedAt": "2026-12-26T20:39:07.251167",
-            "createdAt": "2026-12-26T20:39:07.044637"
+            "reviewedAt": "2026-12-31T14:21:26.523185",
+            "createdAt": "2026-12-31T14:21:26.387068"
           }
         ],
         "stats": {
           "votes": 5,
-          "members": 5,
+          "ideas": 4,
           "tasks": 5,
-          "ideas": 4
+          "members": 5
         }
       }
     }

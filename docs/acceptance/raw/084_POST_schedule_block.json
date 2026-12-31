@@ -1,5 +1,5 @@
 {
-  "id": 82,
+  "id": 84,
   "name": "模拟延期：唯一会做素材的赵敏暂不可用 40 分钟",
   "endpoint": "POST /api/schedule/block",
   "request": {
@@ -27,7 +27,7 @@
         "memberId": 4,
         "nickname": "赵敏",
         "skills": "美术,素材",
-        "blockedUntil": "2026-12-26T21:19:07.8730458",
+        "blockedUntil": "2026-12-31T15:01:27.2846143",
         "blockedMin": 40,
         "reason": "美术延期 40 分钟",
         "version": 9

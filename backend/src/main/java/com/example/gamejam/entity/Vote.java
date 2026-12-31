@@ -5,9 +5,10 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
-/** 投票记录：memberId + ideaId 唯一约束，保证一人一票不重复 */
+/** 投票记录：memberId + ideaId 唯一约束，保证一人一票不重复（并发重复提交由数据库唯一约束兜底） */
 @Entity
-@Table(name = "gj_vote")
+@Table(name = "gj_vote",
+       uniqueConstraints = @UniqueConstraint(name = "uk_vote_member_idea", columnNames = {"member_id", "idea_id"}))
 @EntityListeners(AuditingEntityListener.class)
 public class Vote {
     public Vote() {}

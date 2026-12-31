@@ -1,10 +1,10 @@
 {
-  "id": 94,
+  "id": 96,
   "name": "已交付文件可下载回读（/uploads 静态映射）",
   "endpoint": "GET /uploads/{file}",
   "request": {
     "method": "GET",
-    "path": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
+    "path": "/uploads/b2e4fa96ff21408882feecc761549226.png",
     "auth": "周柏至（组长）",
     "headers": {},
     "body": null

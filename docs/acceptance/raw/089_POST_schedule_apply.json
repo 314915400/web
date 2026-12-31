@@ -1,6 +1,6 @@
 {
   "id": 89,
-  "name": "并发冲突保护：旧页面用过期的 expectedVersion 再确认 → HTTP 409",
+  "name": "确认应用缺少排期版本被拒",
   "endpoint": "POST /api/schedule/apply",
   "request": {
     "method": "POST",
@@ -11,21 +11,18 @@
     },
     "body": {
       "option": "reduce",
-      "note": "旧页面上的确认（应被冲突拦下）",
-      "expectedVersion": 9
+      "note": "没带 expectedVersion"
     }
   },
   "expected": {
-    "httpStatus": 409,
-    "assertion": "HTTP 409，code=SCHEDULE_VERSION_CONFLICT，currentVersion=V+1，message 含「排期已被更新」"
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「缺少 expectedVersion」"
   },
   "actual": {
-    "httpStatus": 409,
+    "httpStatus": 400,
     "body": {
       "success": false,
-      "code": "SCHEDULE_VERSION_CONFLICT",
-      "message": "排期已被更新（你基于版本 9，当前版本 10），请刷新排期后重试",
-      "currentVersion": 10
+      "message": "缺少 expectedVersion（排期版本）：请先 GET /api/schedule 或 /api/schedule/replan 获取最新排期再确认"
     }
   },
   "pass": true,

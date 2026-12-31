@@ -424,7 +424,10 @@
 
   // ---------- 主页面 ----------
   function loadMainPage(){
-    return api('/main').then(function(d){
+    return Promise.all([api('/main'), api('/team/info').catch(function(){return null;})]).then(function(res){
+      var d=res[0];
+      if(res[1]&&res[1].members) state.members=res[1].members;   // 海报需要成员列表
+      state.mainData=d;   // 项目海报导出使用
       var main=d.mainIdea;
       document.getElementById('mainHero').innerHTML=
         '<span class="badge bg-warning text-dark mb-2">主创意</span>'
@@ -454,20 +457,68 @@
   }
 
   // ---------- 统计：ECharts + Canvas ----------
+  function renderHealth(h){
+    var el=document.getElementById('healthCard'); if(!el) return;
+    var gradeClass = {'优秀':'excellent','良好':'good','需关注':'warn','风险较高':'bad'}[h.grade]||'good';
+    var b=h.breakdown||{};
+    var rows=[['交付完成',b.delivery,30],['验收通过',b.acceptance,25],['排期可行',b.schedule,25],['团队均衡',b.balance,10],['决策完成',b.decision,10]];
+    el.innerHTML='<h2 class="h6 page-title mb-2">项目健康度（后端实时计算）</h2>'
+      +'<div class="health-top"><div><span class="health-score">'+h.score+'<small>/ 100</small></span></div>'
+      +'<span class="health-grade '+gradeClass+'">'+esc(h.grade)+'</span></div>'
+      +'<p class="health-note">评分口径：交付完成 30 + 验收通过 25 + 排期可行 25 + 团队均衡 10 + 决策完成 10，全部根据数据库与排期实算，不写死。</p>'
+      +'<div class="health-bars">'+rows.map(function(r){
+          var pct=Math.max(0,Math.min(100,Math.round((r[1]||0)/r[2]*100)));
+          return '<div class="hb-row"><span>'+r[0]+'</span><div class="hb-track"><div class="hb-fill" style="width:'+pct+'%"></div></div><b>'+r[1]+'/'+r[2]+'</b></div>';
+        }).join('')+'</div>';
+  }
+  function renderRisks(h){
+    var el=document.getElementById('riskList'); if(!el) return;
+    var lv={high:'高',medium:'中',low:'低'};
+    var list=h.risks||[];
+    el.innerHTML=list.map(function(r){
+      return '<div class="risk-item '+esc(r.level)+'"><span class="risk-dot"></span><div style="flex:1"><b>'+esc(r.title)+'</b><p>'+esc(r.detail||'')+'</p></div><span class="risk-level">'+(lv[r.level]||'低')+'</span></div>';
+    }).join('')||'<div class="text-secondary">暂无风险</div>';
+  }
   function loadStats(){
     return api('/stats').then(function(d){
       var r=d.byRole, roles=Object.keys(r);
-      var rc=echarts.init(document.getElementById('roleChart'));
+      var rc=echarts.getInstanceByDom(document.getElementById('roleChart'))||echarts.init(document.getElementById('roleChart'));
       rc.setOption({tooltip:{trigger:'axis'},legend:{data:['要求卡总数','已交付','验收通过']},
         xAxis:{type:'category',data:roles},yAxis:{type:'value'},
         series:[{name:'要求卡总数',type:'bar',data:roles.map(function(x){return r[x].total;}),itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]}},
                 {name:'已交付',type:'bar',data:roles.map(function(x){return r[x].done;}),itemStyle:{color:'#F5B301',borderRadius:[6,6,0,0]}},
-                {name:'验收通过',type:'bar',data:roles.map(function(x){return r[x].accepted||0;}),itemStyle:{color:'#22C55E',borderRadius:[6,6,0,0]}}]});
-      var vc=echarts.init(document.getElementById('voteChart'));
-      vc.setOption({tooltip:{trigger:'axis'},grid:{left:'14%',right:'6%',bottom:'16%',top:'10%'},
-        xAxis:{type:'category',data:d.ideaLabels,axisLabel:{interval:0,fontSize:10,color:'#6D28D9'}},
-        yAxis:{type:'value'},series:[{type:'bar',data:d.ideaVotes,barWidth:'45%',
-          itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:'#F5B301',fontWeight:'bold'}}]});
+                {name:'验收通过',type:'bar',data:roles.map(function(x){return r[x].accepted||0;}),itemStyle:{color:'#22C55E',borderRadius:[6,6,0,0]}}]},true);
+      var vc=echarts.getInstanceByDom(document.getElementById('voteChart'))||echarts.init(document.getElementById('voteChart'));
+      var vRaw=(d.ideaLabels||[]).map(function(s,i){return {name:s,votes:(d.ideaVotes||[])[i]||0};}).sort(function(a,b){return a.votes-b.votes;});
+      vc.setOption({tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){var p=ps[0];return esc(vRaw[p.dataIndex].name)+'<br>得票：<b>'+p.value+'</b> 票';}},
+        grid:{left:10,right:38,top:8,bottom:8,containLabel:true},
+        xAxis:{type:'value',minInterval:1,splitLine:{lineStyle:{color:'#F0EBFA'}},axisLabel:{fontSize:10,color:'#9A90B8'}},
+        yAxis:{type:'category',data:vRaw.map(function(x){return x.name.length>9?x.name.slice(0,9)+'…':x.name;}),axisLabel:{fontSize:11,color:'#5B4B86'}},
+        series:[{type:'bar',data:vRaw.map(function(x){return x.votes;}),barMaxWidth:16,itemStyle:{color:'#7C3AED',borderRadius:[0,6,6,0]},label:{show:true,position:'right',color:'#F5B301',fontWeight:'bold'}}]},true);
+      // 交付验收状态分布（环形图）
+      var rd=d.reviewDist||{};
+      var pie=echarts.getInstanceByDom(document.getElementById('reviewChart'))||echarts.init(document.getElementById('reviewChart'));
+      pie.setOption({tooltip:{trigger:'item',formatter:'{b}：{c} 个（{d}%）'},
+        legend:{bottom:0,itemWidth:12,itemHeight:8,textStyle:{fontSize:11,color:'#5B4B86'}},
+        series:[{type:'pie',radius:['46%','72%'],center:['50%','44%'],avoidLabelOverlap:true,
+          label:{formatter:'{b}\n{c}',fontSize:11,color:'#4B3F6B'},
+          data:[{name:'已通过',value:rd.accepted||0,itemStyle:{color:'#22C55E'}},
+                {name:'待验收',value:rd.pending||0,itemStyle:{color:'#F5B301'}},
+                {name:'已打回',value:rd.rejected||0,itemStyle:{color:'#e11d48'}}]}]},true);
+      // 成员贡献：交付数 / 验收通过 柱 + 排期工时折线
+      var mc=d.memberContrib||[];
+      var bar=echarts.getInstanceByDom(document.getElementById('memberChart'))||echarts.init(document.getElementById('memberChart'));
+      bar.setOption({tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+        legend:{data:['交付数','验收通过','排期工时(分)'],bottom:0,itemWidth:12,itemHeight:8,textStyle:{fontSize:11,color:'#5B4B86'}},
+        grid:{left:8,right:12,top:24,bottom:34,containLabel:true},
+        xAxis:{type:'category',data:mc.map(function(x){return x.nickname;}),axisLabel:{fontSize:11,color:'#5B4B86'}},
+        yAxis:[{type:'value',minInterval:1,splitLine:{lineStyle:{color:'#F0EBFA'}}},{type:'value',splitLine:{show:false}}],
+        series:[
+          {name:'交付数',type:'bar',data:mc.map(function(x){return x.deliveries;}),barMaxWidth:18,itemStyle:{color:'#7C3AED',borderRadius:[6,6,0,0]}},
+          {name:'验收通过',type:'bar',data:mc.map(function(x){return x.accepted;}),barMaxWidth:18,itemStyle:{color:'#F5B301',borderRadius:[6,6,0,0]}},
+          {name:'排期工时(分)',type:'line',yAxisIndex:1,data:mc.map(function(x){return x.loadMin||0;}),smooth:true,symbolSize:7,lineStyle:{color:'#22C55E',width:2.5},itemStyle:{color:'#22C55E'}}
+        ]},true);
+      if(d.health){ renderHealth(d.health); renderRisks(d.health); }
       // Canvas 装饰：紫黄流动粒子（第11/12周 Canvas 工具复用）
       var cv=document.getElementById('fxCanvas'),ctx=cv.getContext('2d');
       var w=cv.width=cv.clientWidth*2,h=cv.height=cv.clientHeight*2;ctx.scale(2,2);
@@ -528,10 +579,13 @@
     var dl=d.deadlineInMin==null?null:Math.min(100,(d.deadlineInMin/scale)*100);
     document.getElementById('schTimeline').innerHTML=d.items.length?d.items.map(function(it){
       var left=it.startMin/scale*100, w=Math.max(2,(it.endMin-it.startMin)/scale*100);
-      return '<div class="sch-row"><div class="sch-label"><b>'+esc(it.title)+'</b> <span class="role-tag '+esc(it.role)+'">'+esc(it.role)+'</span>'
+      var slackTxt = (it.slackMin!=null) ? (it.slackMin>0
+          ? '<span class="sch-slack">浮动 '+it.slackMin+' 分</span>'
+          : '<span class="sch-slack zero">关键任务 · 浮动 0</span>') : '';
+      return '<div class="sch-row"><div class="sch-label"><b>'+esc(it.title)+'</b> <span class="role-tag '+esc(it.role)+'">'+esc(it.role)+'</span>'+slackTxt
         +'<span class="small text-secondary">'+esc(it.assigneeName)+(it.optional?' · 可选':'')+((it.dependsOn&&it.dependsOn.length)?' · 前置 '+it.dependsOn.length+' 项':'')+'</span></div>'
         +'<div class="sch-track">'+(dl!=null?'<i class="sch-dl" style="left:'+dl+'%"></i>':'')
-        +'<div class="sch-bar '+roleBarClass(it.role)+'" style="left:'+left+'%;width:'+w+'%"><span>'+it.startMin+'–'+it.endMin+' 分</span></div></div></div>';
+        +'<div class="sch-bar '+roleBarClass(it.role)+(it.critical?' critical':'')+'" style="left:'+left+'%;width:'+w+'%"><span>'+it.startMin+'–'+it.endMin+' 分</span></div></div></div>';
     }).join(''):'<div class="text-secondary small">还没有排期任务：创建要求卡时指定负责人/预计工时（在「待办交付」或 API 里），即可进入排期。</div>';
   }
   function renderSchOptions(){
@@ -602,6 +656,92 @@
       toast('已导出项目档案（GameJam-项目档案.json）');
     }).catch(fail);
   };
+  var posterBtn=document.getElementById('posterBtn');
+  if(posterBtn) posterBtn.onclick=exportPoster;
+
+
+  // ---------- 项目海报导出（Canvas 2D 绘制 → PNG） ----------
+  function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+    var line='',lines=0;
+    for(var i=0;i<text.length;i++){
+      var test=line+text[i];
+      if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,y); line=text[i]; y+=lineH; lines++; if(lines>=maxLines) return y; }
+      else line=test;
+    }
+    if(line){ ctx.fillText(line,x,y); y+=lineH; }
+    return y;
+  }
+  function exportPoster(){
+    var d=state.mainData;
+    if(!d){ toast('请先进入「主页面」加载项目数据',true); return; }
+    var W=1200,H=1600, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    var g=cv.getContext('2d');
+    // 背景：紫→深紫渐变 + 金色光斑
+    var bg=g.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#2E1065'); bg.addColorStop(.55,'#4C1D95'); bg.addColorStop(1,'#1E0A45');
+    g.fillStyle=bg; g.fillRect(0,0,W,H);
+    var glow=g.createRadialGradient(W*0.85,H*0.08,10,W*0.85,H*0.08,420); glow.addColorStop(0,'rgba(245,179,1,.35)'); glow.addColorStop(1,'rgba(245,179,1,0)');
+    g.fillStyle=glow; g.fillRect(0,0,W,H);
+    g.strokeStyle='rgba(255,255,255,.08)'; g.lineWidth=2;
+    for(var gi=0;gi<14;gi++){ g.beginPath(); g.arc(W-120,H*0.1, 60+gi*46, 0, Math.PI*2); g.stroke(); }
+    // 顶部品牌
+    g.fillStyle='#F5B301'; g.font='900 30px "Microsoft YaHei",sans-serif'; g.fillText('GAMEJAM 交付系统',70,96);
+    g.fillStyle='rgba(255,255,255,.72)'; g.font='500 22px "Microsoft YaHei",sans-serif'; g.fillText('项目回顾海报 · Project Retrospective',70,136);
+    g.textAlign='right'; g.fillStyle='#FCD34D'; g.font='800 26px "Microsoft YaHei",sans-serif';
+    g.fillText((d.team&&d.team.name)||'GameJam 小组',W-70,96);
+    g.textAlign='left';
+    g.strokeStyle='rgba(245,179,1,.55)'; g.lineWidth=3; g.beginPath(); g.moveTo(70,166); g.lineTo(W-70,166); g.stroke();
+    // 主创意卡
+    g.fillStyle='rgba(255,255,255,.07)'; g.fillRect(70,206,W-140,430);
+    g.strokeStyle='rgba(245,179,1,.45)'; g.lineWidth=2; g.strokeRect(70,206,W-140,430);
+    g.fillStyle='#F5B301'; g.font='700 22px "Microsoft YaHei",sans-serif'; g.fillText('🏆 主创意',100,254);
+    var main=d.mainIdea;
+    g.fillStyle='#FFFFFF'; g.font='900 46px "Microsoft YaHei",sans-serif';
+    var y=wrapText(g, main?main.summary:'尚未投票确定主创意',100,325,W-200,62,3);
+    g.fillStyle='rgba(255,255,255,.82)'; g.font='400 24px "Microsoft YaHei",sans-serif';
+    // 主创意详情截断
+    var detail=(main&&main.detail)?main.detail:'';
+    if(detail.length>150) detail=detail.slice(0,150)+'…';
+    wrapText(g, detail, 100, y+18, W-200, 38, 6);
+    // 数据指标 5 块
+    var st=d.stats||{};
+    var tiles=[['成员',st.members||0],['创意卡',st.ideas||0],['投票',st.votes||0],['要求卡',st.tasks||0],['美术背景',(d.artBackgrounds||[]).length]];
+    var tw=(W-140-40)/5, ty=690;
+    for(var ti=0;ti<tiles.length;ti++){
+      var tx=70+ti*(tw+10);
+      g.fillStyle='rgba(255,255,255,.1)'; g.fillRect(tx,ty,tw,130);
+      g.fillStyle='#FCD34D'; g.font='900 46px "Microsoft YaHei",sans-serif'; g.fillText(String(tiles[ti][1]),tx+22,ty+72);
+      g.fillStyle='rgba(255,255,255,.75)'; g.font='600 20px "Microsoft YaHei",sans-serif'; g.fillText(tiles[ti][0],tx+22,ty+108);
+    }
+    // 成员分工
+    g.fillStyle='#FFFFFF'; g.font='800 28px "Microsoft YaHei",sans-serif'; g.fillText('小组成员与职责',70,900);
+    var members=(state.members&&state.members.length?state.members:[]);
+    var my=946;
+    for(var mi=0;mi<Math.min(members.length,6);mi++){
+      var m=members[mi];
+      g.fillStyle='rgba(255,255,255,.10)'; g.fillRect(70,my,W-140,64);
+      g.fillStyle='#FCD34D'; g.beginPath(); g.arc(108,my+32,22,0,Math.PI*2); g.fill();
+      g.fillStyle='#3B2A00'; g.font='900 22px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.fillText(String(m.nickname||'?').slice(0,1),108,my+40); g.textAlign='left';
+      g.fillStyle='#FFFFFF'; g.font='800 24px "Microsoft YaHei",sans-serif'; g.fillText(m.nickname||'',144,my+40);
+      g.fillStyle='rgba(255,255,255,.72)'; g.font='500 20px "Microsoft YaHei",sans-serif';
+      g.fillText((m.role||'')+(m.leader?' · 组长':'')+'   '+(m.note||'').slice(0,26), 290, my+40);
+      my+=76;
+    }
+    if(!members.length){ my=946; }
+    // 底部：交付物 + 页脚
+    g.fillStyle='rgba(255,255,255,.08)'; g.fillRect(70,my+18,W-140,150);
+    g.fillStyle='#FCD34D'; g.font='800 24px "Microsoft YaHei",sans-serif'; g.fillText('已交付物',96,my+62);
+    g.fillStyle='rgba(255,255,255,.8)'; g.font='400 21px "Microsoft YaHei",sans-serif';
+    var delivTxt='精选策划文档：'+(d.designDoc?d.designDoc.fileName:'未选择')+'   ·   美术背景图：'+((d.artBackgrounds||[]).length)+' 张';
+    wrapText(g,delivTxt,96,my+100,W-200,32,2);
+    g.fillStyle='rgba(255,255,255,.5)'; g.font='500 20px "Microsoft YaHei",sans-serif';
+    g.fillText('由 GameJam 交付系统自动生成 · '+new Date().toLocaleDateString('zh-CN'),70,H-50);
+    window.__posterCanvas = cv;   // 调试/验收：可把海报画布导出为 PNG
+    cv.toBlob(function(blob){
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='GameJam-项目海报.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+      toast('项目海报已生成：GameJam-项目海报.png');
+    },'image/png');
+  }
 
   // ---------- 通知 ----------
   function refreshNotifBadge(){

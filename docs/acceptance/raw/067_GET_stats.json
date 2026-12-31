@@ -1,0 +1,167 @@
+{
+  "id": 67,
+  "name": "二轮优化：项目健康度 / 验收分布 / 成员贡献（一屏看懂项目状态）",
+  "endpoint": "GET /api/stats",
+  "request": {
+    "method": "GET",
+    "path": "/api/stats",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": null
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "reviewDist 统计 7 个交付（待验收2/通过4/打回1）；memberContrib 5 人含交付数/排期工时；health 含 score、grade、5 项 breakdown、risks 预警"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "byRole": {
+          "策划": {
+            "total": 1,
+            "done": 1,
+            "accepted": 0
+          },
+          "程序": {
+            "total": 1,
+            "done": 1,
+            "accepted": 1
+          },
+          "音乐": {
+            "total": 1,
+            "done": 1,
+            "accepted": 1
+          },
+          "美术": {
+            "total": 2,
+            "done": 2,
+            "accepted": 2
+          }
+        },
+        "ideaLabels": [
+          "影子农场：种植物长出影子，剪影变道具（已修订）",
+          "像素地牢 Run：随机地牢跑酷",
+          "节拍花园：节奏养成",
+          "纸上王国：折纸解谜"
+        ],
+        "ideaVotes": [
+          4,
+          1,
+          0,
+          0
+        ],
+        "unread": 10,
+        "reviewDist": {
+          "pending": 2,
+          "accepted": 4,
+          "rejected": 1,
+          "total": 7
+        },
+        "memberContrib": [
+          {
+            "id": 1,
+            "nickname": "周柏至",
+            "role": "策划",
+            "leader": true,
+            "deliveries": 1,
+            "accepted": 0,
+            "rejected": 0,
+            "pending": 1,
+            "tasks": 0,
+            "estimateMin": 0,
+            "loadMin": 0
+          },
+          {
+            "id": 2,
+            "nickname": "李明",
+            "role": "程序",
+            "leader": false,
+            "deliveries": 1,
+            "accepted": 1,
+            "rejected": 0,
+            "pending": 0,
+            "tasks": 0,
+            "estimateMin": 0,
+            "loadMin": 0
+          },
+          {
+            "id": 3,
+            "nickname": "王芳",
+            "role": "音乐",
+            "leader": false,
+            "deliveries": 1,
+            "accepted": 1,
+            "rejected": 0,
+            "pending": 0,
+            "tasks": 0,
+            "estimateMin": 0,
+            "loadMin": 0
+          },
+          {
+            "id": 4,
+            "nickname": "赵敏",
+            "role": "美术",
+            "leader": false,
+            "deliveries": 4,
+            "accepted": 2,
+            "rejected": 1,
+            "pending": 1,
+            "tasks": 0,
+            "estimateMin": 0,
+            "loadMin": 0
+          },
+          {
+            "id": 5,
+            "nickname": "陈晨",
+            "role": "策划",
+            "leader": false,
+            "deliveries": 0,
+            "accepted": 0,
+            "rejected": 0,
+            "pending": 0,
+            "tasks": 0,
+            "estimateMin": 0,
+            "loadMin": 0
+          }
+        ],
+        "health": {
+          "score": 85,
+          "grade": "优秀",
+          "breakdown": {
+            "delivery": 30,
+            "acceptance": 20,
+            "schedule": 15,
+            "balance": 10,
+            "decision": 10
+          },
+          "risks": [
+            {
+              "level": "high",
+              "type": "rework",
+              "title": "有 1 个交付被打回，等待返工重交",
+              "detail": "通知交付人按打回意见重新交付；打回的任务卡已回到待办（TODO）"
+            },
+            {
+              "level": "medium",
+              "type": "review",
+              "title": "有 2 个交付等待验收",
+              "detail": "组长或要求卡创建者请到「职责展厅」通过或打回（打回需填写原因）"
+            },
+            {
+              "level": "medium",
+              "type": "no-schedule",
+              "title": "还没有任务纳入限时排期",
+              "detail": "发布要求卡时展开「排期设置」并指定负责人与预计工时，才能进入排期与重排"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

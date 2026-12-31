@@ -1,6 +1,6 @@
 {
   "id": 74,
-  "name": "创建排期任务：关卡文案（策划 · 预计 30 分钟）",
+  "name": "创建排期任务：BGM 与音效（音乐 · 预计 40 分钟）",
   "endpoint": "POST /api/tasks",
   "request": {
     "method": "POST",
@@ -10,14 +10,14 @@
       "X-Token": "<token>"
     },
     "body": {
-      "role": "策划",
-      "title": "关卡文案",
-      "params": "关卡表 + 文案说明",
-      "allowedTypes": "docx",
-      "skill": "文案",
-      "assigneeId": 5,
-      "estimateMin": 30,
-      "minEstimateMin": 20,
+      "role": "音乐",
+      "title": "BGM 与音效",
+      "params": "白天/夜晚主题曲 + 音效",
+      "allowedTypes": "zip",
+      "skill": "音乐",
+      "assigneeId": 3,
+      "estimateMin": 40,
+      "minEstimateMin": 30,
       "optional": false
     }
   },
@@ -30,20 +30,20 @@
     "body": {
       "success": true,
       "data": {
-        "id": 9,
+        "id": 8,
         "teamId": 1,
-        "role": "策划",
-        "title": "关卡文案",
-        "params": "关卡表 + 文案说明",
+        "role": "音乐",
+        "title": "BGM 与音效",
+        "params": "白天/夜晚主题曲 + 音效",
         "creatorId": 1,
-        "allowedTypes": "docx",
+        "allowedTypes": "zip",
         "status": "TODO",
-        "assigneeId": 5,
-        "estimateMin": 30,
-        "minEstimateMin": 20,
+        "assigneeId": 3,
+        "estimateMin": 40,
+        "minEstimateMin": 30,
         "optional": false,
-        "skill": "文案",
-        "createdAt": "2026-12-26T20:39:07.6935132"
+        "skill": "音乐",
+        "createdAt": "2026-12-31T14:21:27.1639511"
       }
     }
   },

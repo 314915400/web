@@ -1,5 +1,5 @@
 {
-  "id": 92,
+  "id": 94,
   "name": "导出项目档案：团队/成员/创意/交付/排期/决策 全量快照",
   "endpoint": "GET /api/export",
   "request": {
@@ -21,16 +21,16 @@
       "success": true,
       "data": {
         "format": "gamejam-archive-v1",
-        "exportedAt": "2026-12-26T20:39:08.047681",
+        "exportedAt": "2026-12-31T14:21:27.375487700",
         "team": {
           "id": 1,
           "name": "第9组-影子农场",
           "phase": "delivery",
           "description": "48h GameJam · 主题「影子」",
           "mainIdeaId": 1,
-          "deadlineAt": "2026-12-26T22:39:07.832336",
+          "deadlineAt": "2026-12-31T16:21:27.254022",
           "scheduleVersion": 10,
-          "createdAt": "2026-12-26T20:39:05.758799"
+          "createdAt": "2026-12-31T14:21:25.596863"
         },
         "members": [
           {
@@ -81,7 +81,7 @@
             "detail": "把现实场景折成纸模来解谜，手工艺质感 + 光影机关。",
             "refImage": "",
             "votes": 0,
-            "createdAt": "2026-12-26T20:39:06.180218",
+            "createdAt": "2026-12-31T14:21:25.803405",
             "updatedAt": null,
             "mine": false,
             "commentCount": 0,
@@ -94,7 +94,7 @@
             "detail": "跟着 BGM 的节拍点击，花开得越准长得越快。",
             "refImage": "",
             "votes": 0,
-            "createdAt": "2026-12-26T20:39:06.164235",
+            "createdAt": "2026-12-31T14:21:25.787002",
             "updatedAt": null,
             "mine": false,
             "commentCount": 0,
@@ -107,7 +107,7 @@
             "detail": "每局随机生成地牢，收集影子碎片升级技能，越跑越快。",
             "refImage": "",
             "votes": 1,
-            "createdAt": "2026-12-26T20:39:06.145941",
+            "createdAt": "2026-12-31T14:21:25.769444",
             "updatedAt": null,
             "mine": false,
             "commentCount": 0,
@@ -120,8 +120,8 @@
             "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
             "refImage": "",
             "votes": 4,
-            "createdAt": "2026-12-26T20:39:06.123117",
-            "updatedAt": "2026-12-26T20:39:06.22095",
+            "createdAt": "2026-12-31T14:21:25.747201",
+            "updatedAt": "2026-12-31T14:21:25.828515",
             "mine": true,
             "commentCount": 2,
             "likes": 2,
@@ -136,7 +136,7 @@
             "params": "提交演示视频（可选，可放弃）",
             "allowedTypes": "zip",
             "status": "DROPPED",
-            "createdAt": "2026-12-26T20:39:07.765699",
+            "createdAt": "2026-12-31T14:21:27.217312",
             "deliveries": [],
             "myTodo": true
           },
@@ -147,7 +147,7 @@
             "params": "整合素材、程序、音乐、文案并打包",
             "allowedTypes": "zip",
             "status": "TODO",
-            "createdAt": "2026-12-26T20:39:07.715346",
+            "createdAt": "2026-12-31T14:21:27.19732",
             "deliveries": [],
             "myTodo": true
           },
@@ -158,7 +158,7 @@
             "params": "关卡表 + 文案说明",
             "allowedTypes": "docx",
             "status": "TODO",
-            "createdAt": "2026-12-26T20:39:07.693513",
+            "createdAt": "2026-12-31T14:21:27.180334",
             "deliveries": [],
             "myTodo": true
           },
@@ -169,7 +169,7 @@
             "params": "白天/夜晚主题曲 + 音效",
             "allowedTypes": "zip",
             "status": "TODO",
-            "createdAt": "2026-12-26T20:39:07.669174",
+            "createdAt": "2026-12-31T14:21:27.163951",
             "deliveries": [],
             "myTodo": false
           },
@@ -180,7 +180,7 @@
             "params": "可运行 Demo 打包",
             "allowedTypes": "zip",
             "status": "TODO",
-            "createdAt": "2026-12-26T20:39:07.646843",
+            "createdAt": "2026-12-31T14:21:27.146445",
             "deliveries": [],
             "myTodo": false
           },
@@ -191,7 +191,7 @@
             "params": "主视觉 1200×675 png",
             "allowedTypes": "png",
             "status": "TODO",
-            "createdAt": "2026-12-26T20:39:07.623129",
+            "createdAt": "2026-12-31T14:21:27.128997",
             "deliveries": [],
             "myTodo": false
           },
@@ -202,7 +202,7 @@
             "params": "夜森林 / 玻璃海，png 1024×576",
             "allowedTypes": "png",
             "status": "DONE",
-            "createdAt": "2026-12-26T20:39:06.763985",
+            "createdAt": "2026-12-31T14:21:26.220232",
             "deliveries": [
               {
                 "id": 6,
@@ -210,14 +210,14 @@
                 "memberId": 4,
                 "fileName": "场景背景-夜森林.png",
                 "fileType": "png",
-                "filePath": "/uploads/385d2d1c47a94485887ee5a0ba220302.png",
+                "filePath": "/uploads/31f1ee555214421e82ca5e44addb791a.png",
                 "fileSize": 99131,
                 "note": "第2章场景",
                 "reviewStatus": "ACCEPTED",
                 "reviewNote": "场景背景符合规格",
                 "reviewedBy": 1,
-                "reviewedAt": "2026-12-26T20:39:07.353066",
-                "createdAt": "2026-12-26T20:39:07.136504"
+                "reviewedAt": "2026-12-31T14:21:26.929421",
+                "createdAt": "2026-12-31T14:21:26.44948"
               }
             ],
             "myTodo": false
@@ -229,7 +229,7 @@
             "params": "1200×675，png 或 jpg",
             "allowedTypes": "png,jpg",
             "status": "DONE",
-            "createdAt": "2026-12-26T20:39:06.744678",
+            "createdAt": "2026-12-31T14:21:26.206161",
             "deliveries": [
               {
                 "id": 7,
@@ -237,14 +237,14 @@
                 "memberId": 4,
                 "fileName": "主视觉-影子农场-v2.png",
                 "fileType": "png",
-                "filePath": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
+                "filePath": "/uploads/b2e4fa96ff21408882feecc761549226.png",
                 "fileSize": 99131,
                 "note": "按验收意见放大主角后重新交付",
                 "reviewStatus": "ACCEPTED",
                 "reviewNote": "主角占比已按 16:9 放大，通过",
                 "reviewedBy": 1,
-                "reviewedAt": "2026-12-26T20:39:07.332235",
-                "createdAt": "2026-12-26T20:39:07.305664"
+                "reviewedAt": "2026-12-31T14:21:26.806879",
+                "createdAt": "2026-12-31T14:21:26.616691"
               },
               {
                 "id": 5,
@@ -252,14 +252,14 @@
                 "memberId": 4,
                 "fileName": "主视觉-影子农场-旧版.jpg",
                 "fileType": "jpg",
-                "filePath": "/uploads/72f978fa27fc48308268a4cabf15e890.jpg",
+                "filePath": "/uploads/0a8fb1876d3f42faa071a397e37f4053.jpg",
                 "fileSize": 62688,
                 "note": "旧版草图",
                 "reviewStatus": "PENDING",
                 "reviewNote": null,
                 "reviewedBy": null,
                 "reviewedAt": null,
-                "createdAt": "2026-12-26T20:39:07.093051"
+                "createdAt": "2026-12-31T14:21:26.419289"
               },
               {
                 "id": 4,
@@ -267,14 +267,14 @@
                 "memberId": 4,
                 "fileName": "主视觉-影子农场.png",
                 "fileType": "png",
-                "filePath": "/uploads/d461b6553d234ffdbfc16d677a914e8c.png",
+                "filePath": "/uploads/1011bcd8873d40c9a88de702dd767cd5.png",
                 "fileSize": 99131,
                 "note": "主视觉海报",
                 "reviewStatus": "REJECTED",
                 "reviewNote": "主视觉里主角占比太小，请按 16:9 放大主角后重新出一版",
                 "reviewedBy": 1,
-                "reviewedAt": "2026-12-26T20:39:07.251167",
-                "createdAt": "2026-12-26T20:39:07.044637"
+                "reviewedAt": "2026-12-31T14:21:26.523185",
+                "createdAt": "2026-12-31T14:21:26.387068"
               }
             ],
             "myTodo": false
@@ -286,7 +286,7 @@
             "params": "白天/夜晚主题曲 + 3 音效，zip",
             "allowedTypes": "zip",
             "status": "DONE",
-            "createdAt": "2026-12-26T20:39:06.724979",
+            "createdAt": "2026-12-31T14:21:26.190648",
             "deliveries": [
               {
                 "id": 3,
@@ -294,14 +294,14 @@
                 "memberId": 3,
                 "fileName": "bgm-pack.zip",
                 "fileType": "zip",
-                "filePath": "/uploads/653c64fcf91e4726aabaffa89c060071.zip",
+                "filePath": "/uploads/85cec0535a4e4d33b8c29e7556311a41.zip",
                 "fileSize": 576,
                 "note": "白天/夜晚主题曲 + 音效",
                 "reviewStatus": "ACCEPTED",
                 "reviewNote": "BGM 与音效符合要求",
                 "reviewedBy": 1,
-                "reviewedAt": "2026-12-26T20:39:07.230019",
-                "createdAt": "2026-12-26T20:39:06.99866"
+                "reviewedAt": "2026-12-31T14:21:26.507453",
+                "createdAt": "2026-12-31T14:21:26.357438"
               }
             ],
             "myTodo": false
@@ -313,7 +313,7 @@
             "params": "含源码与运行说明，zip",
             "allowedTypes": "zip",
             "status": "DONE",
-            "createdAt": "2026-12-26T20:39:06.704185",
+            "createdAt": "2026-12-31T14:21:26.175156",
             "deliveries": [
               {
                 "id": 1,
@@ -321,14 +321,14 @@
                 "memberId": 2,
                 "fileName": "gamejam-demo.zip",
                 "fileType": "zip",
-                "filePath": "/uploads/e0913f3c75074d5db2a07ad8d8dfec96.zip",
+                "filePath": "/uploads/f2df73a2e9b146f9964bdbcfabfde9df.zip",
                 "fileSize": 576,
                 "note": "v0.1 可运行 Demo",
                 "reviewStatus": "ACCEPTED",
                 "reviewNote": "Demo 可运行，通过验收",
                 "reviewedBy": 1,
-                "reviewedAt": "2026-12-26T20:39:07.208739",
-                "createdAt": "2026-12-26T20:39:06.849889"
+                "reviewedAt": "2026-12-31T14:21:26.490138",
+                "createdAt": "2026-12-31T14:21:26.260678"
               }
             ],
             "myTodo": false
@@ -340,7 +340,7 @@
             "params": "完整策划案：玩法/关卡/美术方向，docx",
             "allowedTypes": "docx",
             "status": "DONE",
-            "createdAt": "2026-12-26T20:39:06.675531",
+            "createdAt": "2026-12-31T14:21:26.15752",
             "deliveries": [
               {
                 "id": 2,
@@ -348,14 +348,14 @@
                 "memberId": 1,
                 "fileName": "策划案-影子农场.docx",
                 "fileType": "docx",
-                "filePath": "/uploads/4c500f7722af460f9a938289dcecb98f.docx",
+                "filePath": "/uploads/47d4b1ca19b741d2b8c1e1c81dd3148b.docx",
                 "fileSize": 37123,
                 "note": "v1.0 完整策划案",
                 "reviewStatus": "PENDING",
                 "reviewNote": null,
                 "reviewedBy": null,
                 "reviewedAt": null,
-                "createdAt": "2026-12-26T20:39:06.955002"
+                "createdAt": "2026-12-31T14:21:26.325364"
               }
             ],
             "myTodo": true
@@ -366,42 +366,42 @@
             "id": 7,
             "fileName": "主视觉-影子农场-v2.png",
             "fileType": "png",
-            "filePath": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
+            "filePath": "/uploads/b2e4fa96ff21408882feecc761549226.png",
             "fileSize": 99131,
             "note": "按验收意见放大主角后重新交付",
-            "createdAt": "2026-12-26T20:39:07.305664",
+            "createdAt": "2026-12-31T14:21:26.616691",
             "role": "美术",
             "cardTitle": "主视觉概念图",
             "memberName": "赵敏",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "主角占比已按 16:9 放大，通过",
             "reviewedBy": "周柏至",
-            "reviewedAt": "2026-12-26T20:39:07.332235"
+            "reviewedAt": "2026-12-31T14:21:26.806879"
           },
           {
             "id": 6,
             "fileName": "场景背景-夜森林.png",
             "fileType": "png",
-            "filePath": "/uploads/385d2d1c47a94485887ee5a0ba220302.png",
+            "filePath": "/uploads/31f1ee555214421e82ca5e44addb791a.png",
             "fileSize": 99131,
             "note": "第2章场景",
-            "createdAt": "2026-12-26T20:39:07.136504",
+            "createdAt": "2026-12-31T14:21:26.44948",
             "role": "美术",
             "cardTitle": "场景背景图",
             "memberName": "赵敏",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "场景背景符合规格",
             "reviewedBy": "周柏至",
-            "reviewedAt": "2026-12-26T20:39:07.353066"
+            "reviewedAt": "2026-12-31T14:21:26.929421"
           },
           {
             "id": 5,
             "fileName": "主视觉-影子农场-旧版.jpg",
             "fileType": "jpg",
-            "filePath": "/uploads/72f978fa27fc48308268a4cabf15e890.jpg",
+            "filePath": "/uploads/0a8fb1876d3f42faa071a397e37f4053.jpg",
             "fileSize": 62688,
             "note": "旧版草图",
-            "createdAt": "2026-12-26T20:39:07.093051",
+            "createdAt": "2026-12-31T14:21:26.419289",
             "role": "美术",
             "cardTitle": "主视觉概念图",
             "memberName": "赵敏",
@@ -414,42 +414,42 @@
             "id": 4,
             "fileName": "主视觉-影子农场.png",
             "fileType": "png",
-            "filePath": "/uploads/d461b6553d234ffdbfc16d677a914e8c.png",
+            "filePath": "/uploads/1011bcd8873d40c9a88de702dd767cd5.png",
             "fileSize": 99131,
             "note": "主视觉海报",
-            "createdAt": "2026-12-26T20:39:07.044637",
+            "createdAt": "2026-12-31T14:21:26.387068",
             "role": "美术",
             "cardTitle": "主视觉概念图",
             "memberName": "赵敏",
             "reviewStatus": "REJECTED",
             "reviewNote": "主视觉里主角占比太小，请按 16:9 放大主角后重新出一版",
             "reviewedBy": "周柏至",
-            "reviewedAt": "2026-12-26T20:39:07.251167"
+            "reviewedAt": "2026-12-31T14:21:26.523185"
           },
           {
             "id": 3,
             "fileName": "bgm-pack.zip",
             "fileType": "zip",
-            "filePath": "/uploads/653c64fcf91e4726aabaffa89c060071.zip",
+            "filePath": "/uploads/85cec0535a4e4d33b8c29e7556311a41.zip",
             "fileSize": 576,
             "note": "白天/夜晚主题曲 + 音效",
-            "createdAt": "2026-12-26T20:39:06.99866",
+            "createdAt": "2026-12-31T14:21:26.357438",
             "role": "音乐",
             "cardTitle": "BGM 与音效包",
             "memberName": "王芳",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "BGM 与音效符合要求",
             "reviewedBy": "周柏至",
-            "reviewedAt": "2026-12-26T20:39:07.230019"
+            "reviewedAt": "2026-12-31T14:21:26.507453"
           },
           {
             "id": 2,
             "fileName": "策划案-影子农场.docx",
             "fileType": "docx",
-            "filePath": "/uploads/4c500f7722af460f9a938289dcecb98f.docx",
+            "filePath": "/uploads/47d4b1ca19b741d2b8c1e1c81dd3148b.docx",
             "fileSize": 37123,
             "note": "v1.0 完整策划案",
-            "createdAt": "2026-12-26T20:39:06.955002",
+            "createdAt": "2026-12-31T14:21:26.325364",
             "role": "策划",
             "cardTitle": "游戏策划案文档",
             "memberName": "周柏至",
@@ -462,17 +462,17 @@
             "id": 1,
             "fileName": "gamejam-demo.zip",
             "fileType": "zip",
-            "filePath": "/uploads/e0913f3c75074d5db2a07ad8d8dfec96.zip",
+            "filePath": "/uploads/f2df73a2e9b146f9964bdbcfabfde9df.zip",
             "fileSize": 576,
             "note": "v0.1 可运行 Demo",
-            "createdAt": "2026-12-26T20:39:06.849889",
+            "createdAt": "2026-12-31T14:21:26.260678",
             "role": "程序",
             "cardTitle": "可运行 Demo 压缩包",
             "memberName": "李明",
             "reviewStatus": "ACCEPTED",
             "reviewNote": "Demo 可运行，通过验收",
             "reviewedBy": "周柏至",
-            "reviewedAt": "2026-12-26T20:39:07.208739"
+            "reviewedAt": "2026-12-31T14:21:26.490138"
           }
         ],
         "mainPage": {
@@ -482,16 +482,16 @@
             "phase": "delivery",
             "mainIdeaId": 1,
             "description": "48h GameJam · 主题「影子」",
-            "deadlineAt": "2026-12-26T22:39:07.832336",
+            "deadlineAt": "2026-12-31T16:21:27.254022",
             "scheduleVersion": 10,
-            "createdAt": "2026-12-26T20:39:05.758799"
+            "createdAt": "2026-12-31T14:21:25.596863"
           },
           "mainIdea": {
             "votes": 4,
-            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）",
-            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "id": 1,
             "refImage": "",
-            "id": 1
+            "detail": "白天种植物，夜晚剪影；影子成长改为 S 曲线；5 章 30 关。",
+            "summary": "影子农场：种植物长出影子，剪影变道具（已修订）"
           },
           "designDoc": {
             "id": 2,
@@ -499,14 +499,14 @@
             "memberId": 1,
             "fileName": "策划案-影子农场.docx",
             "fileType": "docx",
-            "filePath": "/uploads/4c500f7722af460f9a938289dcecb98f.docx",
+            "filePath": "/uploads/47d4b1ca19b741d2b8c1e1c81dd3148b.docx",
             "fileSize": 37123,
             "note": "v1.0 完整策划案",
             "reviewStatus": "PENDING",
             "reviewNote": null,
             "reviewedBy": null,
             "reviewedAt": null,
-            "createdAt": "2026-12-26T20:39:06.955002"
+            "createdAt": "2026-12-31T14:21:26.325364"
           },
           "artBackgrounds": [
             {
@@ -515,14 +515,14 @@
               "memberId": 4,
               "fileName": "主视觉-影子农场-v2.png",
               "fileType": "png",
-              "filePath": "/uploads/7093facef10e42f495aa32ce1936f5c1.png",
+              "filePath": "/uploads/b2e4fa96ff21408882feecc761549226.png",
               "fileSize": 99131,
               "note": "按验收意见放大主角后重新交付",
               "reviewStatus": "ACCEPTED",
               "reviewNote": "主角占比已按 16:9 放大，通过",
               "reviewedBy": 1,
-              "reviewedAt": "2026-12-26T20:39:07.332235",
-              "createdAt": "2026-12-26T20:39:07.305664"
+              "reviewedAt": "2026-12-31T14:21:26.806879",
+              "createdAt": "2026-12-31T14:21:26.616691"
             },
             {
               "id": 6,
@@ -530,14 +530,14 @@
               "memberId": 4,
               "fileName": "场景背景-夜森林.png",
               "fileType": "png",
-              "filePath": "/uploads/385d2d1c47a94485887ee5a0ba220302.png",
+              "filePath": "/uploads/31f1ee555214421e82ca5e44addb791a.png",
               "fileSize": 99131,
               "note": "第2章场景",
               "reviewStatus": "ACCEPTED",
               "reviewNote": "场景背景符合规格",
               "reviewedBy": 1,
-              "reviewedAt": "2026-12-26T20:39:07.353066",
-              "createdAt": "2026-12-26T20:39:07.136504"
+              "reviewedAt": "2026-12-31T14:21:26.929421",
+              "createdAt": "2026-12-31T14:21:26.44948"
             },
             {
               "id": 4,
@@ -545,27 +545,27 @@
               "memberId": 4,
               "fileName": "主视觉-影子农场.png",
               "fileType": "png",
-              "filePath": "/uploads/d461b6553d234ffdbfc16d677a914e8c.png",
+              "filePath": "/uploads/1011bcd8873d40c9a88de702dd767cd5.png",
               "fileSize": 99131,
               "note": "主视觉海报",
               "reviewStatus": "REJECTED",
               "reviewNote": "主视觉里主角占比太小，请按 16:9 放大主角后重新出一版",
               "reviewedBy": 1,
-              "reviewedAt": "2026-12-26T20:39:07.251167",
-              "createdAt": "2026-12-26T20:39:07.044637"
+              "reviewedAt": "2026-12-31T14:21:26.523185",
+              "createdAt": "2026-12-31T14:21:26.387068"
             }
           ],
           "stats": {
             "votes": 5,
-            "members": 5,
+            "ideas": 4,
             "tasks": 11,
-            "ideas": 4
+            "members": 5
           }
         },
         "schedule": {
-          "now": "2026-12-26T20:39:08.139180300",
+          "now": "2026-12-31T14:21:27.406228900",
           "version": 10,
-          "deadlineAt": "2026-12-26T22:39:07.832336",
+          "deadlineAt": "2026-12-31T16:21:27.254022",
           "deadlineInMin": 120,
           "feasible": true,
           "makespanMin": 115,
@@ -583,8 +583,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 50,
-              "startAt": "2026-12-26T20:39:08",
-              "endAt": "2026-12-26T21:29:08"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T15:11:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 35,
+              "latestEndMin": 85,
+              "slackMin": 35,
+              "critical": false
             },
             {
               "taskId": 8,
@@ -598,8 +603,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 40,
-              "startAt": "2026-12-26T20:39:08",
-              "endAt": "2026-12-26T21:19:08"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T15:01:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 75,
+              "latestEndMin": 115,
+              "slackMin": 75,
+              "critical": false
             },
             {
               "taskId": 9,
@@ -613,8 +623,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 30,
-              "startAt": "2026-12-26T20:39:08",
-              "endAt": "2026-12-26T21:09:08"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T14:51:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 85,
+              "latestEndMin": 115,
+              "slackMin": 85,
+              "critical": false
             },
             {
               "taskId": 6,
@@ -628,8 +643,13 @@
               "dependsOn": [],
               "startMin": 40,
               "endMin": 85,
-              "startAt": "2026-12-26T21:19:08",
-              "endAt": "2026-12-26T22:04:08"
+              "startAt": "2026-12-31T15:01:27",
+              "endAt": "2026-12-31T15:46:27",
+              "earliestStartMin": 40,
+              "latestStartMin": 40,
+              "latestEndMin": 85,
+              "slackMin": 0,
+              "critical": true
             },
             {
               "taskId": 10,
@@ -646,8 +666,13 @@
               ],
               "startMin": 85,
               "endMin": 115,
-              "startAt": "2026-12-26T22:04:08",
-              "endAt": "2026-12-26T22:34:08"
+              "startAt": "2026-12-31T15:46:27",
+              "endAt": "2026-12-31T16:16:27",
+              "earliestStartMin": 85,
+              "latestStartMin": 85,
+              "latestEndMin": 115,
+              "slackMin": 0,
+              "critical": true
             }
           ],
           "members": [
@@ -684,7 +709,7 @@
               "role": "美术",
               "skills": "美术,素材",
               "blockedMin": 40,
-              "blockedUntil": "2026-12-26T21:19:07.873046",
+              "blockedUntil": "2026-12-31T15:01:27.284614",
               "loadMin": 45
             },
             {
@@ -713,8 +738,15 @@
             "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
             "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
             "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+            "CPM 分析：关键任务 2 项（浮动时间 0 分钟），非关键任务合计可浮动 195 分钟；距截止缓冲 5 分钟。",
             "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
-          ]
+          ],
+          "cpm": {
+            "criticalCount": 2,
+            "totalSlackMin": 195,
+            "bufferMin": 5,
+            "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+          }
         },
         "scheduleDecisions": [
           {
@@ -723,11 +755,11 @@
             "optionTitle": "方案C · 缩减范围（放弃可选项 + 压缩工时）",
             "note": "采用缩减范围：放弃可选演示视频，素材绘制压缩到45分钟（组长周柏至确认）",
             "actor": "周柏至",
-            "createdAt": "2026-12-26T20:39:07.985516",
+            "createdAt": "2026-12-31T14:21:27.339819",
             "before": {
-              "now": "2026-12-26T20:39:07.964498600",
+              "now": "2026-12-31T14:21:27.334305200",
               "version": 9,
-              "deadlineAt": "2026-12-26T22:39:07.832336",
+              "deadlineAt": "2026-12-31T16:21:27.254022",
               "deadlineInMin": 120,
               "feasible": false,
               "makespanMin": 150,
@@ -745,8 +777,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 50,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:29:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:11:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 50,
+                  "latestEndMin": 100,
+                  "slackMin": 50,
+                  "critical": false
                 },
                 {
                   "taskId": 8,
@@ -760,8 +797,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 40,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:19:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:01:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 90,
+                  "latestEndMin": 130,
+                  "slackMin": 90,
+                  "critical": false
                 },
                 {
                   "taskId": 9,
@@ -775,8 +817,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 30,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:09:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T14:51:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 100,
+                  "latestEndMin": 130,
+                  "slackMin": 100,
+                  "critical": false
                 },
                 {
                   "taskId": 6,
@@ -790,8 +837,13 @@
                   "dependsOn": [],
                   "startMin": 40,
                   "endMin": 100,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T22:19:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T16:01:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 40,
+                  "latestEndMin": 100,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 10,
@@ -808,8 +860,13 @@
                   ],
                   "startMin": 100,
                   "endMin": 130,
-                  "startAt": "2026-12-26T22:19:07",
-                  "endAt": "2026-12-26T22:49:07"
+                  "startAt": "2026-12-31T16:01:27",
+                  "endAt": "2026-12-31T16:31:27",
+                  "earliestStartMin": 100,
+                  "latestStartMin": 100,
+                  "latestEndMin": 130,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 11,
@@ -826,8 +883,13 @@
                   ],
                   "startMin": 130,
                   "endMin": 150,
-                  "startAt": "2026-12-26T22:49:07",
-                  "endAt": "2026-12-26T23:09:07"
+                  "startAt": "2026-12-31T16:31:27",
+                  "endAt": "2026-12-31T16:51:27",
+                  "earliestStartMin": 130,
+                  "latestStartMin": 130,
+                  "latestEndMin": 150,
+                  "slackMin": 0,
+                  "critical": true
                 }
               ],
               "members": [
@@ -864,7 +926,7 @@
                   "role": "美术",
                   "skills": "美术,素材",
                   "blockedMin": 40,
-                  "blockedUntil": "2026-12-26T21:19:07.873046",
+                  "blockedUntil": "2026-12-31T15:01:27.284614",
                   "loadMin": 60
                 },
                 {
@@ -895,13 +957,20 @@
                 "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
                 "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
                 "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                "CPM 分析：关键任务 3 项（浮动时间 0 分钟），非关键任务合计可浮动 240 分钟；距截止缓冲 0 分钟。",
                 "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
-              ]
+              ],
+              "cpm": {
+                "criticalCount": 3,
+                "totalSlackMin": 240,
+                "bufferMin": -30,
+                "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+              }
             },
             "after": {
-              "now": "2026-12-26T20:39:07.964498600",
+              "now": "2026-12-31T14:21:27.334305200",
               "version": 9,
-              "deadlineAt": "2026-12-26T22:39:07.832336",
+              "deadlineAt": "2026-12-31T16:21:27.254022",
               "deadlineInMin": 120,
               "feasible": true,
               "makespanMin": 115,
@@ -919,8 +988,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 50,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:29:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:11:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 35,
+                  "latestEndMin": 85,
+                  "slackMin": 35,
+                  "critical": false
                 },
                 {
                   "taskId": 8,
@@ -934,8 +1008,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 40,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:19:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:01:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 75,
+                  "latestEndMin": 115,
+                  "slackMin": 75,
+                  "critical": false
                 },
                 {
                   "taskId": 9,
@@ -949,8 +1028,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 30,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:09:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T14:51:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 85,
+                  "latestEndMin": 115,
+                  "slackMin": 85,
+                  "critical": false
                 },
                 {
                   "taskId": 6,
@@ -964,8 +1048,13 @@
                   "dependsOn": [],
                   "startMin": 40,
                   "endMin": 85,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T22:04:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T15:46:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 40,
+                  "latestEndMin": 85,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 10,
@@ -982,8 +1071,13 @@
                   ],
                   "startMin": 85,
                   "endMin": 115,
-                  "startAt": "2026-12-26T22:04:07",
-                  "endAt": "2026-12-26T22:34:07"
+                  "startAt": "2026-12-31T15:46:27",
+                  "endAt": "2026-12-31T16:16:27",
+                  "earliestStartMin": 85,
+                  "latestStartMin": 85,
+                  "latestEndMin": 115,
+                  "slackMin": 0,
+                  "critical": true
                 }
               ],
               "members": [
@@ -1020,7 +1114,7 @@
                   "role": "美术",
                   "skills": "美术,素材",
                   "blockedMin": 40,
-                  "blockedUntil": "2026-12-26T21:19:07.873046",
+                  "blockedUntil": "2026-12-31T15:01:27.284614",
                   "loadMin": 45
                 },
                 {
@@ -1049,8 +1143,15 @@
                 "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
                 "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
                 "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                "CPM 分析：关键任务 2 项（浮动时间 0 分钟），非关键任务合计可浮动 195 分钟；距截止缓冲 5 分钟。",
                 "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
-              ]
+              ],
+              "cpm": {
+                "criticalCount": 2,
+                "totalSlackMin": 195,
+                "bufferMin": 5,
+                "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+              }
             }
           }
         ],
@@ -1058,23 +1159,23 @@
           "byRole": {
             "策划": {
               "total": 4,
-              "accepted": 0,
-              "done": 1
+              "done": 1,
+              "accepted": 0
             },
             "程序": {
               "total": 2,
-              "accepted": 1,
-              "done": 1
+              "done": 1,
+              "accepted": 1
             },
             "音乐": {
               "total": 2,
-              "accepted": 1,
-              "done": 1
+              "done": 1,
+              "accepted": 1
             },
             "美术": {
               "total": 3,
-              "accepted": 2,
-              "done": 2
+              "done": 2,
+              "accepted": 2
             }
           },
           "ideaLabels": [
@@ -1089,7 +1190,117 @@
             0,
             0
           ],
-          "unread": 13
+          "unread": 13,
+          "reviewDist": {
+            "pending": 2,
+            "accepted": 4,
+            "rejected": 1,
+            "total": 7
+          },
+          "memberContrib": [
+            {
+              "id": 1,
+              "nickname": "周柏至",
+              "role": "策划",
+              "leader": true,
+              "deliveries": 1,
+              "accepted": 0,
+              "rejected": 0,
+              "pending": 1,
+              "tasks": 2,
+              "estimateMin": 50,
+              "loadMin": 30
+            },
+            {
+              "id": 2,
+              "nickname": "李明",
+              "role": "程序",
+              "leader": false,
+              "deliveries": 1,
+              "accepted": 1,
+              "rejected": 0,
+              "pending": 0,
+              "tasks": 1,
+              "estimateMin": 50,
+              "loadMin": 50
+            },
+            {
+              "id": 3,
+              "nickname": "王芳",
+              "role": "音乐",
+              "leader": false,
+              "deliveries": 1,
+              "accepted": 1,
+              "rejected": 0,
+              "pending": 0,
+              "tasks": 1,
+              "estimateMin": 40,
+              "loadMin": 40
+            },
+            {
+              "id": 4,
+              "nickname": "赵敏",
+              "role": "美术",
+              "leader": false,
+              "deliveries": 4,
+              "accepted": 2,
+              "rejected": 1,
+              "pending": 1,
+              "tasks": 1,
+              "estimateMin": 45,
+              "loadMin": 45
+            },
+            {
+              "id": 5,
+              "nickname": "陈晨",
+              "role": "策划",
+              "leader": false,
+              "deliveries": 0,
+              "accepted": 0,
+              "rejected": 0,
+              "pending": 0,
+              "tasks": 1,
+              "estimateMin": 30,
+              "loadMin": 30
+            }
+          ],
+          "health": {
+            "score": 76,
+            "grade": "良好",
+            "breakdown": {
+              "delivery": 13.6,
+              "acceptance": 20,
+              "schedule": 25,
+              "balance": 7.8,
+              "decision": 10
+            },
+            "risks": [
+              {
+                "level": "high",
+                "type": "rework",
+                "title": "有 1 个交付被打回，等待返工重交",
+                "detail": "通知交付人按打回意见重新交付；打回的任务卡已回到待办（TODO）"
+              },
+              {
+                "level": "medium",
+                "type": "review",
+                "title": "有 2 个交付等待验收",
+                "detail": "组长或要求卡创建者请到「职责展厅」通过或打回（打回需填写原因）"
+              },
+              {
+                "level": "medium",
+                "type": "todo",
+                "title": "还有 6 张要求卡未完成交付",
+                "detail": "对应职责组员在「待办交付」上传文件；逾期请用排期重排调整"
+              },
+              {
+                "level": "medium",
+                "type": "blocked",
+                "title": "成员 赵敏 暂不可用（剩余 40 分钟）",
+                "detail": "排期已避开该时段；若影响截止，请重新排期并选择换人方案"
+              }
+            ]
+          }
         }
       }
     }

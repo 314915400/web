@@ -671,6 +671,7 @@ public class GameJamService {
     public Map<String, Object> stats(String token) {
         Member me = requireMember(token);
         Long teamId = me.getTeamId();
+        Team t = requireTeam(teamId);
         Map<String, Object> byRole = new LinkedHashMap<>();
         for (String r : List.of("策划", "程序", "音乐", "美术")) {
             List<Long> cardIds = taskRepo.findByTeamIdAndRoleOrderByIdDesc(teamId, r).stream().map(TaskCard::getId).collect(Collectors.toList());
@@ -686,6 +687,136 @@ public class GameJamService {
         data.put("ideaLabels", ideas.stream().map(Idea::getSummary).collect(Collectors.toList()));
         data.put("ideaVotes", ideas.stream().map(i -> i.getVotes() == null ? 0 : i.getVotes()).collect(Collectors.toList()));
         data.put("unread", notifRepo.countByMemberIdAndReadFalse(me.getId()));
+
+        // ================= 二轮优化：交付质量分布 + 成员贡献 + 项目健康度 + 风险预警 =================
+        List<Member> members = memberRepo.findByTeamId(teamId);
+        List<TaskCard> teamTasks = taskRepo.findByTeamIdOrderByIdDesc(teamId);
+        List<Long> tIds = teamTasks.stream().map(TaskCard::getId).collect(Collectors.toList());
+        List<Delivery> teamDeliveries = tIds.isEmpty() ? List.of() : deliveryRepo.findByTaskCardIdInOrderByIdDesc(tIds);
+
+        // 1) 交付验收状态分布（按交付记录条数）
+        long pending = 0, accepted = 0, rejected = 0;
+        for (Delivery d : teamDeliveries) {
+            String st = d.getReviewStatus() == null ? "PENDING" : d.getReviewStatus();
+            if ("ACCEPTED".equals(st)) accepted++;
+            else if ("REJECTED".equals(st)) rejected++;
+            else pending++;
+        }
+        Map<String, Object> reviewDist = new LinkedHashMap<>();
+        reviewDist.put("pending", pending); reviewDist.put("accepted", accepted); reviewDist.put("rejected", rejected);
+        reviewDist.put("total", teamDeliveries.size());
+        data.put("reviewDist", reviewDist);
+
+        // 2) 成员贡献：交付数 / 验收通过 / 被打回 / 排期任务数与预计工时
+        List<Map<String, Object>> contrib = new ArrayList<>();
+        int maxLoadMemberIdx = -1; double maxLoad = -1; double totalLoad = 0;
+        Map<String, Object> scData = (Map<String, Object>) scheduleService.getSchedule(token).get("data");
+        List<Map<String, Object>> scMembers = (List<Map<String, Object>>) scData.get("members");
+        Map<Long, Double> loadByMember = new HashMap<>();
+        if (scMembers != null) for (Map<String, Object> sm : scMembers) {
+            Long mid = ((Number) sm.get("id")).longValue();
+            double load = sm.get("loadMin") == null ? 0 : ((Number) sm.get("loadMin")).doubleValue();
+            loadByMember.put(mid, load);
+        }
+        for (int i = 0; i < members.size(); i++) {
+            Member m = members.get(i);
+            long deliv = 0, acc = 0, rej = 0, pend = 0;
+            for (Delivery d : teamDeliveries) {
+                if (!Objects.equals(d.getMemberId(), m.getId())) continue;
+                deliv++;
+                String st = d.getReviewStatus() == null ? "PENDING" : d.getReviewStatus();
+                if ("ACCEPTED".equals(st)) acc++; else if ("REJECTED".equals(st)) rej++; else pend++;
+            }
+            long assigned = teamTasks.stream().filter(c -> Objects.equals(c.getAssigneeId(), m.getId())).count();
+            long estMin = teamTasks.stream().filter(c -> Objects.equals(c.getAssigneeId(), m.getId()))
+                    .mapToLong(c -> c.getEstimateMin() == null ? 0 : c.getEstimateMin()).sum();
+            double load = loadByMember.getOrDefault(m.getId(), 0.0);
+            totalLoad += load;
+            if (load > maxLoad) { maxLoad = load; maxLoadMemberIdx = i; }
+            Map<String, Object> c = new LinkedHashMap<>();
+            c.put("id", m.getId()); c.put("nickname", m.getNickname()); c.put("role", m.getRole());
+            c.put("leader", Boolean.TRUE.equals(m.getLeader()));
+            c.put("deliveries", deliv); c.put("accepted", acc); c.put("rejected", rej); c.put("pending", pend);
+            c.put("tasks", assigned); c.put("estimateMin", estMin); c.put("loadMin", round1(load));
+            contrib.add(c);
+        }
+        data.put("memberContrib", contrib);
+
+        // 3) 项目健康度（0—100）：交付完成 30 + 验收通过 25 + 排期可行 25 + 团队均衡 10 + 决策 10
+        long totalTasks = teamTasks.size();
+        long doneTasks = teamTasks.stream().filter(c -> "DONE".equals(c.getStatus())).count();
+        long doneDistinct = teamDeliveries.stream().map(Delivery::getTaskCardId).distinct().count();
+        long accDistinct = teamDeliveries.stream().filter(x -> "ACCEPTED".equals(x.getReviewStatus()))
+                .map(Delivery::getTaskCardId).distinct().count();
+        double deliveryScore = totalTasks == 0 ? 0 : 30.0 * Math.min(1.0, doneTasks / (double) totalTasks);
+        double accScore = doneDistinct == 0 ? 0 : 25.0 * Math.min(1.0, accDistinct / (double) doneDistinct);
+        boolean hasSched = scData.get("items") instanceof List<?> li && !li.isEmpty();
+        boolean schedFeasible = Boolean.TRUE.equals(scData.get("feasible"));
+        Double deadlineInMin = scData.get("deadlineInMin") == null ? null : ((Number) scData.get("deadlineInMin")).doubleValue();
+        double makespan = scData.get("makespanMin") == null ? 0 : ((Number) scData.get("makespanMin")).doubleValue();
+        double schedScore;
+        if (!hasSched) schedScore = 15.0;
+        else if (deadlineInMin == null) schedScore = 12.0;
+        else if (schedFeasible) schedScore = 25.0;
+        else schedScore = Math.max(0, 25.0 * (1 - ((Number) scData.get("overMin")).doubleValue() / Math.max(1.0, makespan)));
+        double balanceScore = 10.0;
+        if (members.size() > 1 && totalLoad > 0) {
+            double avg = totalLoad / members.size();
+            double unfair = Math.max(0, maxLoad - avg) / Math.max(1.0, maxLoad);
+            balanceScore = 10.0 * Math.max(0.25, 1 - unfair);
+        }
+        double decisionScore = t.getMainIdeaId() != null ? 10.0 : (ideas.isEmpty() ? 0.0 : 4.0);
+        int healthScore = (int) Math.round(deliveryScore + accScore + schedScore + balanceScore + decisionScore);
+        healthScore = Math.max(0, Math.min(100, healthScore));
+        String grade = healthScore >= 85 ? "优秀" : healthScore >= 70 ? "良好" : healthScore >= 55 ? "需关注" : "风险较高";
+        Map<String, Object> breakdown = new LinkedHashMap<>();
+        breakdown.put("delivery", round1(deliveryScore)); breakdown.put("acceptance", round1(accScore));
+        breakdown.put("schedule", round1(schedScore)); breakdown.put("balance", round1(balanceScore));
+        breakdown.put("decision", round1(decisionScore));
+
+        // 4) 风险预警（可执行提示，按严重程度排序）
+        List<Map<String, Object>> risks = new ArrayList<>();
+        if (rejected > 0) risks.add(risk("high", "rework", "有 " + rejected + " 个交付被打回，等待返工重交",
+                "通知交付人按打回意见重新交付；打回的任务卡已回到待办（TODO）"));
+        if (hasSched && deadlineInMin != null && !schedFeasible)
+            risks.add(risk("high", "deadline", "按当前排期将超时 " + fmt1(((Number) scData.get("overMin")).doubleValue()) + " 分钟",
+                    "到「限时排期」点「重新排期并计算方案」，由组长确认换人 / 并行 / 缩减范围方案"));
+        if (pending > 0) risks.add(risk("medium", "review", "有 " + pending + " 个交付等待验收",
+                "组长或要求卡创建者请到「职责展厅」通过或打回（打回需填写原因）"));
+        long todoCards = teamTasks.stream().filter(c -> !"DONE".equals(c.getStatus())).count();
+        if (todoCards > 0) risks.add(risk("medium", "todo", "还有 " + todoCards + " 张要求卡未完成交付",
+                "对应职责组员在「待办交付」上传文件；逾期请用排期重排调整"));
+        if (hasSched && deadlineInMin == null) risks.add(risk("medium", "deadline-unset", "已排期但尚未设置截止时间",
+                "到「限时排期」点「设置截止」，系统才能判断是否会延期并给出方案"));
+        if (!hasSched && totalTasks > 0) risks.add(risk("medium", "no-schedule", "还没有任务纳入限时排期",
+                "发布要求卡时展开「排期设置」并指定负责人与预计工时，才能进入排期与重排"));
+        if (scMembers != null) for (Map<String, Object> sm : scMembers) {
+            double bm = sm.get("blockedMin") == null ? 0 : ((Number) sm.get("blockedMin")).doubleValue();
+            if (bm > 0) risks.add(risk("medium", "blocked", "成员 " + sm.get("nickname") + " 暂不可用（剩余 " + fmt1(bm) + " 分钟）",
+                    "排期已避开该时段；若影响截止，请重新排期并选择换人方案"));
+        }
+        if (hasSched && members.size() > 1 && totalLoad > 0 && maxLoadMemberIdx >= 0 && maxLoad / Math.max(1.0, totalLoad) > 0.5) {
+            Member busy = members.get(maxLoadMemberIdx);
+            risks.add(risk("low", "overload", busy.getNickname() + " 承担了约 " + Math.round(maxLoad / totalLoad * 100) + "% 的排期工时",
+                    "可把部分任务改派给同技能成员，降低单点延期风险"));
+        }
+        if (t.getMainIdeaId() == null && !ideas.isEmpty())
+            risks.add(risk("low", "no-main", "尚未通过投票确定主创意", "到「投票」页由组长结束投票并结算"));
+        if (risks.isEmpty()) risks.add(risk("low", "healthy", "当前没有明显风险", "继续保持：及时验收、按截止时间推进交付"));
+        Map<String, Object> health = new LinkedHashMap<>();
+        health.put("score", healthScore); health.put("grade", grade); health.put("breakdown", breakdown);
+        health.put("risks", risks);
+        data.put("health", health);
         return ok(data);
+    }
+
+    private static double round1(double v) { return Math.round(v * 10) / 10.0; }
+    private static String fmt1(double v) {
+        return Math.abs(v - Math.rint(v)) < 0.05 ? String.valueOf((long) Math.rint(v)) : String.format("%.1f", v);
+    }
+    private static Map<String, Object> risk(String level, String type, String title, String detail) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("level", level); m.put("type", type); m.put("title", title); m.put("detail", detail);
+        return m;
     }
 }

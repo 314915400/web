@@ -1,6 +1,6 @@
 {
   "id": 77,
-  "name": "依赖不存在被拒（约束校验）",
+  "name": "创建排期任务：演示视频（可选，依赖「BGM 与音效」「关卡文案」）",
   "endpoint": "POST /api/tasks",
   "request": {
     "method": "POST",
@@ -11,25 +11,44 @@
     },
     "body": {
       "role": "策划",
-      "title": "错误依赖任务",
-      "params": "",
+      "title": "演示视频（可选）",
+      "params": "提交演示视频（可选，可放弃）",
       "allowedTypes": "zip",
+      "skill": "整合",
       "assigneeId": 1,
-      "estimateMin": 10,
+      "estimateMin": 20,
+      "minEstimateMin": 15,
+      "optional": true,
       "dependsOn": [
-        999999
+        8,
+        9
       ]
     }
   },
   "expected": {
-    "httpStatus": 400,
-    "assertion": "success=false，message 含「前置任务不存在」"
+    "httpStatus": 200,
+    "assertion": "success=true，optional=true"
   },
   "actual": {
-    "httpStatus": 400,
+    "httpStatus": 200,
     "body": {
-      "success": false,
-      "message": "前置任务不存在：id=999999"
+      "success": true,
+      "data": {
+        "id": 11,
+        "teamId": 1,
+        "role": "策划",
+        "title": "演示视频（可选）",
+        "params": "提交演示视频（可选，可放弃）",
+        "creatorId": 1,
+        "allowedTypes": "zip",
+        "status": "TODO",
+        "assigneeId": 1,
+        "estimateMin": 20,
+        "minEstimateMin": 15,
+        "optional": true,
+        "skill": "整合",
+        "createdAt": "2026-12-31T14:21:27.2173119"
+      }
     }
   },
   "pass": true,

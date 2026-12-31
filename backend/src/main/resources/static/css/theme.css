@@ -219,3 +219,40 @@ a:hover{color:var(--purple-700)}
   .sch-kpis{flex-wrap:wrap}
   .sch-kpis>div{min-width:90px}
 }
+
+/* ============================================================
+   二轮优化：项目健康度 / 风险预警 / CPM 浮动时间 / 项目海报
+   ============================================================ */
+.health-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.health-score{font-size:46px;font-weight:900;line-height:1;color:var(--purple-700);letter-spacing:-1px}
+.health-score small{font-size:14px;color:var(--sub);font-weight:600;margin-left:4px}
+.health-grade{padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:800}
+.health-grade.excellent{background:#DCFCE7;color:#166534}
+.health-grade.good{background:#EDE9FE;color:#5B21B6}
+.health-grade.warn{background:#FEF3C7;color:#92400E}
+.health-grade.bad{background:#FEE2E2;color:#B91C1C}
+.health-note{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+.health-bars{display:grid;gap:8px;margin-top:14px}
+.hb-row{display:grid;grid-template-columns:96px 1fr 50px;align-items:center;gap:8px;font-size:12px;color:#4B3F6B}
+.hb-track{height:8px;border-radius:5px;background:#EFEAF9;overflow:hidden}
+.hb-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#7C3AED,#F5B301);transition:width .5s ease}
+.hb-row b{text-align:right;color:var(--purple-900);font-variant-numeric:tabular-nums}
+.risk-item{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:12px;border:1px solid #E9E4F5;background:#FBF9FF;margin-bottom:8px}
+.risk-item:last-child{margin-bottom:0}
+.risk-dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px}
+.risk-item.high .risk-dot{background:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.12)}
+.risk-item.medium .risk-dot{background:#F5B301;box-shadow:0 0 0 4px rgba(245,179,1,.16)}
+.risk-item.low .risk-dot{background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+.risk-item b{display:block;font-size:13px;color:var(--purple-900)}
+.risk-item p{margin:2px 0 0;color:var(--sub);font-size:12px;line-height:1.6}
+.risk-level{flex:none;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;margin-top:2px}
+.risk-item.high .risk-level{background:#FEE2E2;color:#B91C1C}
+.risk-item.medium .risk-level{background:#FEF3C7;color:#92400E}
+.risk-item.low .risk-level{background:#DCFCE7;color:#166534}
+.sch-slack{font-size:11px;padding:1px 7px;border-radius:10px;background:#EDE9FE;color:#6D28D9;font-weight:700;margin-left:4px;white-space:nowrap}
+.sch-slack.zero{background:#FEE2E2;color:#B91C1C}
+.sch-bar.critical{box-shadow:0 0 0 2px #F5B301, 0 2px 6px rgba(46,16,101,.15)}
+@media (max-width: 768px){
+  .health-score{font-size:38px}
+  .hb-row{grid-template-columns:80px 1fr 44px}
+}

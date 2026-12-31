@@ -1,0 +1,69 @@
+{
+  "title": "GameJam 交付系统 · 并发一致性压测证据",
+  "generatedAt": "2026-12-31T06:21:11.215Z",
+  "baseUrl": "http://localhost:8080",
+  "environment": "Spring Boot 3.3.4 + MySQL 8.4（真实接口并发请求，非模拟）",
+  "totals": {
+    "cases": 2,
+    "passed": 2
+  },
+  "cases": [
+    {
+      "id": "TS01",
+      "name": "同一成员并发投同一张卡 12 次（votes: 0 → 1）",
+      "expected": "仅 1 次 200 成功、11 次 400「你已经投过这张卡了」，票数只 +1",
+      "actual": "200×1、400×11、票数增量 1",
+      "pass": true
+    },
+    {
+      "id": "TS02",
+      "name": "组长 8 个并发会话用同一 expectedVersion=12 确认应用同一方案（reduce）",
+      "expected": "仅 1 次 200 成功，其余 7 次 HTTP 409 + code=SCHEDULE_VERSION_CONFLICT（带 currentVersion）；决策表只新增 1 条",
+      "actual": "200×1、409×7、决策 1 → 2、409示例 currentVersion=13",
+      "pass": true
+    }
+  ],
+  "detail": {
+    "vote": {
+      "ideaId": 4,
+      "beforeVotes": 0,
+      "afterVotes": 1,
+      "statuses": [
+        200,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    "schedule": {
+      "option": "reduce",
+      "expectedVersion": 12,
+      "statuses": [
+        200,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409
+      ],
+      "conflictSample": {
+        "success": false,
+        "code": "SCHEDULE_VERSION_CONFLICT",
+        "message": "排期已被更新（你基于版本 12，当前版本 13），请刷新排期后重试",
+        "currentVersion": 13
+      },
+      "decisionsBefore": 1,
+      "decisionsAfter": 2
+    }
+  }
+}

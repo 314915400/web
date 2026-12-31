@@ -1,6 +1,6 @@
 {
   "id": 76,
-  "name": "创建排期任务：演示视频（可选，依赖「BGM 与音效」「关卡文案」）",
+  "name": "创建排期任务：整合打包（依赖「素材绘制」与「程序 Demo」）",
   "endpoint": "POST /api/tasks",
   "request": {
     "method": "POST",
@@ -11,43 +11,42 @@
     },
     "body": {
       "role": "策划",
-      "title": "演示视频（可选）",
-      "params": "提交演示视频（可选，可放弃）",
+      "title": "整合打包",
+      "params": "整合素材、程序、音乐、文案并打包",
       "allowedTypes": "zip",
       "skill": "整合",
       "assigneeId": 1,
-      "estimateMin": 20,
+      "estimateMin": 30,
       "minEstimateMin": 15,
-      "optional": true,
       "dependsOn": [
-        8,
-        9
+        6,
+        7
       ]
     }
   },
   "expected": {
     "httpStatus": 200,
-    "assertion": "success=true，optional=true"
+    "assertion": "success=true；依赖 [素材绘制, 程序Demo] 入库，无环"
   },
   "actual": {
     "httpStatus": 200,
     "body": {
       "success": true,
       "data": {
-        "id": 11,
+        "id": 10,
         "teamId": 1,
         "role": "策划",
-        "title": "演示视频（可选）",
-        "params": "提交演示视频（可选，可放弃）",
+        "title": "整合打包",
+        "params": "整合素材、程序、音乐、文案并打包",
         "creatorId": 1,
         "allowedTypes": "zip",
         "status": "TODO",
         "assigneeId": 1,
-        "estimateMin": 20,
+        "estimateMin": 30,
         "minEstimateMin": 15,
-        "optional": true,
+        "optional": false,
         "skill": "整合",
-        "createdAt": "2026-12-26T20:39:07.7656994"
+        "createdAt": "2026-12-31T14:21:27.1973204"
       }
     }
   },

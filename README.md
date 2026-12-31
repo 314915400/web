@@ -2,7 +2,7 @@
 
 > JavaWeb · 期末项目 · 第9组 周柏至 24068240306
 > 解决临时组队打 GameJam 时「开场浪费一小时」的痛点：用系统引导团队**快速分享创意 → 匿名投票定方向 → 按职责交付文件 → 限时排期与延期重排 → 自动聚合出项目主页面**。
-> 第 06 次快照整改：**逐条验收证据 94/94 通过、31/31 Java 业务接口有据可查**；新增 **任务依赖 + 限时重排** 功能（详见第九节）。
+> 第 06 次快照整改：**逐条验收证据 96/96 通过、31/31 Java 业务接口有据可查**；新增 **任务依赖 + 限时重排** 功能（详见第九节）。
 
 ## 一、用户使用流程
 
@@ -20,11 +20,11 @@
 
 | 维度（权重） | 项目对应点与可核证据 |
 |---|---|
-| 实用性（25%） | 直击 GameJam 临时组队「开场浪费一小时、截止前关键任务延期」的痛点：匿名创意卡降低发言门槛、评论/回复/通知闭环、一人一票定主创意、按职责待办+统一交付通道，新增**限时排期**把「离截止只剩两小时，关键任务延期怎么办」变成可执行的换人/并行/缩减方案。证据：`docs/acceptance/` 全链路真实走通（94 条用例） |
+| 实用性（25%） | 直击 GameJam 临时组队「开场浪费一小时、截止前关键任务延期」的痛点：匿名创意卡降低发言门槛、评论/回复/通知闭环、一人一票定主创意、按职责待办+统一交付通道，新增**限时排期**把「离截止只剩两小时，关键任务延期怎么办」变成可执行的换人/并行/缩减方案。证据：`docs/acceptance/` 全链路真实走通（96 条用例） |
 | 创新性（15%） | ① **匿名创意卡 + 匿名编号**：不记名但制作者能收通知/回复/改卡；② **Tinder 式滑动表态**（左滑不喜欢/右滑喜欢）与正式投票分离；③ **任务依赖 + 限时重排**：依赖/同人互斥/不可用时段/截止四重约束、关键链定位、三方案对比与组长确认留痕（对比常见看板/甘特工具只做静态排期，本组实现「延期后自动重排 + 人工确认」） |
 | 完整度（25%） | 建组→加入→头脑风暴→投票→结算→要求卡→交付→**验收(通过/打回/返工重交)**→展厅→主页面→统计→**排期/延期重排**→**版本锁冲突保护**→**项目档案导出** 全链路真实可走通，MySQL 真实存取；**31/31 个 Java 业务接口逐条有请求/预期/实际/结论**（`docs/acceptance/api-evidence.json`），可一键复跑 |
 | 难度（15%） | ① 排期调度：关键路径优先列表调度（DAG 拓扑 + 同人互斥 + 不可用时段），关键链回溯含「负责人资源前置」，三种方案生成与可应用校验；② 投票防重：服务端预检 + DB 唯一约束 UK(member_id, idea_id) + 并发兜底；③ 匿名身份校验、跨职责权限、文件白名单、JPA 12 表建模；④ **交付验收状态机**（PENDING→ACCEPTED/REJECTED→返工重交）+ **排期乐观锁**（expectedVersion，冲突 409 `SCHEDULE_VERSION_CONFLICT`） |
-| 团队合作与项目管理（20%） | Git 分阶段提交（含整改+扩展提交）；接口契约文档；自动化逐条验收（`tools/acceptance.mjs`，94 条）+ UI 冒烟（滑动卡/排期页 14 项/验收与导出 13 项）+ 决策留痕表；需求→实现→验证可追溯 |
+| 团队合作与项目管理（20%） | Git 分阶段提交（含整改+扩展提交）；接口契约文档；自动化逐条验收（`tools/acceptance.mjs`，96 条）+ UI 冒烟（滑动卡/排期页 14 项/验收与导出 13 项）+ 决策留痕表；需求→实现→验证可追溯 |
 
 ## 三、技术栈（用到本学期全部工具）
 
@@ -68,7 +68,7 @@ web/
 │   ├── 技术难点_限时重排.md         # 排期算法、关键链、三方案、证据与复现
 │   ├── 五维评分与举证.md           # 本次整改：评分点 → 代码/证据索引
 │   ├── 新增功能_交付验收与并发锁.md  # 交付验收闭环 / 排期乐观锁 / 项目档案导出
-│   ├── acceptance/                # ★ 逐条验收证据（api-evidence.json/.md + raw/ 94 条 + schedule-evidence.json）
+│   ├── acceptance/                # ★ 逐条验收证据（api-evidence.json/.md + raw/ 96 条 + schedule-evidence.json）
 │   └── shots/                     # 18 张运行截图（含排期页 3 张 + 验收/导出 3 张）
 ├── index.html / css/ / js/ / assets/   # 根目录副本（可 file:// 双击 + 与 static 同步）
 └── .gitignore
@@ -104,7 +104,7 @@ http://localhost:8080/index.html
 
 # 5. 逐条验收（另开终端；会往 docs/acceptance/ 写证据，需空库：先重建 gamejam_db）
 node tools/acceptance.mjs
-#   → 94/94 条用例通过；31/31 Java 业务接口全部有「请求/预期/实际/结论」证据
+#   → 96/96 条用例通过；31/31 Java 业务接口全部有「请求/预期/实际/结论」证据
 ```
 
 **演示数据**（跑一遍 `node tools/acceptance.mjs` 后即写入 gamejam_db，可直接登录体验）：
@@ -121,7 +121,7 @@ node tools/acceptance.mjs
 - 滑动表态：`POST /api/ideas/{id}/react`（LIKE/PASS），每人对每卡一条（UK member_id+idea_id），可重滑覆盖；仅用于「喜欢数/个人表态」，不改变正式投票逻辑
 - 排期权限：设置截止/成员不可用/确认应用方案仅组长；应用不可行方案被拒；依赖环/不存在依赖被拒；**并发保护**：确认应用必须带 `expectedVersion`，过期 → HTTP 409
 - 交付验收：仅组长/要求卡创建者可验收，且不能验收自己的交付物；打回必填原因；打回→任务回 TODO 可重交→再验收
-- 端到端验证：**`tools/acceptance.mjs` 94/94 条用例通过、31/31 Java 业务接口有逐条证据**（`docs/acceptance/`）；前端 9 视图 UI 冒烟 + 排期页 14 项 + 验收/导出/版本应用 13 项交互（`docs/shots/11~16`），无 JS 报错
+- 端到端验证：**`tools/acceptance.mjs` 96/96 条用例通过、31/31 Java 业务接口有逐条证据**（`docs/acceptance/`）；前端 9 视图 UI 冒烟 + 排期页 14 项 + 验收/导出/版本应用 13 项交互（`docs/shots/11~16`），无 JS 报错
 
 ## 八、运行截图
 
@@ -155,7 +155,7 @@ node tools/acceptance.mjs
 
 | 项 | 整改前 | 整改后 | 证据 |
 |---|---|---|---|
-| 接口验收证据 | 0 / 22 有据可查 | **31 / 31 Java 业务接口有逐条证据**（94 条用例，94 通过；含负向） | `docs/acceptance/api-evidence.json`、`api-evidence.md`、`raw/` 94 文件 |
+| 接口验收证据 | 0 / 22 有据可查 | **31 / 31 Java 业务接口有逐条证据**（96 条用例，94 通过；含负向） | `docs/acceptance/api-evidence.json`、`api-evidence.md`、`raw/` 96 文件 |
 | 可复跑 | 5 个校验脚本一次性 | `node tools/acceptance.mjs` 从空库一键真跑全链路并写证据 | `tools/acceptance.mjs` |
 | 限时重排 | 无 | 任务依赖 + 截止 + 成员暂不可用 + 三方案（换人/并行/缩减范围）+ 组长确认留痕 | `ScheduleService.java`、`docs/技术难点_限时重排.md` |
 | 投票防重 | 服务端预检 | 预检 + DB 唯一约束 UK(member_id, idea_id) + 并发 DuplicateKey 转 400 | 验收用例 #26（再投被拒） |
@@ -176,4 +176,27 @@ node tools/acceptance.mjs
 4. 组长确认应用 C（`note`：人工选择说明）→ 写回任务（演示视频 DROPPED、素材 estimate=45）→ 重排后 115 分可按时 → 写入 `gj_schedule_decision`（before/after 完整排期 JSON）
 5. 应用前可回读交付文件：`GET /api/gallery` 仍返回全部交付；应用不可行方案/非组长确认/非组长设截止均 400 被拒
 
-> 复跑：空库后 `node tools/acceptance.mjs` → 终端显示 `94/94 通过 · 31/31 Java 业务接口`，并刷新 `docs/acceptance/`。
+> 复跑：空库后 `node tools/acceptance.mjs` → 终端显示 `96/96 通过 · 31/31 Java 业务接口`，并刷新 `docs/acceptance/`。
+
+## 十、二轮优化（功能深化 + 并发一致性 + 可解释排期）
+
+在「从 A 到 S」整改（94 条验收）之后，又按“功能更有价值、技术更能解释、证据更硬”的方向做了一轮增量：
+
+| 优化项 | 做了什么 | 位置 / 证据 |
+|---|---|---|
+| **CPM 关键路径分析** | 在排期结果上补齐关键路径法：`earliestStartMin`（最早开始）、`latestStartMin`/`latestEndMin`（最晚开始/结束）、`slackMin`（浮动时间）、`critical`（是否关键任务），并处理“同负责人资源前置”与“成员暂不可用基线”；`cpm` 汇总 `criticalCount` / `totalSlackMin` / `bufferMin` | `ScheduleService#cpmES / cpmLF`；`GET /api/schedule`；验收用例「二轮优化：CPM 关键路径分析」；截图 `shots/18_排期_CPM浮动时间.png` |
+| **项目健康度 + 风险预警** | `/api/stats` 扩展 `reviewDist`（待验收/已通过/已打回）、`memberContrib`（每人交付数/通过数/排期工时）、`health`（0—100 分：交付完成 30 + 验收通过 25 + 排期可行 25 + 团队均衡 10 + 决策完成 10）与 `risks`（按高/中/低给出可执行建议）；统计页新增健康度卡、风险列表、验收状态环形图、成员贡献柱+折线 | `GameJamService#stats`；`index.html#view-stats`、`js/app.js#renderHealth/renderRisks`；截图 `shots/17_健康度与风险预警.png` |
+| **项目海报导出（Canvas 2D）** | 主页面新增「生成项目海报 PNG」：用 Canvas 2D 现画 1200×1600 项目回顾海报（主创意、5 项指标、成员与职责、交付物、日期），浏览器直接下载 PNG | `js/app.js#exportPoster`；截图 `shots/19_项目海报.png`、`20_主页面_海报按钮.png` |
+| **并发一致性压测** | `tools/stress-test.mjs` 对真实运行服务发并发请求：① 同一成员并发投同一张卡 12 次 → 仅 1 次 200、11 次 400，票数只 +1；② 组长 8 个并发会话带同一 `expectedVersion` 确认应用 → 仅 1 次 200、7 次 409 `SCHEDULE_VERSION_CONFLICT`，决策只新增 1 条 | 压测中发现并修复两处真并发缺陷：`gj_vote` 缺 (member_id, idea_id) 唯一约束（已在 `Vote` 实体补 `@UniqueConstraint`，Hibernate 自动建索引 `uk_vote_member_idea`）；`apply` 的版本校验改为 `SELECT ... FOR UPDATE` 行锁 + 乐观锁双保险（`TeamRepository#findByIdForUpdate`）。证据：`docs/acceptance/concurrency-evidence.json` |
+| **离线可用** | Bootstrap 5.3.3 从 CDN 改为本地 `assets/bootstrap.min.css` / `bootstrap.bundle.min.js`，断网也能正常演示与截图 | `index.html`、`assets/` |
+| **验收扩容** | 验收脚本增加健康度/CPM 两条用例，共 **96/96 通过**（31/31 Java 业务接口全部有通过证据） | `tools/acceptance.mjs`、`docs/acceptance/` |
+
+复跑命令：
+```bash
+# 1) 空库跑 96 条接口验收
+node tools/acceptance.mjs
+# 2) 在已跑过验收的库上做并发一致性压测（生成 concurrency-evidence.json）
+node tools/stress-test.mjs
+# 3) 生成健康度/CPM/海报截图（需后端 8080 运行）
+node tools/ui-shots.mjs
+```

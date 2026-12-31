@@ -1,0 +1,34 @@
+{
+  "id": 80,
+  "name": "组长设置交付截止时间：+120 分钟",
+  "endpoint": "POST /api/schedule/deadline",
+  "request": {
+    "method": "POST",
+    "path": "/api/schedule/deadline",
+    "auth": "周柏至（组长）",
+    "headers": {
+      "X-Token": "<token>"
+    },
+    "body": {
+      "minutesFromNow": 120
+    }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "assertion": "success=true，deadlineInMin ≈ 120"
+  },
+  "actual": {
+    "httpStatus": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "teamId": 1,
+        "deadlineAt": "2026-12-31T16:21:27.2540219",
+        "deadlineInMin": 120,
+        "version": 8
+      }
+    }
+  },
+  "pass": true,
+  "failReason": ""
+}

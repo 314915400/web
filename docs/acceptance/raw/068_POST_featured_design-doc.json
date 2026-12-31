@@ -1,5 +1,5 @@
 {
-  "id": 67,
+  "id": 68,
   "name": "设为首页策划文档（策划 docx 单选）",
   "endpoint": "POST /api/featured/design-doc",
   "request": {
@@ -27,7 +27,7 @@
         "kind": "DESIGN_DOC",
         "deliveryId": 2,
         "sortOrder": 0,
-        "createdAt": "2026-12-26T20:39:07.5030494"
+        "createdAt": "2026-12-31T14:21:27.0670671"
       }
     }
   },

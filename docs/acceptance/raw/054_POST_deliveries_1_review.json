@@ -28,14 +28,14 @@
         "memberId": 2,
         "fileName": "gamejam-demo.zip",
         "fileType": "zip",
-        "filePath": "/uploads/e0913f3c75074d5db2a07ad8d8dfec96.zip",
+        "filePath": "/uploads/f2df73a2e9b146f9964bdbcfabfde9df.zip",
         "fileSize": 576,
         "note": "v0.1 可运行 Demo",
         "reviewStatus": "ACCEPTED",
         "reviewNote": "Demo 可运行，通过验收",
         "reviewedBy": 1,
-        "reviewedAt": "2026-12-26T20:39:07.2087394",
-        "createdAt": "2026-12-26T20:39:06.849889"
+        "reviewedAt": "2026-12-31T14:21:26.4901378",
+        "createdAt": "2026-12-31T14:21:26.260678"
       }
     }
   },

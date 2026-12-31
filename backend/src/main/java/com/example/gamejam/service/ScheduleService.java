@@ -217,6 +217,8 @@ public class ScheduleService {
     static class PlanItem {
         long taskId; String title; String role; long assigneeId; String assigneeName;
         double startMin; double endMin; List<Long> dependsOn; boolean optional; String skill; String status;
+        // ---- CPM（关键路径法）分析字段：最早/最晚开始、最晚结束、浮动时间（slack）与是否关键任务 ----
+        double earliestStartMin; double latestStartMin; double latestEndMin; double slackMin; boolean critical;
         Map<String, Object> toMap(LocalDateTime now) {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("taskId", taskId); m.put("title", title); m.put("role", role);
@@ -226,6 +228,11 @@ public class ScheduleService {
             m.put("startMin", round1(startMin)); m.put("endMin", round1(endMin));
             m.put("startAt", now.plusSeconds(Math.round(startMin * 60)).withNano(0).toString());
             m.put("endAt", now.plusSeconds(Math.round(endMin * 60)).withNano(0).toString());
+            m.put("earliestStartMin", round1(earliestStartMin));
+            m.put("latestStartMin", round1(latestStartMin));
+            m.put("latestEndMin", round1(latestEndMin));
+            m.put("slackMin", round1(slackMin));
+            m.put("critical", critical);
             return m;
         }
     }
@@ -236,6 +243,8 @@ public class ScheduleService {
         List<String> reasons = new ArrayList<>();
         Map<String, Object> constraints = new LinkedHashMap<>();
         List<Map<String, Object>> members = new ArrayList<>();
+        // CPM 汇总
+        int criticalCount; double totalSlackMin; Double bufferMin;
     }
 
     /** 只把「显式指定了负责人」的任务纳入排期（老的要求卡没有 assigneeId，不参与） */
@@ -418,6 +427,48 @@ public class ScheduleService {
         p.constraints.put("availabilityRespected", availOk);
         p.constraints.put("deadlineMet", p.feasible);
 
+        // ---- CPM 关键路径法：最早/最晚开始与浮动时间（slack）----
+        // 前置关系 = 任务依赖边 + 同一负责人按时间先后串起来的「资源边」（同人同一时间只能做一件事）
+        Map<Long, List<Long>> succ = new LinkedHashMap<>();
+        for (PlanItem it : items) succ.put(it.taskId, new ArrayList<>());
+        for (PlanItem it : items) for (Long dd : it.dependsOn) {
+            if (succ.containsKey(dd)) succ.get(dd).add(it.taskId);
+        }
+        Map<Long, List<PlanItem>> byAsg = new LinkedHashMap<>();
+        for (PlanItem it : items) byAsg.computeIfAbsent(it.assigneeId, k -> new ArrayList<>()).add(it);
+        for (List<PlanItem> l : byAsg.values()) {
+            l.sort(Comparator.comparingDouble((PlanItem x) -> x.startMin).thenComparingLong((PlanItem x) -> x.taskId));
+            for (int i = 1; i < l.size(); i++) succ.get(l.get(i - 1).taskId).add(l.get(i).taskId);
+        }
+        Map<Long, List<Long>> preds = new LinkedHashMap<>();
+        for (PlanItem it : items) preds.put(it.taskId, new ArrayList<>());
+        for (Map.Entry<Long, List<Long>> e : succ.entrySet())
+            for (Long s : e.getValue()) preds.get(s).add(e.getKey());
+        Map<Long, Double> esMemo = new HashMap<>(), lfMemo = new HashMap<>();
+        // 成员「暂不可用」截止时刻作为其任务的可用基线：ES 至少要到成员可用的那一刻
+        Map<Long, Double> blockedBase = new HashMap<>();
+        for (Member m : members) blockedBase.put(m.getId(), blockedMinutes(m, now));
+        // 正向：ES = max(所有前置任务 EF, 负责人可用基线)；第一个任务 ES = 负责人可用基线
+        for (PlanItem it : items) cpmES(it.taskId, byId, preds, esMemo, blockedBase);
+        // 反向：以当前排期总工期 makespan 为项目终点，LF = min(后继任务 LS)，LS = LF - 工期
+        for (PlanItem it : items) cpmLF(it.taskId, byId, succ, lfMemo, p.makespanMin);
+        int crit = 0; double totalSlack = 0;
+        for (PlanItem it : items) {
+            double es = esMemo.getOrDefault(it.taskId, 0.0);
+            double lf = lfMemo.getOrDefault(it.taskId, p.makespanMin);
+            double ls = lf - (it.endMin - it.startMin);
+            it.earliestStartMin = es;
+            it.latestStartMin = ls;
+            it.latestEndMin = lf;
+            // 列表调度可能因「成员暂不可用」让实际开始晚于 ES，此时按 ES-LS 计算的负浮动记为 0（已无缓冲）
+            it.slackMin = Math.max(0, ls - es);
+            it.critical = it.slackMin <= EPS;
+            if (it.critical) crit++; else totalSlack += it.slackMin;
+        }
+        p.criticalCount = crit;
+        p.totalSlackMin = round1(totalSlack);
+        p.bufferMin = p.deadlineInMin == null ? null : round1(p.deadlineInMin - p.makespanMin);
+
         // ---- 成员负载 ----
         for (Member m : members) {
             double load = 0;
@@ -460,6 +511,9 @@ public class ScheduleService {
         if (!items.isEmpty()) {
             if (p.criticalChain.size() > 1)
                 rs.add("关键链：" + chainTitles(p.criticalChain, byId) + "。");
+            if (p.criticalCount > 0)
+                rs.add("CPM 分析：关键任务 " + p.criticalCount + " 项（浮动时间 0 分钟），非关键任务合计可浮动 " + fmt(p.totalSlackMin) + " 分钟"
+                        + (p.bufferMin == null ? "。" : "；距截止缓冲 " + fmt(Math.max(0, p.bufferMin)) + " 分钟。"));
             if (p.deadlineInMin == null) rs.add("尚未设置截止时间；当前预计 " + fmt(p.makespanMin) + " 分钟完成。");
             else if (p.feasible) rs.add("预计 " + fmt(p.makespanMin) + " 分钟完成，截止 " + fmt(p.deadlineInMin) + " 分钟 → 可按时交付。");
             else rs.add("预计 " + fmt(p.makespanMin) + " 分钟完成，超过截止（" + fmt(p.deadlineInMin) + " 分钟）" + fmt(p.overMin) + " 分钟。");
@@ -478,6 +532,39 @@ public class ScheduleService {
         return sb.toString();
     }
 
+    /** CPM 正向递推：任务的最早开始 ES = 所有前置任务（依赖 + 同人资源前置）的 EF 最大值 */
+    private double cpmES(Long id, Map<Long, PlanItem> byId, Map<Long, List<Long>> preds,
+                         Map<Long, Double> memo, Map<Long, Double> blockedBase) {
+        if (memo.containsKey(id)) return memo.get(id);
+        double best = 0;
+        PlanItem self = byId.get(id);
+        if (self != null) best = blockedBase.getOrDefault(self.assigneeId, 0.0);   // 成员暂不可用期间不能排班
+        for (Long p : preds.getOrDefault(id, Collections.emptyList())) {
+            PlanItem pi = byId.get(p);
+            if (pi == null) continue;
+            double ef = cpmES(p, byId, preds, memo, blockedBase) + (pi.endMin - pi.startMin);
+            best = Math.max(best, ef);
+        }
+        memo.put(id, best);
+        return best;
+    }
+
+    /** CPM 反向递推：任务的最晚结束 LF = 所有后继任务（依赖后继 + 同人下一任务）的最晚开始 LS 的最小值 */
+    private double cpmLF(Long id, Map<Long, PlanItem> byId, Map<Long, List<Long>> succ, Map<Long, Double> memo, double makespan) {
+        if (memo.containsKey(id)) return memo.get(id);
+        List<Long> next = succ.getOrDefault(id, Collections.emptyList());
+        double best = Double.MAX_VALUE;
+        for (Long s : next) {
+            PlanItem si = byId.get(s);
+            if (si == null) continue;
+            double ls = cpmLF(s, byId, succ, memo, makespan) - (si.endMin - si.startMin);
+            best = Math.min(best, ls);
+        }
+        if (best == Double.MAX_VALUE) best = makespan;   // 无后继 → 以项目总工期为 LF
+        memo.put(id, best);
+        return best;
+    }
+
     private Map<String, Object> scheduleMap(Plan p, Team team, LocalDateTime now) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("now", now.toString());
@@ -494,6 +581,12 @@ public class ScheduleService {
         m.put("constraints", p.constraints);
         m.put("criticalChain", p.criticalChain);
         m.put("reasons", p.reasons);
+        Map<String, Object> cpm = new LinkedHashMap<>();
+        cpm.put("criticalCount", p.criticalCount);
+        cpm.put("totalSlackMin", round1(p.totalSlackMin));
+        cpm.put("bufferMin", p.bufferMin);
+        cpm.put("note", "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0");
+        m.put("cpm", cpm);
         return m;
     }
 
@@ -700,7 +793,10 @@ public class ScheduleService {
         if (option == null || !Set.of("reassign", "parallel", "reduce").contains(option.trim()))
             throw new IllegalArgumentException("option 只能是 reassign / parallel / reduce");
         option = option.trim();
-        Team t = requireTeam(me.getTeamId());
+        // 并发保护：行锁读取 Team（SELECT ... FOR UPDATE）把并发 apply 串行化，
+        // 再与 expectedVersion 比对；过期版本 → 409，不静默覆盖（乐观锁 + 行锁双保险）
+        Team t = teamRepo.findByIdForUpdate(me.getTeamId())
+                .orElseThrow(() -> new IllegalArgumentException("小组不存在"));
         // 乐观锁：组长确认应用前，排期不能已被其他操作改动（如别人改了截止/成员不可用/另一位组长先应用了方案）
         int curVer = t.getScheduleVersion() == null ? 1 : t.getScheduleVersion();
         if (expectedVersion == null)

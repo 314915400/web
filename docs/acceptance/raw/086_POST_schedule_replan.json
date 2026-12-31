@@ -1,5 +1,5 @@
 {
-  "id": 84,
+  "id": 86,
   "name": "重新排期：自动给出 3 个备选方案（换人 / 并行 / 缩减范围）",
   "endpoint": "POST /api/schedule/replan",
   "request": {
@@ -21,9 +21,9 @@
       "success": true,
       "data": {
         "schedule": {
-          "now": "2026-12-26T20:39:07.911905100",
+          "now": "2026-12-31T14:21:27.305790400",
           "version": 9,
-          "deadlineAt": "2026-12-26T22:39:07.832336",
+          "deadlineAt": "2026-12-31T16:21:27.254022",
           "deadlineInMin": 120,
           "feasible": false,
           "makespanMin": 150,
@@ -41,8 +41,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 50,
-              "startAt": "2026-12-26T20:39:07",
-              "endAt": "2026-12-26T21:29:07"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T15:11:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 50,
+              "latestEndMin": 100,
+              "slackMin": 50,
+              "critical": false
             },
             {
               "taskId": 8,
@@ -56,8 +61,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 40,
-              "startAt": "2026-12-26T20:39:07",
-              "endAt": "2026-12-26T21:19:07"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T15:01:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 90,
+              "latestEndMin": 130,
+              "slackMin": 90,
+              "critical": false
             },
             {
               "taskId": 9,
@@ -71,8 +81,13 @@
               "dependsOn": [],
               "startMin": 0,
               "endMin": 30,
-              "startAt": "2026-12-26T20:39:07",
-              "endAt": "2026-12-26T21:09:07"
+              "startAt": "2026-12-31T14:21:27",
+              "endAt": "2026-12-31T14:51:27",
+              "earliestStartMin": 0,
+              "latestStartMin": 100,
+              "latestEndMin": 130,
+              "slackMin": 100,
+              "critical": false
             },
             {
               "taskId": 6,
@@ -86,8 +101,13 @@
               "dependsOn": [],
               "startMin": 40,
               "endMin": 100,
-              "startAt": "2026-12-26T21:19:07",
-              "endAt": "2026-12-26T22:19:07"
+              "startAt": "2026-12-31T15:01:27",
+              "endAt": "2026-12-31T16:01:27",
+              "earliestStartMin": 40,
+              "latestStartMin": 40,
+              "latestEndMin": 100,
+              "slackMin": 0,
+              "critical": true
             },
             {
               "taskId": 10,
@@ -104,8 +124,13 @@
               ],
               "startMin": 100,
               "endMin": 130,
-              "startAt": "2026-12-26T22:19:07",
-              "endAt": "2026-12-26T22:49:07"
+              "startAt": "2026-12-31T16:01:27",
+              "endAt": "2026-12-31T16:31:27",
+              "earliestStartMin": 100,
+              "latestStartMin": 100,
+              "latestEndMin": 130,
+              "slackMin": 0,
+              "critical": true
             },
             {
               "taskId": 11,
@@ -122,8 +147,13 @@
               ],
               "startMin": 130,
               "endMin": 150,
-              "startAt": "2026-12-26T22:49:07",
-              "endAt": "2026-12-26T23:09:07"
+              "startAt": "2026-12-31T16:31:27",
+              "endAt": "2026-12-31T16:51:27",
+              "earliestStartMin": 130,
+              "latestStartMin": 130,
+              "latestEndMin": 150,
+              "slackMin": 0,
+              "critical": true
             }
           ],
           "members": [
@@ -160,7 +190,7 @@
               "role": "美术",
               "skills": "美术,素材",
               "blockedMin": 40,
-              "blockedUntil": "2026-12-26T21:19:07.873046",
+              "blockedUntil": "2026-12-31T15:01:27.284614",
               "loadMin": 60
             },
             {
@@ -191,8 +221,15 @@
             "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
             "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
             "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+            "CPM 分析：关键任务 3 项（浮动时间 0 分钟），非关键任务合计可浮动 240 分钟；距截止缓冲 0 分钟。",
             "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
-          ]
+          ],
+          "cpm": {
+            "criticalCount": 3,
+            "totalSlackMin": 240,
+            "bufferMin": -30,
+            "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+          }
         },
         "reasons": [
           "赵敏 暂不可用（还剩约 40 分钟），这段时间不能给她/他安排任务。",
@@ -200,6 +237,7 @@
           "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
           "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
           "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+          "CPM 分析：关键任务 3 项（浮动时间 0 分钟），非关键任务合计可浮动 240 分钟；距截止缓冲 0 分钟。",
           "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
         ],
         "criticalChain": [
@@ -215,9 +253,9 @@
             "makespanMin": 150,
             "overMin": 30,
             "schedule": {
-              "now": "2026-12-26T20:39:07.911905100",
+              "now": "2026-12-31T14:21:27.305790400",
               "version": 9,
-              "deadlineAt": "2026-12-26T22:39:07.832336",
+              "deadlineAt": "2026-12-31T16:21:27.254022",
               "deadlineInMin": 120,
               "feasible": false,
               "makespanMin": 150,
@@ -235,8 +273,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 50,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:29:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:11:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 50,
+                  "latestEndMin": 100,
+                  "slackMin": 50,
+                  "critical": false
                 },
                 {
                   "taskId": 8,
@@ -250,8 +293,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 40,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:19:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:01:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 90,
+                  "latestEndMin": 130,
+                  "slackMin": 90,
+                  "critical": false
                 },
                 {
                   "taskId": 9,
@@ -265,8 +313,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 30,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:09:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T14:51:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 100,
+                  "latestEndMin": 130,
+                  "slackMin": 100,
+                  "critical": false
                 },
                 {
                   "taskId": 6,
@@ -280,8 +333,13 @@
                   "dependsOn": [],
                   "startMin": 40,
                   "endMin": 100,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T22:19:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T16:01:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 40,
+                  "latestEndMin": 100,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 10,
@@ -298,8 +356,13 @@
                   ],
                   "startMin": 100,
                   "endMin": 130,
-                  "startAt": "2026-12-26T22:19:07",
-                  "endAt": "2026-12-26T22:49:07"
+                  "startAt": "2026-12-31T16:01:27",
+                  "endAt": "2026-12-31T16:31:27",
+                  "earliestStartMin": 100,
+                  "latestStartMin": 100,
+                  "latestEndMin": 130,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 11,
@@ -316,8 +379,13 @@
                   ],
                   "startMin": 130,
                   "endMin": 150,
-                  "startAt": "2026-12-26T22:49:07",
-                  "endAt": "2026-12-26T23:09:07"
+                  "startAt": "2026-12-31T16:31:27",
+                  "endAt": "2026-12-31T16:51:27",
+                  "earliestStartMin": 130,
+                  "latestStartMin": 130,
+                  "latestEndMin": 150,
+                  "slackMin": 0,
+                  "critical": true
                 }
               ],
               "members": [
@@ -354,7 +422,7 @@
                   "role": "美术",
                   "skills": "美术,素材",
                   "blockedMin": 40,
-                  "blockedUntil": "2026-12-26T21:19:07.873046",
+                  "blockedUntil": "2026-12-31T15:01:27.284614",
                   "loadMin": 60
                 },
                 {
@@ -385,8 +453,15 @@
                 "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
                 "「演示视频（可选）」要等 周柏至 做完上一件事才能开始 → 130~150 分。",
                 "关键链：「素材绘制（主视觉）」 → 「整合打包」 → 「演示视频（可选）」。",
+                "CPM 分析：关键任务 3 项（浮动时间 0 分钟），非关键任务合计可浮动 240 分钟；距截止缓冲 0 分钟。",
                 "预计 150 分钟完成，超过截止（120 分钟）30 分钟。"
-              ]
+              ],
+              "cpm": {
+                "criticalCount": 3,
+                "totalSlackMin": 240,
+                "bufferMin": -30,
+                "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+              }
             },
             "changes": [],
             "details": [
@@ -401,9 +476,9 @@
             "makespanMin": 130,
             "overMin": 10,
             "schedule": {
-              "now": "2026-12-26T20:39:07.911905100",
+              "now": "2026-12-31T14:21:27.305790400",
               "version": 9,
-              "deadlineAt": "2026-12-26T22:39:07.832336",
+              "deadlineAt": "2026-12-31T16:21:27.254022",
               "deadlineInMin": 120,
               "feasible": false,
               "makespanMin": 130,
@@ -421,8 +496,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 50,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:29:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:11:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 50,
+                  "latestEndMin": 100,
+                  "slackMin": 50,
+                  "critical": false
                 },
                 {
                   "taskId": 8,
@@ -436,8 +516,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 40,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:19:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:01:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 40,
+                  "latestEndMin": 80,
+                  "slackMin": 40,
+                  "critical": false
                 },
                 {
                   "taskId": 9,
@@ -451,8 +536,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 30,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:09:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T14:51:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 50,
+                  "latestEndMin": 80,
+                  "slackMin": 50,
+                  "critical": false
                 },
                 {
                   "taskId": 6,
@@ -466,8 +556,13 @@
                   "dependsOn": [],
                   "startMin": 40,
                   "endMin": 100,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T22:19:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T16:01:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 40,
+                  "latestEndMin": 100,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 11,
@@ -484,8 +579,13 @@
                   ],
                   "startMin": 40,
                   "endMin": 60,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T21:39:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T15:21:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 80,
+                  "latestEndMin": 100,
+                  "slackMin": 40,
+                  "critical": false
                 },
                 {
                   "taskId": 10,
@@ -502,8 +602,13 @@
                   ],
                   "startMin": 100,
                   "endMin": 130,
-                  "startAt": "2026-12-26T22:19:07",
-                  "endAt": "2026-12-26T22:49:07"
+                  "startAt": "2026-12-31T16:01:27",
+                  "endAt": "2026-12-31T16:31:27",
+                  "earliestStartMin": 100,
+                  "latestStartMin": 100,
+                  "latestEndMin": 130,
+                  "slackMin": 0,
+                  "critical": true
                 }
               ],
               "members": [
@@ -540,7 +645,7 @@
                   "role": "美术",
                   "skills": "美术,素材",
                   "blockedMin": 40,
-                  "blockedUntil": "2026-12-26T21:19:07.873046",
+                  "blockedUntil": "2026-12-31T15:01:27.284614",
                   "loadMin": 60
                 },
                 {
@@ -569,8 +674,15 @@
                 "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~100 分。",
                 "「整合打包」要等前置任务全部完成才能开始 → 100~130 分。",
                 "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                "CPM 分析：关键任务 2 项（浮动时间 0 分钟），非关键任务合计可浮动 180 分钟；距截止缓冲 0 分钟。",
                 "预计 130 分钟完成，超过截止（120 分钟）10 分钟。"
-              ]
+              ],
+              "cpm": {
+                "criticalCount": 2,
+                "totalSlackMin": 180,
+                "bufferMin": -10,
+                "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+              }
             },
             "changes": [],
             "details": [
@@ -585,9 +697,9 @@
             "makespanMin": 115,
             "overMin": 0,
             "schedule": {
-              "now": "2026-12-26T20:39:07.911905100",
+              "now": "2026-12-31T14:21:27.305790400",
               "version": 9,
-              "deadlineAt": "2026-12-26T22:39:07.832336",
+              "deadlineAt": "2026-12-31T16:21:27.254022",
               "deadlineInMin": 120,
               "feasible": true,
               "makespanMin": 115,
@@ -605,8 +717,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 50,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:29:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:11:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 35,
+                  "latestEndMin": 85,
+                  "slackMin": 35,
+                  "critical": false
                 },
                 {
                   "taskId": 8,
@@ -620,8 +737,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 40,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:19:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T15:01:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 75,
+                  "latestEndMin": 115,
+                  "slackMin": 75,
+                  "critical": false
                 },
                 {
                   "taskId": 9,
@@ -635,8 +757,13 @@
                   "dependsOn": [],
                   "startMin": 0,
                   "endMin": 30,
-                  "startAt": "2026-12-26T20:39:07",
-                  "endAt": "2026-12-26T21:09:07"
+                  "startAt": "2026-12-31T14:21:27",
+                  "endAt": "2026-12-31T14:51:27",
+                  "earliestStartMin": 0,
+                  "latestStartMin": 85,
+                  "latestEndMin": 115,
+                  "slackMin": 85,
+                  "critical": false
                 },
                 {
                   "taskId": 6,
@@ -650,8 +777,13 @@
                   "dependsOn": [],
                   "startMin": 40,
                   "endMin": 85,
-                  "startAt": "2026-12-26T21:19:07",
-                  "endAt": "2026-12-26T22:04:07"
+                  "startAt": "2026-12-31T15:01:27",
+                  "endAt": "2026-12-31T15:46:27",
+                  "earliestStartMin": 40,
+                  "latestStartMin": 40,
+                  "latestEndMin": 85,
+                  "slackMin": 0,
+                  "critical": true
                 },
                 {
                   "taskId": 10,
@@ -668,8 +800,13 @@
                   ],
                   "startMin": 85,
                   "endMin": 115,
-                  "startAt": "2026-12-26T22:04:07",
-                  "endAt": "2026-12-26T22:34:07"
+                  "startAt": "2026-12-31T15:46:27",
+                  "endAt": "2026-12-31T16:16:27",
+                  "earliestStartMin": 85,
+                  "latestStartMin": 85,
+                  "latestEndMin": 115,
+                  "slackMin": 0,
+                  "critical": true
                 }
               ],
               "members": [
@@ -706,7 +843,7 @@
                   "role": "美术",
                   "skills": "美术,素材",
                   "blockedMin": 40,
-                  "blockedUntil": "2026-12-26T21:19:07.873046",
+                  "blockedUntil": "2026-12-31T15:01:27.284614",
                   "loadMin": 45
                 },
                 {
@@ -735,8 +872,15 @@
                 "「素材绘制（主视觉）」由 赵敏 负责：受暂不可用影响，最早 40 分开始 → 40~85 分。",
                 "「整合打包」要等前置任务全部完成才能开始 → 85~115 分。",
                 "关键链：「素材绘制（主视觉）」 → 「整合打包」。",
+                "CPM 分析：关键任务 2 项（浮动时间 0 分钟），非关键任务合计可浮动 195 分钟；距截止缓冲 5 分钟。",
                 "预计 115 分钟完成，截止 120 分钟 → 可按时交付。"
-              ]
+              ],
+              "cpm": {
+                "criticalCount": 2,
+                "totalSlackMin": 195,
+                "bufferMin": 5,
+                "note": "CPM 关键路径法：前置=依赖+同负责人资源前置；浮动时间=最晚开始-最早开始；关键任务浮动为 0"
+              }
             },
             "changes": [
               {

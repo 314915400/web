@@ -1,16 +1,17 @@
 {
-  "id": 78,
-  "name": "非组长设置截止时间被拒",
-  "endpoint": "POST /api/schedule/deadline",
+  "id": 83,
+  "name": "非组长设置成员不可用被拒",
+  "endpoint": "POST /api/schedule/block",
   "request": {
     "method": "POST",
-    "path": "/api/schedule/deadline",
+    "path": "/api/schedule/block",
     "auth": "李明（程序）",
     "headers": {
       "X-Token": "<token>"
     },
     "body": {
-      "minutesFromNow": 120
+      "memberId": 4,
+      "minutes": 40
     }
   },
   "expected": {
@@ -21,7 +22,7 @@
     "httpStatus": 400,
     "body": {
       "success": false,
-      "message": "只有组长能设置截止时间"
+      "message": "只有组长能设置成员暂时不可用"
     }
   },
   "pass": true,

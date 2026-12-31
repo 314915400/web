@@ -572,6 +572,22 @@ const run = async () => {
         && Math.max(...r.json.data.ideaVotes) === 4, JSON.stringify(b));
     },
   });
+  await step({
+    name: '二轮优化：项目健康度 / 验收分布 / 成员贡献（一屏看懂项目状态）', endpoint: 'GET /api/stats', role: '周柏至（组长）', token: T.leader,
+    method: 'GET', path: '/api/stats', expectedStatus: 200,
+    expect: 'reviewDist 统计 7 个交付（待验收2/通过4/打回1）；memberContrib 5 人含交付数/排期工时；health 含 score、grade、5 项 breakdown、risks 预警',
+    check: (r) => {
+      const d = r.json.data;
+      const rd = d.reviewDist || {}, mc = d.memberContrib || [], h = d.health || {};
+      const zhao = mc.find(x => x.nickname === '赵敏');
+      return ck(r.json.success && rd.total === 7 && rd.accepted === 4 && rd.pending === 2 && rd.rejected === 1
+        && mc.length === 5 && zhao && zhao.deliveries >= 4
+        && typeof h.score === 'number' && h.score >= 0 && h.score <= 100 && !!h.grade
+        && h.breakdown && typeof h.breakdown.delivery === 'number' && typeof h.breakdown.schedule === 'number'
+        && Array.isArray(h.risks) && h.risks.length >= 1,
+        `rd=${JSON.stringify(rd)}, health=${h.score}/${h.grade}, risks=${(h.risks||[]).length}`);
+    },
+  });
 
   // ------------------------------------------------------------
   // 五、主页面精选：策划 docx 选一篇 + 美术 png 自动背景
@@ -677,6 +693,21 @@ const run = async () => {
         && d.constraints.dependencySatisfied === true && d.constraints.noSameMemberOverlap === true
         && d.constraints.availabilityRespected === true && d.constraints.deadlineMet === true,
         `makespan=${d.makespanMin}, feasible=${d.feasible}, chain=${JSON.stringify(d.criticalChain)}`);
+    },
+  });
+  await step({
+    name: '二轮优化：CPM 关键路径分析（最早/最晚开始 + 浮动时间 + 关键任务标记）', endpoint: 'GET /api/schedule', role: '周柏至（组长）', token: T.leader,
+    method: 'GET', path: '/api/schedule', expectedStatus: 200,
+    expect: '每个排期任务含 earliestStartMin/latestStartMin/latestEndMin/slackMin/critical；cpm 汇总 criticalCount≥1、totalSlackMin≥0；关键任务浮动时间为 0',
+    check: (r) => {
+      const d = r.json.data, items = d.items || [], cpm = d.cpm || {};
+      const allHave = items.length > 0 && items.every(it => typeof it.slackMin === 'number' && typeof it.critical === 'boolean'
+        && typeof it.latestStartMin === 'number' && typeof it.earliestStartMin === 'number' && typeof it.latestEndMin === 'number');
+      const criticalOk = items.filter(it => it.critical).every(it => it.slackMin <= 0.01);
+      const nonCritical = items.filter(it => !it.critical);
+      return ck(r.json.success && allHave && criticalOk && cpm.criticalCount >= 1 && cpm.totalSlackMin >= 0
+        && cpm.criticalCount === items.length - nonCritical.length,
+        `critical=${cpm.criticalCount}, totalSlack=${cpm.totalSlackMin}, buffer=${cpm.bufferMin}, items=${items.length}`);
     },
   });
   captured.baseline = base.json ? base.json.data : null;

@@ -1,6 +1,6 @@
 {
   "id": 73,
-  "name": "创建排期任务：BGM 与音效（音乐 · 预计 40 分钟）",
+  "name": "创建排期任务：程序 Demo（程序 · 预计 50 分钟）",
   "endpoint": "POST /api/tasks",
   "request": {
     "method": "POST",
@@ -10,14 +10,14 @@
       "X-Token": "<token>"
     },
     "body": {
-      "role": "音乐",
-      "title": "BGM 与音效",
-      "params": "白天/夜晚主题曲 + 音效",
+      "role": "程序",
+      "title": "程序 Demo",
+      "params": "可运行 Demo 打包",
       "allowedTypes": "zip",
-      "skill": "音乐",
-      "assigneeId": 3,
-      "estimateMin": 40,
-      "minEstimateMin": 30,
+      "skill": "程序",
+      "assigneeId": 2,
+      "estimateMin": 50,
+      "minEstimateMin": 40,
       "optional": false
     }
   },
@@ -30,20 +30,20 @@
     "body": {
       "success": true,
       "data": {
-        "id": 8,
+        "id": 7,
         "teamId": 1,
-        "role": "音乐",
-        "title": "BGM 与音效",
-        "params": "白天/夜晚主题曲 + 音效",
+        "role": "程序",
+        "title": "程序 Demo",
+        "params": "可运行 Demo 打包",
         "creatorId": 1,
         "allowedTypes": "zip",
         "status": "TODO",
-        "assigneeId": 3,
-        "estimateMin": 40,
-        "minEstimateMin": 30,
+        "assigneeId": 2,
+        "estimateMin": 50,
+        "minEstimateMin": 40,
         "optional": false,
-        "skill": "音乐",
-        "createdAt": "2026-12-26T20:39:07.6691744"
+        "skill": "程序",
+        "createdAt": "2026-12-31T14:21:27.1464447"
       }
     }
   },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GameJam 交付系统</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/bootstrap.min.css" rel="stylesheet">
 <link href="css/theme.css" rel="stylesheet">
 <script src="assets/echarts.min.js"></script>
 </head>
@@ -160,7 +160,10 @@
 
   <!-- ================= 视图7：主页面展示 ================= -->
   <section class="view d-none" id="view-mainpage">
-    <h1 class="h3 page-title mb-1">项目主页面</h1><p class="page-sub mb-3">主创意 + 精选策划文档 + 美术背景图自动聚合</p>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-2">
+      <div><h1 class="h3 page-title mb-1">项目主页面</h1><p class="page-sub mb-0">主创意 + 精选策划文档 + 美术背景图自动聚合</p></div>
+      <button class="btn btn-gold btn-sm" id="posterBtn">🖼 生成项目海报 PNG</button>
+    </div>
     <div class="bg-stage mb-3" id="bgStage">
       <div class="bg-layer" id="bgLayer"></div>
       <div class="bg-content" id="mainHero"></div>
@@ -168,12 +171,16 @@
     <div class="row g-3" id="mainExtras"></div>
   </section>
 
-  <!-- ================= 视图8：统计（ECharts + Canvas装饰） ================= -->
+  <!-- ================= 视图8：统计（ECharts + Canvas 装饰） ================= -->
   <section class="view d-none" id="view-stats">
-    <h1 class="h3 page-title mb-1">项目统计</h1><p class="page-sub mb-3">数据来自后端接口 · ECharts 图表 + Canvas 装饰</p>
+    <h1 class="h3 page-title mb-1">项目统计</h1><p class="page-sub mb-3">数据来自后端接口 · 项目健康度 + ECharts 图表 + Canvas 装饰</p>
     <div class="row g-3">
+      <div class="col-lg-5"><div class="card p-3 h-100" id="healthCard"></div></div>
+      <div class="col-lg-7"><div class="card p-3 h-100"><h2 class="h6 page-title mb-2">风险预警与下一步建议</h2><div id="riskList" class="small text-secondary">加载中…</div></div></div>
       <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">各职责要求卡完成情况</h2><div id="roleChart" style="height:320px"></div></div></div>
       <div class="col-md-6"><div class="card p-3"><h2 class="h6 page-title">创意卡票数排行</h2><div id="voteChart" style="height:320px"></div></div></div>
+      <div class="col-md-5"><div class="card p-3"><h2 class="h6 page-title">交付验收状态分布</h2><div id="reviewChart" style="height:300px"></div></div></div>
+      <div class="col-md-7"><div class="card p-3"><h2 class="h6 page-title">成员贡献（交付数 / 验收通过 / 排期工时）</h2><div id="memberChart" style="height:300px"></div></div></div>
       <div class="col-12"><div class="card p-3"><h2 class="h6 page-title">Canvas 氛围装饰（GameJam 能量条）</h2><canvas id="fxCanvas" class="mini-canvas"></canvas></div></div>
     </div>
   </section>
@@ -198,7 +205,7 @@
         <div class="card p-3"><h2 class="h6 page-title mb-2">约束检查与原因</h2><div id="schConstraints" class="d-flex gap-2 flex-wrap mb-2"></div><ul id="schReasons" class="small mb-0" style="padding-left:1.05rem;line-height:1.8"></ul></div>
       </div>
       <div class="col-lg-8">
-        <div class="card p-3"><h2 class="h6 page-title mb-2">排期时间线（分钟，自现在起 · 红线=截止）</h2><div id="schTimeline"></div></div>
+        <div class="card p-3"><h2 class="h6 page-title mb-2">排期时间线（分钟，自现在起 · 红线=截止 · 金框=关键任务 · 紫标=浮动时间）</h2><div id="schTimeline"></div></div>
         <div class="card p-3"><h2 class="h6 page-title mb-2">备选方案 <small class="page-sub fw-normal">自动建议不会改动数据，需组长确认后应用</small></h2><div id="schOptions" class="small text-secondary">点上方「重新排期并计算方案」生成建议。</div></div>
         <div class="card p-3"><h2 class="h6 page-title mb-2">决策留痕（谁在什么时候选择了哪个方案）</h2><div id="schDecisions" class="small text-secondary">暂无</div></div>
       </div>
@@ -268,7 +275,7 @@
 </div></div></div>
 
 <div class="toast-msg" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/bootstrap.bundle.min.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

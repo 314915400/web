@@ -1,6 +1,6 @@
 {
   "id": 72,
-  "name": "创建排期任务：程序 Demo（程序 · 预计 50 分钟）",
+  "name": "创建排期任务：素材绘制（主视觉）（美术 · 预计 60 分钟）",
   "endpoint": "POST /api/tasks",
   "request": {
     "method": "POST",
@@ -10,14 +10,14 @@
       "X-Token": "<token>"
     },
     "body": {
-      "role": "程序",
-      "title": "程序 Demo",
-      "params": "可运行 Demo 打包",
-      "allowedTypes": "zip",
-      "skill": "程序",
-      "assigneeId": 2,
-      "estimateMin": 50,
-      "minEstimateMin": 40,
+      "role": "美术",
+      "title": "素材绘制（主视觉）",
+      "params": "主视觉 1200×675 png",
+      "allowedTypes": "png",
+      "skill": "素材",
+      "assigneeId": 4,
+      "estimateMin": 60,
+      "minEstimateMin": 45,
       "optional": false
     }
   },
@@ -30,20 +30,20 @@
     "body": {
       "success": true,
       "data": {
-        "id": 7,
+        "id": 6,
         "teamId": 1,
-        "role": "程序",
-        "title": "程序 Demo",
-        "params": "可运行 Demo 打包",
+        "role": "美术",
+        "title": "素材绘制（主视觉）",
+        "params": "主视觉 1200×675 png",
         "creatorId": 1,
-        "allowedTypes": "zip",
+        "allowedTypes": "png",
         "status": "TODO",
-        "assigneeId": 2,
-        "estimateMin": 50,
-        "minEstimateMin": 40,
+        "assigneeId": 4,
+        "estimateMin": 60,
+        "minEstimateMin": 45,
         "optional": false,
-        "skill": "程序",
-        "createdAt": "2026-12-26T20:39:07.6468434"
+        "skill": "素材",
+        "createdAt": "2026-12-31T14:21:27.1289969"
       }
     }
   },

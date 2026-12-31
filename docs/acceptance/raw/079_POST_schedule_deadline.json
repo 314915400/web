@@ -1,11 +1,11 @@
 {
   "id": 79,
-  "name": "组长设置交付截止时间：+120 分钟",
+  "name": "非组长设置截止时间被拒",
   "endpoint": "POST /api/schedule/deadline",
   "request": {
     "method": "POST",
     "path": "/api/schedule/deadline",
-    "auth": "周柏至（组长）",
+    "auth": "李明（程序）",
     "headers": {
       "X-Token": "<token>"
     },
@@ -14,19 +14,14 @@
     }
   },
   "expected": {
-    "httpStatus": 200,
-    "assertion": "success=true，deadlineInMin ≈ 120"
+    "httpStatus": 400,
+    "assertion": "success=false，message 含「只有组长」"
   },
   "actual": {
-    "httpStatus": 200,
+    "httpStatus": 400,
     "body": {
-      "success": true,
-      "data": {
-        "teamId": 1,
-        "deadlineAt": "2026-12-26T22:39:07.8323361",
-        "deadlineInMin": 120,
-        "version": 8
-      }
+      "success": false,
+      "message": "只有组长能设置截止时间"
     }
   },
   "pass": true,
